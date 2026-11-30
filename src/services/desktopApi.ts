@@ -4,7 +4,7 @@ import type { EnemyAttackSkillResponse } from "../enemyAttack";
 import type { NumericOcrMode } from "../numericOcr";
 import type { TraitPowerCandidates } from "../traitAlignment";
 import type {
-  AppState, ApplySkillBuffsResult, BattleResult, BuffShortcutEntry, PickerConfigs,
+  AppState, ApplySkillBuffsResult, BattleResult, BuffShortcutEntry, CompactDeathPowerResponse, CompactRequiredPowerResponse, PickerConfigs,
   PresetGroup, PresetManagerResult, QuickSkillResult, RequiredPowerResponse,
   SkillListResult, SkillTriggerInfo, WillpowerResponse, ExternalIconCatalog,
 } from "./desktopTypes";
@@ -57,6 +57,8 @@ export const desktopApi = {
   calculateWatchAdvantages: (payload: Payload) => invoke<Record<string, number>>("calculate_watch_advantages", { payload }),
   calculateWillpower: (payload: Payload) => invoke<WillpowerResponse>("calculate_willpower", { payload }),
   calculateRequiredPower: (payload: Payload) => invoke<RequiredPowerResponse>("calculate_required_power", { payload }),
+  calculateCompactRequiredPower: (payload: Payload) => invoke<CompactRequiredPowerResponse>("calculate_compact_required_power", { payload }),
+  calculateCompactDeathPower: (payload: Payload) => invoke<CompactDeathPowerResponse>("calculate_compact_death_power", { payload }),
   traitPowerCandidates: (payload: Payload) => invoke<TraitPowerCandidates>("trait_power_candidates", { payload }),
 
   recognizeImages: (images: NumericImage[]) => invoke<{ items: Array<{ text: string }> }>("recognize_images", { images }),

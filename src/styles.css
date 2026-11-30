@@ -743,6 +743,17 @@ body:has(.preset-shell) {
   margin-top: 6px;
 }
 
+.plugin-layout-mode-switch {
+  align-items: center;
+  display: flex;
+  flex-basis: 100%;
+  gap: 10px;
+}
+
+.plugin-layout-mode-switch > span {
+  min-width: 32px;
+}
+
 .team-layout-actions span {
   color: #3d7758;
   font-size: 12px;
@@ -1684,6 +1695,15 @@ body:has(.plugin-mode) .app-header .weather-panel {
   white-space: nowrap;
 }
 
+.speed-buff-percent-input {
+  flex: 0 0 var(--buff-width);
+  width: var(--buff-width);
+}
+
+.speed-buff-percent-input .num-input {
+  width: 100%;
+}
+
 /* 增益面板高度由内容决定，不再留固定高度的空白。 */
 .battle-page.plugin-mode .speed-buffs {
   height: auto !important;
@@ -1894,6 +1914,38 @@ body:has(.plugin-mode) .app-header .weather-panel {
   background: #23785e;
   border-color: #1c614c;
   color: #fff;
+}
+
+.battle-page.plugin-compact-mode .team-action-floating.compact-plugin-action {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.battle-page.plugin-compact-mode .compact-plugin-action .team-action-buttons {
+  flex: 0 0 auto;
+  gap: 4px;
+  height: auto;
+  width: auto;
+}
+
+.battle-page.plugin-compact-mode .compact-plugin-action .team-action-shortcuts {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.battle-page.plugin-compact-mode .compact-plugin-action .team-action-shortcut-row {
+  flex: 1 1 auto;
+  gap: 3px;
+}
+
+.battle-page.plugin-compact-mode .compact-plugin-action .team-action-shortcuts button {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
 }
 
 .team-action-floating .direction-button {
@@ -2201,6 +2253,132 @@ body:has(.plugin-mode) .app-header .weather-panel {
 .required-power-table > div { border-bottom: 1px solid #d8e0e8; border-right: 1px solid #d8e0e8; font-size: 12px; padding: 7px; }
 .required-power-table > div:nth-child(3n + 1) { border-left: 1px solid #d8e0e8; }
 .required-power-table > div:nth-child(-n + 3) { background: #edf5f0; border-top: 1px solid #d8e0e8; font-weight: 700; }
+
+.compact-required-power-panel {
+  max-height: min(365px, calc(100vh - 36px));
+  min-width: min(280px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  width: min(680px, calc(100vw - 32px));
+}
+
+.compact-required-power-header {
+  align-items: center !important;
+  background: transparent !important;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 0 8px;
+  white-space: nowrap;
+}
+
+.compact-required-power-health {
+  align-items: center;
+  cursor: default;
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.compact-required-power-health > span {
+  display: inline !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+.battle-page.immersive-mode.plugin-mode .compact-required-power-health > span {
+  color: var(--ov-text-muted) !important;
+}
+
+.compact-required-power-health .number-input-control {
+  flex: 0 0 86px;
+  width: 86px;
+}
+
+.compact-required-power-health .num-input {
+  padding-right: 22px;
+  width: 100%;
+}
+
+.compact-required-power-health .refresh-button {
+  height: 24px;
+  width: 24px;
+}
+
+.compact-required-power-warning {
+  color: #ffb4a8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 2px 0 0;
+}
+
+.compact-required-power-loading {
+  font-size: 11px !important;
+  align-self: start;
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.compact-required-power-result-grid {
+  align-items: start;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.compact-required-power-type {
+  display: grid;
+  gap: 5px;
+  grid-template-rows: 28px auto;
+  min-width: 0;
+}
+
+.compact-required-power-type-icon {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.compact-required-power-type-icon .picker-type-icon {
+  height: 24px;
+  width: 24px;
+}
+
+.compact-required-power-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 28px;
+  min-width: 0;
+}
+
+.compact-death-power-matrix {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compact-required-power-matrix.result-matrix {
+  border-radius: 0;
+}
+
+.compact-required-power-matrix .result-matrix-cell {
+  background: var(--ov-field) !important;
+  color: var(--ov-field-text) !important;
+  font-size: 12px !important;
+  height: auto;
+  overflow-wrap: anywhere;
+  width: auto;
+  white-space: normal;
+}
+
+.compact-required-power-panel .result-floating-header {
+  padding-bottom: 8px;
+}
+
+.battle-page.immersive-mode.plugin-mode .compact-required-power-matrix .result-matrix-header {
+  color: var(--ov-field-text) !important;
+}
 
 .team-bonus-toolbar button.active,
 .willpower-result-tabs button.active {

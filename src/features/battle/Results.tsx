@@ -3,6 +3,8 @@ import {
   type WillpowerResponse,
   type WillpowerElementResult,
   type RequiredPowerResponse,
+  type CompactRequiredPowerResponse,
+  type CompactDeathPowerResponse,
 } from "../../services/desktopTypes";
 import {
   useState,
@@ -24,6 +26,8 @@ import { usePluginPanelMove, PluginResizeEdges } from "../plugin/PluginPanels";
 import { type PluginOverlayLayout, pluginContentStyle } from "../plugin/layout";
 import { EntityLabel, PickerIcon } from "../../components/common/EntityLabel";
 import { ELEMENT_RESULT_COLORS } from "../../domain/constants";
+import { NumberInput } from "../../components/common/Controls";
+import { RefreshButton } from "../../components/common/ActionButtons";
 
 function displayAttackStat(stat: string) {
   return stat === "攻击" ? "物攻" : stat;
@@ -444,6 +448,143 @@ function RequiredPowerView({ value, context, overlayId, layout, onLayoutChange }
   );
 }
 
+function CompactDeathPowerView({ value, loading = false, overlayId, layout, onLayoutChange }: {
+  value: CompactDeathPowerResponse | null;
+  loading?: boolean;
+} & ResultPanelLayoutProps) {
+  const [localPosition, setLocalPosition] = useState({ x: 80, y: 88 });
+  const position = layout || localPosition;
+  const panelRef = useRef<HTMLElement | null>(null);
+  const setPosition = useResultPanelLayout(panelRef, layout, onLayoutChange, setLocalPosition);
+  const dragRef = useRef<{ pointerX: number; pointerY: number; x: number; y: number } | null>(null);
+
+  function startDrag(event: ReactPointerEvent<HTMLElement>) {
+    if ((event.target as HTMLElement).closest("button, input, .plugin-resize-edge")) return;
+    event.preventDefault();
+    dragRef.current = { pointerX: event.clientX, pointerY: event.clientY, x: position.x, y: position.y };
+    const move = (moveEvent: PointerEvent) => {
+      const start = dragRef.current;
+      if (!start) return;
+      setPosition({ x: Math.max(8, start.x + moveEvent.clientX - start.pointerX), y: Math.max(8, start.y + moveEvent.clientY - start.pointerY) });
+    };
+    const stop = () => {
+      dragRef.current = null;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+  }
+
+  return (
+    <section ref={panelRef} className="result-floating compact-required-power-panel compact-death-power-panel" data-overlay-control data-plugin-resizable data-plugin-overlay-id={overlayId} style={{ left: position.x, top: position.y, ...(layout ? { width: layout.width, height: layout.height, ...pluginContentStyle(layout) } : {}) }}>
+      <PluginResizeEdges />
+      <header className="compact-required-power-header" onPointerDown={startDrag}>
+        <strong>判死威力</strong>
+        <div className="compact-required-power-health">
+          <span>我方 HP {value ? `${value.target_hp}/${value.max_hp}${value.health_source === "maximum" ? "（最大）" : ""}` : "等待计算"}</span>
+          <span role="status" aria-live="polite">{loading ? "计算中" : ""}</span>
+        </div>
+      </header>
+      <div className={`compact-required-power-result-grid${loading ? " is-loading" : ""}`} role="table" aria-label="判死威力">
+        {(["physical", "magical"] as const).map((kind, index) => (
+          <Fragment key={kind}>
+            <section className="compact-required-power-type" role="rowgroup" aria-label={kind === "physical" ? "物攻" : "魔攻"}>
+              <div className="compact-required-power-type-icon">
+                <PickerIcon value={kind === "physical" ? "物攻" : "魔攻"} kind="skill-type" />
+              </div>
+              <div className="compact-required-power-matrix compact-death-power-matrix result-matrix" style={{ gridTemplateColumns: `repeat(${Math.max(1, value?.[kind].length || 1)}, minmax(0, 1fr))` }}>
+                {(value?.[kind] || []).map((entry, rowIndex) => <div className={`result-matrix-header${rowIndex === (value?.[kind]?.length || 0) - 1 ? " result-matrix-edge-right" : ""}`} key={entry.attack_label}>{entry.attack_label}</div>)}
+                {(value?.[kind] || []).map((entry, rowIndex) => <div className={`result-matrix-cell${rowIndex === (value?.[kind]?.length || 0) - 1 ? " result-matrix-edge-right" : ""}`} key={`${entry.attack_label}-value`}>{entry.required_power}</div>)}
+              </div>
+            </section>
+            {index === 0 ? <span className="compact-required-power-loading" role="status" aria-live="polite">{loading ? "计算中" : ""}</span> : null}
+          </Fragment>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CompactRequiredPowerView({ value, healthPercent, loading = false, onHealthPercentChange, onResetHealthPercent, overlayId, layout, onLayoutChange }: {
+  value: CompactRequiredPowerResponse;
+  healthPercent: number;
+  loading?: boolean;
+  onHealthPercentChange: (value: number) => void;
+  onResetHealthPercent: () => void;
+} & ResultPanelLayoutProps) {
+  const [localPosition, setLocalPosition] = useState({ x: 80, y: 88 });
+  const [draftHealthPercent, setDraftHealthPercent] = useState(healthPercent);
+  const position = layout || localPosition;
+  const panelRef = useRef<HTMLElement | null>(null);
+  const healthCalculationTimerRef = useRef<number | undefined>(undefined);
+  const setPosition = useResultPanelLayout(panelRef, layout, onLayoutChange, setLocalPosition);
+  const dragRef = useRef<{ pointerX: number; pointerY: number; x: number; y: number } | null>(null);
+
+  useEffect(() => setDraftHealthPercent(healthPercent), [healthPercent]);
+  useEffect(() => () => window.clearTimeout(healthCalculationTimerRef.current), []);
+
+  function updateHealthPercent(value: number) {
+    setDraftHealthPercent(value);
+    window.clearTimeout(healthCalculationTimerRef.current);
+    healthCalculationTimerRef.current = window.setTimeout(() => onHealthPercentChange(value), 400);
+  }
+
+  function startDrag(event: ReactPointerEvent<HTMLElement>) {
+    if ((event.target as HTMLElement).closest("button, input, .plugin-resize-edge")) return;
+    event.preventDefault();
+    dragRef.current = { pointerX: event.clientX, pointerY: event.clientY, x: position.x, y: position.y };
+    const move = (moveEvent: PointerEvent) => {
+      const start = dragRef.current;
+      if (!start) return;
+      setPosition({ x: Math.max(8, start.x + moveEvent.clientX - start.pointerX), y: Math.max(8, start.y + moveEvent.clientY - start.pointerY) });
+    };
+    const stop = () => {
+      dragRef.current = null;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+  }
+
+  const formatRange = (range: { min: number; max: number } | null) => range ? range.min === range.max ? String(range.min) : `${range.min}-${range.max}` : "-";
+  return (
+    <section ref={panelRef} className="result-floating compact-required-power-panel" data-overlay-control data-plugin-resizable data-plugin-overlay-id={overlayId} style={{ left: position.x, top: position.y, ...(layout ? { width: layout.width, height: layout.height, ...pluginContentStyle(layout) } : {}) }}>
+      <PluginResizeEdges />
+      <header className="compact-required-power-header" onPointerDown={startDrag}>
+        <strong>击杀威力</strong>
+        <div className="compact-required-power-health">
+          <span>敌方 HP</span>
+          <NumberInput value={draftHealthPercent} min={1} max={100} step={1} deferValidation onChange={updateHealthPercent} />
+          <span>%</span>
+          <RefreshButton label="恢复上次识别" onClick={onResetHealthPercent} />
+        </div>
+      </header>
+      {value.warning ? <p className="compact-required-power-warning" role="alert">{value.warning}</p> : <div className={`compact-required-power-result-grid${loading ? " is-loading" : ""}`} role="table" aria-label="击杀威力">
+        {(["physical", "magical"] as const).map((kind, index) => (
+          <Fragment key={kind}>
+          <section className="compact-required-power-type" role="rowgroup" aria-label={kind === "physical" ? "物攻" : "魔攻"}>
+            <div className="compact-required-power-type-icon">
+              <PickerIcon value={kind === "physical" ? "物攻" : "魔攻"} kind="skill-type" />
+            </div>
+            <div className="compact-required-power-matrix result-matrix">
+              <div className="result-matrix-header">{value.hp_labels[0].includes("性格") ? "生命++" : "生命+"}</div>
+              <div className="result-matrix-header result-matrix-edge-right">{value.hp_labels[1].includes("性格") ? "生命++" : "生命+"}</div>
+              {value.rows.map((row) => <Fragment key={row.defense_label}>
+                <div className="result-matrix-cell" role="cell" aria-label={`${row.defense_label}，${value.hp_labels[0]}`} title={`${row.defense_label}，${value.hp_labels[0]}`}>{formatRange(row[kind][0])}</div>
+                <div className="result-matrix-cell result-matrix-edge-right" role="cell" aria-label={`${row.defense_label}，${value.hp_labels[1]}`} title={`${row.defense_label}，${value.hp_labels[1]}`}>{formatRange(row[kind][1])}</div>
+              </Fragment>)}
+            </div>
+          </section>
+          {index === 0 ? <span className="compact-required-power-loading" role="status" aria-live="polite">{loading ? "计算中" : ""}</span> : null}
+          </Fragment>
+        ))}
+      </div>}
+    </section>
+  );
+}
+
 function EnemyAttackSkillPanel({ value, onBack, onPickSkill, onClose, overlayId, layout, onLayoutChange }: { value: EnemyAttackSkillResponse; onBack?: () => void; onPickSkill: () => void; onClose: () => void } & ResultPanelLayoutProps) {
   const [localPosition, setLocalPosition] = useState<{ x: number; y: number } | null>(null);
   const position = layout || localPosition;
@@ -547,4 +688,4 @@ function EnemyAttackSkillPanel({ value, onBack, onPickSkill, onClose, overlayId,
   );
 }
 
-export { uniqueByOrder, ResultView, RequiredPowerView, EnemyAttackSkillPanel };
+export { uniqueByOrder, ResultView, RequiredPowerView, CompactDeathPowerView, CompactRequiredPowerView, EnemyAttackSkillPanel };

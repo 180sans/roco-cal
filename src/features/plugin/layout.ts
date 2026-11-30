@@ -215,6 +215,12 @@ function defaultPluginOverlayLayout(id: string): PluginOverlayLayout {
   if (id === "action") {
     return { x: Math.max(8, Math.round(window.innerWidth / 2 - 210)), y: 76, width: 420, height: 48 };
   }
+  if (id === "compact-required-power") {
+    return { x: Math.max(8, Math.round(window.innerWidth / 2 - 340)), y: 240, width: 680, height: 178 };
+  }
+  if (id === "compact-death-power") {
+    return { x: Math.max(8, Math.round(window.innerWidth / 2 - 210)), y: 430, width: 420, height: 174 };
+  }
   if (id === "recognition-status") {
     return { x: 18, y: 18, width: 240, height: 70 };
   }

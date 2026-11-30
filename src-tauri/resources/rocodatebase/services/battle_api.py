@@ -486,3 +486,372 @@ def calculate_required_power(payload: dict[str, Any]) -> dict[str, Any]:
         for result in results:
             rows.append({"attack_type": label, "attacker_label": result["atk_label"], "required_power": result["required_power"]})
     return {"target_hp": target_hp, "rows": rows}
+
+
+def calculate_compact_required_power(payload: dict[str, Any]) -> dict[str, Any]:
+    import math
+
+    from core.damresult import (
+        battle_damage,
+        calculate_damage,
+        generate_atk_scenarios,
+        generate_def_scenarios,
+        generate_hp_scenarios,
+        parse_personality,
+        resolve_personality_candidates,
+    )
+    from core.calshuxing import calc_attr
+    from core.find_pets import pets_dataset
+
+    attacker = payload.get("attacker") or {}
+    defender = payload.get("defender") or {}
+    health_percent = max(1, min(100, int(round(float(payload.get("health_percent") or 100)))))
+    weather = payload.get("weather") or "none"
+    base_attacker_args = unit_args._attacker_args(attacker)
+    base_defender_args = unit_args._defender_args(defender)
+    attacker_data = pets_dataset.find(
+        base_attacker_args["attacker_name"],
+        devolution=base_attacker_args["attacker_devolution"],
+        mega=base_attacker_args["attacker_mega"],
+    )
+    element = (attacker_data.get("elements") or ["普通"])[0]
+
+    attacker_iv = base_attacker_args.get("attacker_iv") or {}
+    attacker_personality = parse_personality(
+        base_attacker_args.get("attacker_personality_bouns"),
+        base_attacker_args.get("attacker_personality_down"),
+    )
+    has_attack_talent = any(attacker_iv.get(stat) is not None for stat in ("atk", "mag"))
+    if not has_attack_talent and not attacker_personality:
+        return {
+            "health_percent": health_percent,
+            "hp_labels": ["加生命天分加性格", "加生命天分"],
+            "rows": [],
+            "warning": "警告：我方未配置物攻/魔攻天分和性格，无法计算击杀威力",
+        }
+    defender_iv = base_defender_args.get("defender_iv") or {}
+    hp_candidates = resolve_personality_candidates(
+        base_defender_args.get("defender_personality_bouns"),
+        base_defender_args.get("defender_personality_down"),
+        "hp",
+    )
+    active_hp_labels = {
+        scenario["hp_label"]
+        for scenario in generate_hp_scenarios(defender_iv.get("hp"), hp_candidates)
+    }
+
+    def configured_attacker_args() -> dict[str, Any]:
+        args = dict(base_attacker_args)
+        iv = dict(args.get("attacker_iv") or {})
+        args["attacker_iv"] = iv
+        args["attacker_trait_runtime"] = None
+        args["attacker_mark_state"] = {}
+        args["attacker_phys_atk_buff"] = 0
+        args["attacker_mag_atk_buff"] = 0
+        args["power_multiplier"] = None
+        args["light_power_multiplier"] = 0
+        args["power_bonus"] = 0
+        args["combo_plus"] = 0
+        args["combo_mul"] = 1
+        args["usage_time_plus"] = 0
+        return args
+
+    probe_defender_args = dict(base_defender_args)
+    probe_defender_iv = dict(probe_defender_args.get("defender_iv") or {})
+    probe_defender_iv["hp"] = None
+    probe_defender_args["defender_iv"] = probe_defender_iv
+    probe_defender_args["defender_personality_bouns"] = None
+    probe_defender_args["defender_personality_down"] = None
+    probe_defender_args["defender_trait_runtime"] = None
+    probe_defender_args["defender_phys_def_buff"] = 0
+    probe_defender_args["defender_mag_def_buff"] = 0
+    probe_defender_args["defender_starfall_mark_stacks"] = 0
+    probe_skill = {
+        "name": "精简计算生命探测",
+        "effect": "攻击",
+        "resolved_cases": [{"case_label": "探测", "is_triggered": False, "skill_power": 1, "type": "物攻", "element": element}],
+    }
+    hp_probe = battle_damage(
+        **configured_attacker_args(),
+        **probe_defender_args,
+        weather=weather,
+        skill_data_override=probe_skill,
+    )
+    hp_results = hp_probe[0]["hp_results"] if hp_probe else []
+    hp_scenarios = []
+    seen_hp = set()
+    for item in hp_results:
+        hp = int(item["hp"])
+        if hp in seen_hp:
+            continue
+        seen_hp.add(hp)
+        hp_scenarios.append({"label": item["hp_label"], "hp": hp})
+    if len(hp_scenarios) < 2:
+        raise ValueError("无法生成两种敌方血量场景")
+
+    def hp_interval(max_hp: int) -> tuple[int, int]:
+        low = max(1, math.floor((health_percent - 1) * max_hp / 100) + 1)
+        high = max(low, math.floor(health_percent * max_hp / 100))
+        return low, high
+
+    defender_data = pets_dataset.find(
+        base_defender_args["defender_name"],
+        devolution=base_defender_args["defender_devolution"],
+        mega=base_defender_args["defender_mega"],
+    )
+    if not defender_data:
+        raise ValueError("未找到敌方精灵，无法计算击杀威力")
+
+    def raw_required_power(atk: int, defense: int, target_hp: int) -> int:
+        result = calculate_damage(
+            atk=atk,
+            defense=defense,
+            hp=target_hp,
+            power_multiplier=None,
+            power_bonus=0,
+            atk_buff=0,
+            enemy_def_buff=0,
+            damage_reductions=None,
+            type_bonus=0,
+            advantage=1,
+            combo=1,
+            usage_time=1,
+            atk_lv=60,
+        )
+        return int(result["required_skill_power_ceil"])
+
+    rows = []
+    defense_scenarios = (("防御+", 10, False), ("防御", 0, False), ("防御-", 0, True))
+    attack_scenarios = (("物攻", "atk", "def"), ("魔攻", "mag", "res"))
+    for defense_label, defense_iv, defense_down in defense_scenarios:
+        row: dict[str, Any] = {"defense_label": defense_label, "physical": [None, None], "magical": [None, None]}
+        for attack_type, attack_attribute, defense_attribute in attack_scenarios:
+            stat_label = "防御" if defense_attribute == "def" else "魔抗"
+            expected_def_label = f"减{stat_label}性格" if defense_down else f"加{stat_label}天分" if defense_iv else f"正常{stat_label}"
+            defense_iv_value = defender_iv.get(defense_attribute)
+            defense_candidates = resolve_personality_candidates(
+                base_defender_args.get("defender_personality_bouns"),
+                base_defender_args.get("defender_personality_down"),
+                defense_attribute,
+            )
+            defense_scenario = next(
+                (
+                    scenario
+                    for scenario in generate_def_scenarios(defense_iv_value, defense_candidates, defense_attribute)
+                    if scenario["def_label"] == expected_def_label
+                ),
+                None,
+            )
+            if defense_scenario is None:
+                continue
+            attack_candidates = resolve_personality_candidates(
+                base_attacker_args.get("attacker_personality_bouns"),
+                base_attacker_args.get("attacker_personality_down"),
+                attack_attribute,
+            )
+            attack_scenarios = generate_atk_scenarios(
+                attacker_iv.get(attack_attribute),
+                attack_candidates,
+                attack_attribute,
+            )
+            attack_values = [
+                calc_attr(
+                    attr_name=attack_attribute,
+                    race_value=attacker_data[attack_attribute],
+                    iv=scenario["atk_iv"],
+                    level=60,
+                    personality_bonus=scenario["atk_personality"],
+                )
+                for scenario in attack_scenarios
+            ]
+            if not attack_values:
+                continue
+            defense = calc_attr(
+                attr_name=defense_attribute,
+                race_value=defender_data[defense_attribute],
+                iv=defense_scenario["def_iv"],
+                level=60,
+                star=5,
+                personality_bonus=defense_scenario["def_personality"],
+            )
+            bounds: list[dict[str, int] | None] = []
+            for hp_scenario in hp_scenarios[:2]:
+                if hp_scenario["label"] not in active_hp_labels:
+                    bounds.append(None)
+                    continue
+                low_hp, high_hp = hp_interval(hp_scenario["hp"])
+                bounds.append({
+                    "min": min(raw_required_power(atk, defense, low_hp) for atk in attack_values),
+                    "max": max(raw_required_power(atk, defense, high_hp) for atk in attack_values),
+                })
+            row["physical" if attack_type == "物攻" else "magical"] = bounds
+        rows.append(row)
+
+    return {
+        "health_percent": health_percent,
+        "hp_labels": [scenario["label"] for scenario in hp_scenarios[:2]],
+        "rows": rows,
+        "warning": None,
+    }
+
+
+def calculate_compact_death_power(payload: dict[str, Any]) -> dict[str, Any]:
+    from core.calshuxing import calc_attr
+    from core.damresult import (
+        calculate_damage,
+        generate_atk_scenarios,
+        generate_def_scenarios,
+        parse_personality,
+        resolve_personality_candidates,
+    )
+    from core.find_pets import pets_dataset
+
+    target = payload.get("attacker") or {}
+    killer = payload.get("defender") or {}
+    recognized_hp = int(payload.get("target_hp") or 0)
+
+    target_args = unit_args._defender_args(target)
+    attacker_args = unit_args._attacker_args(killer)
+    attacker_args.update({
+        "attacker_phys_atk_buff": 0,
+        "attacker_mag_atk_buff": 0,
+        "attacker_trait_runtime": None,
+        "attacker_mark_state": {},
+        "power_multiplier": None,
+        "light_power_multiplier": 0,
+        "power_bonus": 0,
+        "combo_plus": 0,
+        "combo_mul": 1,
+        "usage_time_plus": 0,
+    })
+    target_args.update({
+        "defender_trait_runtime": None,
+        "defender_phys_def_buff": 0,
+        "defender_mag_def_buff": 0,
+        "defender_starfall_mark_stacks": 0,
+    })
+    target_iv = dict(target_args.get("defender_iv") or {})
+
+    for stat in ("hp", "def", "res"):
+        if target_iv.get(stat) is None:
+            target_iv[stat] = 0
+    target_args["defender_iv"] = target_iv
+
+    target_personality = parse_personality(
+        target_args.get("defender_personality_bouns"),
+        target_args.get("defender_personality_down"),
+    )
+    used_stats = set(target_personality)
+    if not any(value > 0 for value in target_personality.values()):
+        target_personality["spd"] = 0.2
+        used_stats.add("spd")
+    if not any(value < 0 for value in target_personality.values()):
+        marker = next(stat for stat in ("spd", "atk", "mag") if stat not in used_stats)
+        target_personality[marker] = -0.1
+    positive = next(((stat, value) for stat, value in target_personality.items() if value > 0), None)
+    negative = next(((stat, value) for stat, value in target_personality.items() if value < 0), None)
+    target_args["defender_personality_bouns"] = f"{positive[0]}:{positive[1]}" if positive else None
+    target_args["defender_personality_down"] = f"{negative[0]}:{abs(negative[1])}" if negative else None
+
+    target_data = pets_dataset.find(
+        target_args["defender_name"],
+        devolution=target_args["defender_devolution"],
+        mega=target_args["defender_mega"],
+    )
+    if not target_data:
+        raise ValueError("未找到我方精灵，无法计算判死威力")
+    max_hp = int(calc_attr(
+        attr_name="hp",
+        race_value=target_data["hp"],
+        iv=target_iv["hp"],
+        level=60,
+        star=5,
+        personality_bonus=target_personality.get("hp", 0),
+    ))
+    target_hp = recognized_hp if recognized_hp > 0 else max_hp
+    health_source = "recognized" if recognized_hp > 0 else "maximum"
+
+    killer_data = pets_dataset.find(
+        attacker_args["attacker_name"],
+        devolution=attacker_args["attacker_devolution"],
+        mega=attacker_args["attacker_mega"],
+    )
+    if not killer_data:
+        raise ValueError("未找到敌方精灵，无法计算判死威力")
+
+    def required_powers(attack_stat: str, defense_stat: str) -> list[dict[str, Any]]:
+        attack_candidates = resolve_personality_candidates(
+            attacker_args.get("attacker_personality_bouns"),
+            attacker_args.get("attacker_personality_down"),
+            attack_stat,
+        )
+        defense_candidates = resolve_personality_candidates(
+            target_args.get("defender_personality_bouns"),
+            target_args.get("defender_personality_down"),
+            defense_stat,
+        )
+        attack_scenarios = generate_atk_scenarios(
+            (attacker_args.get("attacker_iv") or {}).get(attack_stat),
+            attack_candidates,
+            attack_stat,
+        )
+        defense_scenarios = generate_def_scenarios(
+            target_iv.get(defense_stat),
+            defense_candidates,
+            defense_stat,
+        )
+        if not attack_scenarios or len(defense_scenarios) != 1:
+            raise ValueError("没有可用的攻击与防御场景")
+        defense_scenario = defense_scenarios[0]
+        defense = calc_attr(
+            attr_name=defense_stat,
+            race_value=target_data[defense_stat],
+            iv=defense_scenario["def_iv"],
+            level=60,
+            star=5,
+            personality_bonus=defense_scenario["def_personality"],
+        )
+        labels = {
+            f"加{('攻击' if attack_stat == 'atk' else '魔攻')}天分加性格": "攻击++",
+            f"加{('攻击' if attack_stat == 'atk' else '魔攻')}天分": "攻击+",
+            f"正常{('攻击' if attack_stat == 'atk' else '魔攻')}": "攻击",
+        }
+        by_label = {}
+        for scenario in attack_scenarios:
+            atk = calc_attr(
+                attr_name=attack_stat,
+                race_value=killer_data[attack_stat],
+                iv=scenario["atk_iv"],
+                level=60,
+                personality_bonus=scenario["atk_personality"],
+            )
+            result = calculate_damage(
+                atk=atk,
+                defense=defense,
+                hp=target_hp,
+                power_multiplier=None,
+                power_bonus=0,
+                atk_buff=0,
+                enemy_def_buff=0,
+                damage_reductions=None,
+                type_bonus=0,
+                advantage=1,
+                combo=1,
+                usage_time=1,
+                atk_lv=60,
+            )
+            label = labels.get(scenario["atk_label"], scenario["atk_label"])
+            by_label[label] = int(result["required_skill_power_ceil"])
+        return [
+            {"attack_label": label, "required_power": by_label[label]}
+            for label in ("攻击++", "攻击+", "攻击")
+            if label in by_label
+        ]
+
+    return {
+        "target_hp": target_hp,
+        "max_hp": max_hp,
+        "health_source": health_source,
+        "physical": required_powers("atk", "def"),
+        "magical": required_powers("mag", "res"),
+    }

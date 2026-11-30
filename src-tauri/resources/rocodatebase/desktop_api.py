@@ -81,6 +81,8 @@ def main() -> int:
         "calculate-watch-advantages": battle_api.calculate_watch_advantages,
         "calculate-willpower": battle_api.calculate_willpower,
         "calculate-required-power": battle_api.calculate_required_power,
+        "calculate-compact-required-power": battle_api.calculate_compact_required_power,
+        "calculate-compact-death-power": battle_api.calculate_compact_death_power,
     }
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=[*handlers, "persistent-worker"])
