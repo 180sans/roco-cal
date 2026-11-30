@@ -338,6 +338,8 @@ body:has(.battle-page.mixed-active) .app-header,
 .app-shell:not(.overlay-attached) .battle-page.plugin-mode > .team-layout-actions .mode-switch button.active,
 .battle-page.immersive-mode.plugin-mode .team-action-shortcuts button[aria-pressed="true"],
 .battle-page.immersive-mode.plugin-mode .team-action-shortcuts button[aria-pressed="true"]:hover,
+.battle-page.immersive-mode.plugin-mode .team-action-flow .team-action-shortcut-button[aria-pressed="true"],
+.battle-page.immersive-mode.plugin-mode .team-action-flow .team-action-shortcut-button[aria-pressed="true"]:hover,
 .battle-page.immersive-mode.plugin-mode .team-bonus-toolbar .bonus-tool-button[aria-pressed="true"],
 .battle-page.immersive-mode.plugin-mode .team-bonus-toolbar .bonus-tool-button[aria-pressed="true"]:hover {
   background: var(--ov-accent-bg) !important;
@@ -1177,6 +1179,14 @@ body:has(.plugin-mode) .app-header .weather-panel {
 .plugin-visibility-settings { display: grid; gap: 12px; }
 .plugin-visibility-option { align-items: center; display: inline-flex; gap: 6px; margin: 6px 16px 6px 0; }
 .plugin-visibility-option input[type="checkbox"] { height: 16px; min-width: 16px; width: 16px; }
+.plugin-action-order { display: grid; gap: 4px; position: relative; }
+.plugin-action-order-row { display: flex; align-items: center; gap: 8px; border-radius: 4px; transition: background 120ms, opacity 120ms; }
+.plugin-action-order-row.dragging { background: #e8f2ff; opacity: 0.3; }
+.plugin-action-drag-preview { background: #fff; border: 1px solid #90b6e2; box-shadow: 0 8px 24px rgba(20, 31, 43, 0.2); box-sizing: border-box; pointer-events: none; position: fixed; user-select: none; z-index: 2100; }
+.plugin-action-order-row .plugin-visibility-option { margin: 6px 0; }
+.plugin-action-drag-handle { cursor: grab; touch-action: none; user-select: none; }
+.plugin-action-order-row.dragging .plugin-action-drag-handle,
+.plugin-action-drag-preview .plugin-action-drag-handle { cursor: grabbing; }
 .detection-toast {
   position: absolute;
   left: 50%;
@@ -1766,6 +1776,21 @@ body:has(.plugin-mode) .app-header .weather-panel {
   margin-bottom: 4px;
 }
 
+.watch-skill-groups {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.watch-skill-tag-group {
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  width: max-content;
+}
+
 .watch-skill-list {
   display: grid;
   gap: 3px;
@@ -1774,6 +1799,31 @@ body:has(.plugin-mode) .app-header .weather-panel {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
+}
+
+.watch-skill-list::-webkit-scrollbar {
+  background: transparent;
+  width: 4px;
+}
+
+.watch-skill-list::-webkit-scrollbar-track,
+.watch-skill-list::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.watch-skill-list::-webkit-scrollbar-thumb {
+  background: rgba(154, 168, 181, 0.6);
+  border-radius: 4px;
+}
+
+.watch-skill-list::-webkit-scrollbar-thumb:hover {
+  background: var(--ov-text-muted, #667789);
+}
+
+.watch-skill-list::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
 }
 
 .watch-skill-item {
@@ -1883,6 +1933,27 @@ body:has(.plugin-mode) .app-header .weather-panel {
   height: auto;
 }
 
+.battle-page.plugin-mode .team-action-floating:not(.compact-plugin-action) {
+  min-height: min-content;
+}
+
+.battle-page.plugin-mode .team-action-flow {
+  align-content: start;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.team-action-buff-application {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .team-action-shortcuts {
   align-content: start;
   display: grid;
@@ -1901,7 +1972,8 @@ body:has(.plugin-mode) .app-header .weather-panel {
 .shortcut-setting-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .shortcut-setting-row > span { flex: 1; }
 
-.team-action-shortcuts button {
+.team-action-shortcuts button,
+.team-action-flow .team-action-shortcut-button {
   flex: 1 0 auto;
   font-size: var(--calc-button-font-size);
   height: var(--calc-button-height);
@@ -1909,7 +1981,14 @@ body:has(.plugin-mode) .app-header .weather-panel {
   white-space: nowrap;
 }
 
+.team-action-flow .team-action-shortcut-button {
+  flex: 0 0 auto;
+  /* 实际文本宽度增加 20%，保留原有两侧内边距与边框。 */
+  width: calc(var(--shortcut-text-width) * 1.2 + 10px);
+}
+
 .team-action-shortcuts button[aria-pressed="true"],
+.team-action-flow .team-action-shortcut-button[aria-pressed="true"],
 .battle-page.plugin-mode .team-bonus-toolbar .bonus-tool-button[aria-pressed="true"] {
   background: #23785e;
   border-color: #1c614c;
@@ -1982,11 +2061,11 @@ body:has(.plugin-mode) .app-header .weather-panel {
   width: var(--buff-option-width);
 }
 
-/* 计算框宽度是用户拉出来的；多出来的宽度交给 buff 选择框吸收，不再留成空白。 */
-.battle-page.plugin-mode .team-action-floating .buff-option-select {
-  flex: 1 1 var(--buff-option-width);
-  min-width: var(--buff-option-width);
-  width: auto;
+/* buff应用作为一个排序项，框宽不足时内部仍按选项、应用、反向依次换行。 */
+.battle-page.plugin-mode .team-action-buff-application .buff-option-select {
+  flex: 0 1 160px;
+  max-width: 100%;
+  width: 160px;
 }
 
 .roster,
@@ -2231,6 +2310,17 @@ body:has(.plugin-mode) .app-header .weather-panel {
   border-color: #bfc6cd;
   color: #111;
   min-width: 0;
+}
+
+.battle-page.plugin-mode .team-bonus-toolbar {
+  align-content: start;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  min-height: min-content;
+}
+
+.battle-page.plugin-mode .team-bonus-toolbar .bonus-tool-button {
+  flex: 0 0 auto;
 }
 
 .bonus-tool-button.dedication { font-size: var(--dedication-button-font-size); height: var(--dedication-button-height); width: var(--dedication-button-width); }
@@ -3146,8 +3236,7 @@ body:has(.plugin-mode) .app-header .weather-panel {
   font-weight: 700;
 }
 
-.other-bonus-category,
-.watch-skill-tag-group + .watch-skill-tag-group {
+.other-bonus-category {
   margin-top: 6px;
 }
 

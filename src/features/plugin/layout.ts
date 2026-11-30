@@ -2,6 +2,7 @@ import { type PickerConfigs } from "../../services/desktopTypes";
 import { type CSSProperties } from "react";
 import { uiTokenValues } from "../settings/uiTokens";
 import { type BonusToolPositions } from "../../domain/unitState";
+import { PLUGIN_SHORTCUTS } from "../../shared/pluginShortcuts";
 
 type TeamRegionId =
   | "left-roster"
@@ -38,14 +39,45 @@ const PLUGIN_VISIBILITY_GROUPS = [
     title: `${side === "left" ? "我方" : "敌方"}其他框`,
     items: [[`${side}-other`, "整个其他框"], [`${side}-willpower`, "愿力"], [`${side}-dedication`, "奉献"], [`${side}-marks`, "印记"], [`${side}-thunderstorm`, "雷暴"]],
   })),
-  { title: "计算和对局重置框", items: [["action-calculate", "计算"], ["action-options", "Buff 选项"], ["action-apply", "应用"], ["action-reverse", "反向"]] },
 ];
+
+export const PLUGIN_ACTION_ITEMS = [
+  { id: "action-calculate", label: "计算" },
+  { id: "action-reset", label: "对局重置" },
+  { id: "action-buff", label: "buff应用" },
+  ...PLUGIN_SHORTCUTS.filter((item) => item.row !== null).map(({ id, label }) => ({ id, label })),
+];
+
+export function savedPluginActionOrder(configs: PickerConfigs): string[] {
+  const saved = configs.team_layout?.plugin_action_order;
+  const ids = PLUGIN_ACTION_ITEMS.map((item) => item.id);
+  return [...new Set([...(Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string" && ids.includes(id)) : []), ...ids])];
+}
+
+export const PLUGIN_BONUS_ITEMS = [
+  { id: "willpower", label: "愿力" },
+  { id: "dedication", label: "奉献" },
+  { id: "marks", label: "印记" },
+  { id: "thunderstorm", label: "雷暴" },
+] as const;
+
+export type PluginBonusId = typeof PLUGIN_BONUS_ITEMS[number]["id"];
+
+export function savedPluginBonusOrder(configs: PickerConfigs, side: "left" | "right"): PluginBonusId[] {
+  const saved = (configs.team_layout?.plugin_bonus_order as Record<string, unknown> | undefined)?.[side];
+  const ids: PluginBonusId[] = PLUGIN_BONUS_ITEMS.map((item) => item.id);
+  return [...new Set([...(Array.isArray(saved) ? saved.filter((id): id is PluginBonusId => ids.includes(id)) : []), ...ids])];
+}
 
 type PluginVisibility = Record<string, boolean>;
 
 function savedPluginVisibility(configs: PickerConfigs): PluginVisibility {
   const saved = configs.team_layout?.plugin_visibility as Record<string, unknown> | undefined;
-  return Object.fromEntries(PLUGIN_VISIBILITY_GROUPS.flatMap((group) => group.items.map(([key]) => [key, saved?.[key] !== false])));
+  return {
+    ...Object.fromEntries(PLUGIN_VISIBILITY_GROUPS.flatMap((group) => group.items.map(([key]) => [key, saved?.[key] !== false]))),
+    "action-calculate": saved?.["action-calculate"] !== false,
+    "action-buff": typeof saved?.["action-buff"] === "boolean" ? saved["action-buff"] : ["action-options", "action-apply", "action-reverse"].some((key) => saved?.[key] !== false),
+  };
 }
 
 type DetectionRegion = { x: number; y: number; width: number; height: number };
