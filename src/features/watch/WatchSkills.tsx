@@ -272,7 +272,7 @@ function EnemyWatchSkillsPanel({ layout, onLayoutChange, configuration, onConfig
       <div className="watch-skill-title">醒目技能 <select aria-label="插件醒目技能分组" value={group.id} onChange={(event) => onConfigurationChange((value) => ({ ...value, activeGroupId: event.target.value }))}>
         {configuration.groups.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select></div>
-      {matchedGroups.map(({ tag, matches }) => {
+      {matchedGroups.length ? <div className="watch-skill-groups">{matchedGroups.map(({ tag, matches }) => {
         const tagKey = JSON.stringify([group.id, tag]);
         const collapsed = Boolean(collapsedTags[tagKey]);
         return <div className="watch-skill-tag-group" key={tag}>
@@ -281,7 +281,7 @@ function EnemyWatchSkillsPanel({ layout, onLayoutChange, configuration, onConfig
             <span><EntityLabel kind="skill" value={skill.name} /></span>
           </div>)}</div> : null}
         </div>;
-      })}
+      })}</div> : null}
       {!matchedGroups.length ? <div className="watch-skill-empty">无</div> : null}
       {needsAdvantages && self.name && advantageData.key !== defenderKey && !advantageError ? <div className="watch-skill-empty">克制技能计算中…</div> : null}
       {advantageError || skillError ? <div className="error-text">{advantageError || skillError}</div> : null}

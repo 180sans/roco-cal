@@ -62,6 +62,9 @@ import {
   type RecognitionStatus,
   savedBonusToolPositions,
   savedPluginVisibility,
+  savedPluginActionOrder,
+  savedPluginBonusOrder,
+  PLUGIN_BONUS_ITEMS,
   type TeamRegionId,
   type TeamRegionPosition,
   defaultPluginOverlayLayout,
@@ -1919,8 +1922,9 @@ return (
         </> : null}
         {displayMode !== "plugin" || pluginLayoutMode === "full" ? <section className="team-bonus-toolbar team-left-bonus-toolbar" data-panel-state={panelState(bonusesArmed(leftOtherBonuses))} data-overlay-control data-plugin-resizable={displayMode === "plugin" || undefined} aria-label="己方其他加成">
           {displayMode === "plugin" ? <PluginResizeEdges /> : null}
-          <button className="bonus-tool-button willpower" onClick={() => void calculateWillpower("left")}>愿力</button>
-          {(["dedication", "marks", "thunderstorm"] as const).map((tool) => (
+          {(displayMode === "plugin" ? savedPluginBonusOrder(configs, "left") : PLUGIN_BONUS_ITEMS.map((item) => item.id)).map((tool) => tool === "willpower" ? (
+            <button key={tool} className="bonus-tool-button willpower" onClick={() => void calculateWillpower("left")}>愿力</button>
+          ) : (
             <button key={tool} className={`bonus-tool-button ${tool}${openBonusTools.some((panel) => panel.side === "left" && panel.tool === tool) ? " active" : ""}`} aria-pressed={openBonusTools.some((panel) => panel.side === "left" && panel.tool === tool)} onClick={() => openBonusTool("left", tool)}>
               {{ dedication: "奉献", marks: "印记", thunderstorm: "雷暴" }[tool]}
             </button>
@@ -1928,8 +1932,9 @@ return (
         </section> : null}
         {displayMode !== "plugin" || pluginLayoutMode === "full" ? <section className="team-bonus-toolbar team-right-bonus-toolbar" data-panel-state={panelState(bonusesArmed(rightOtherBonuses))} data-overlay-control data-plugin-resizable={displayMode === "plugin" || undefined} aria-label="敌方其他加成">
           {displayMode === "plugin" ? <PluginResizeEdges /> : null}
-          <button className="bonus-tool-button willpower" onClick={() => void calculateWillpower(displayMode === "plugin" ? "right" : undefined)}>愿力</button>
-          {(["dedication", "marks", "thunderstorm"] as const).map((tool) => (
+          {(displayMode === "plugin" ? savedPluginBonusOrder(configs, "right") : PLUGIN_BONUS_ITEMS.map((item) => item.id)).map((tool) => tool === "willpower" ? (
+            <button key={tool} className="bonus-tool-button willpower" onClick={() => void calculateWillpower(displayMode === "plugin" ? "right" : undefined)}>愿力</button>
+          ) : (
             <button key={tool} className={`bonus-tool-button ${tool}${openBonusTools.some((panel) => panel.side === "right" && panel.tool === tool) ? " active" : ""}`} aria-pressed={openBonusTools.some((panel) => panel.side === "right" && panel.tool === tool)} onClick={() => openBonusTool("right", tool)}>
               {{ dedication: "奉献", marks: "印记", thunderstorm: "雷暴" }[tool]}
             </button>
@@ -1992,7 +1997,7 @@ return (
             </div>
           </section>
         </section> : null}
-        <TeamActionPanel shortcuts={shortcuts} shortcutButtons={shortcutButtons} compactMode={displayMode === "plugin" && pluginLayoutMode === "compact"} onAdjustSkills={openSkillOrder} pluginMode={displayMode === "plugin"} visibility={pluginVisibility} layout={displayMode === "plugin" ? overlayLayout("action") : undefined} onLayoutChange={(partial) => updateOverlayLayout("action", partial)} leftAttacks={leftAttacks} onToggleDirection={() => setLeftAttacks((value) => !value)} onCalculate={() => displayMode === "plugin" && pluginLayoutMode === "compact" ? void calculateCompactRequiredPower(compactEnemyHealthPercent, true) : void calculate()} onRecognizeBattleLive={() => void recognizeDetection("battleLive")} onRecognizeBattleStart={() => void recognizeDetection("battleStart")} onOpenSelfBuff={() => openBuffShortcut("left")} onOpenEnemyBuff={() => openBuffShortcut("right")} onToggleQuickCalculate={() => quickCalculationActive ? hideQuickSkillResultsRef.current() : calculateQuickSkillsRef.current()} quickCalculationActive={quickCalculationActive} onRecognizeSkillPowers={() => void recognizeSkillPowers()} onCalculateEnemyAttack={() => calculateEnemyAttackSkillsRef.current()} onAlignTraitStacks={() => alignTraitStacksRef.current()} onApplyBuff={() => void applyBuff()} onReverseBuff={() => void applyBuff(undefined, true)} onResetBattle={resetBattle} targetHp={targetHp} onTargetHpChange={setTargetHp} onCalculateRequiredPower={() => void calculateRequiredPower()} buffOptions={buffOptions} selectedBuffOption={selectedBuffOption} onSelectBuffOption={setSelectedBuffOption} />
+        <TeamActionPanel shortcuts={shortcuts} shortcutButtons={shortcutButtons} actionOrder={savedPluginActionOrder(configs)} compactMode={displayMode === "plugin" && pluginLayoutMode === "compact"} onAdjustSkills={openSkillOrder} pluginMode={displayMode === "plugin"} visibility={pluginVisibility} layout={displayMode === "plugin" ? overlayLayout("action") : undefined} onLayoutChange={(partial) => updateOverlayLayout("action", partial)} leftAttacks={leftAttacks} onToggleDirection={() => setLeftAttacks((value) => !value)} onCalculate={() => displayMode === "plugin" && pluginLayoutMode === "compact" ? void calculateCompactRequiredPower(compactEnemyHealthPercent, true) : void calculate()} onRecognizeBattleLive={() => void recognizeDetection("battleLive")} onRecognizeBattleStart={() => void recognizeDetection("battleStart")} onOpenSelfBuff={() => openBuffShortcut("left")} onOpenEnemyBuff={() => openBuffShortcut("right")} onToggleQuickCalculate={() => quickCalculationActive ? hideQuickSkillResultsRef.current() : calculateQuickSkillsRef.current()} quickCalculationActive={quickCalculationActive} onRecognizeSkillPowers={() => void recognizeSkillPowers()} onCalculateEnemyAttack={() => calculateEnemyAttackSkillsRef.current()} onAlignTraitStacks={() => alignTraitStacksRef.current()} onApplyBuff={() => void applyBuff()} onReverseBuff={() => void applyBuff(undefined, true)} onResetBattle={resetBattle} targetHp={targetHp} onTargetHpChange={setTargetHp} onCalculateRequiredPower={() => void calculateRequiredPower()} buffOptions={buffOptions} selectedBuffOption={selectedBuffOption} onSelectBuffOption={setSelectedBuffOption} />
         {displayMode !== "plugin" || pluginLayoutMode === "full" ? openBonusTools.map(({ side: bonusSide, tool: bonusTool }) => (
           <BattleBonusToolPanel
             key={`${bonusSide}-${bonusTool}`}

@@ -15,6 +15,7 @@ import {
   snapToGrid,
   pluginContentStyle,
   type PanelState,
+  savedPluginActionOrder,
 } from "./layout";
 import { RefreshButton } from "../../components/common/ActionButtons";
 import { PLUGIN_SHORTCUTS, savedPluginShortcuts, savedShortcutButtons, shortcutAria, type PluginShortcutBindings, type PluginShortcutButtons } from "../../shared/pluginShortcuts";
@@ -112,6 +113,7 @@ function TeamActionPanel({
   onAdjustSkills,
   shortcuts = savedPluginShortcuts({}),
   shortcutButtons = savedShortcutButtons({}),
+  actionOrder = savedPluginActionOrder({}),
   onApplyBuff,
   onReverseBuff,
   onResetBattle,
@@ -142,6 +144,7 @@ function TeamActionPanel({
   onAdjustSkills: () => void;
   shortcuts?: PluginShortcutBindings;
   shortcutButtons?: PluginShortcutButtons;
+  actionOrder?: string[];
   onApplyBuff: () => void;
   onReverseBuff: () => void;
   onResetBattle: () => void;
@@ -159,11 +162,27 @@ function TeamActionPanel({
   }));
   const position = pluginMode && layout ? layout : normalPosition;
   const compactShortcutIds = ["battle-live", "battle-start", "enemy-attack"];
-  const shortcutRows = compactMode
-    ? [PLUGIN_SHORTCUTS.filter((item) => compactShortcutIds.includes(item.id))]
-    : [0, 1].map((row) => PLUGIN_SHORTCUTS.filter((item) => item.row === row && shortcutButtons[item.id] !== false)).filter((buttons) => buttons.length > 0);
+  const compactShortcuts = PLUGIN_SHORTCUTS.filter((item) => compactShortcutIds.includes(item.id));
   const dragRef = useRef<{ pointerX: number; pointerY: number; x: number; y: number } | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
+  const handlers: Record<string, () => void> = { "battle-live": onRecognizeBattleLive, "battle-start": onRecognizeBattleStart, "skill-powers": onRecognizeSkillPowers, "trait-align": onAlignTraitStacks, "self-buff": onOpenSelfBuff, "enemy-buff": onOpenEnemyBuff, "enemy-attack": onCalculateEnemyAttack, "skill-order": onAdjustSkills, "quick-calculate": onToggleQuickCalculate };
+  const buffSelect = <select
+    className="buff-option-select"
+    value={buffOptions.length ? selectedBuffOption : ""}
+    disabled={!buffOptions.length}
+    onChange={(event) => onSelectBuffOption(Number(event.target.value))}
+  >
+    {buffOptions.length ? buffOptions.map((option, index) => <option key={`${option.label}-${index}`} value={index}>{option.label}</option>) : <option value="">无可应用 Buff</option>}
+  </select>;
+
+  function shortcutButton(item: typeof PLUGIN_SHORTCUTS[number]) {
+    return <button key={item.id} ref={(button) => {
+      if (!button || !pluginMode || compactMode) return;
+      const text = document.createRange();
+      text.selectNodeContents(button);
+      button.style.setProperty("--shortcut-text-width", `${text.getBoundingClientRect().width}px`);
+    }} className="team-action-shortcut-button" type="button" title={compactMode ? item.label : `${item.label}${shortcuts[item.id] ? ` ${shortcuts[item.id]}` : ""}`} aria-keyshortcuts={shortcutAria(shortcuts[item.id])} aria-pressed={item.id === "quick-calculate" ? quickCalculationActive : undefined} onClick={handlers[item.id]}>{item.label}</button>;
+  }
 
   function clampToViewport(x: number, y: number) {
     const panelWidth = panelRef.current?.offsetWidth || 300;
@@ -209,28 +228,31 @@ function TeamActionPanel({
   return (
     <section ref={panelRef} className={`${pluginMode ? "team-action-floating" : "team-action-floating normal-team-action"}${compactMode ? " compact-plugin-action" : ""}`} data-panel-state="armed" data-overlay-control data-plugin-resizable={pluginMode || undefined} data-plugin-overlay-id={pluginMode ? "action" : undefined} style={{ left: position.x, top: position.y, width: pluginMode && layout ? layout.width : undefined, height: pluginMode && layout ? layout.height : undefined, ...(pluginMode ? pluginContentStyle(layout) : {}) }} onPointerDown={startDrag}>
       {pluginMode ? <PluginResizeEdges /> : null}
-      <div className="team-action-buttons">
-        {!compactMode && (!pluginMode || visibility?.["action-calculate"] !== false) ? <button className="calc-button" onClick={onCalculate}>计算</button> : null}
-        <RefreshButton className="calc-button" label="对局重置" onClick={onResetBattle} />
-        {!compactMode && (!pluginMode || visibility?.["action-options"] !== false) ? <select
-          className="buff-option-select"
-          value={buffOptions.length ? selectedBuffOption : ""}
-          disabled={!buffOptions.length}
-          onChange={(event) => onSelectBuffOption(Number(event.target.value))}
-        >
-          {buffOptions.length ? buffOptions.map((option, index) => <option key={`${option.label}-${index}`} value={index}>{option.label}</option>) : <option value="">无可应用 Buff</option>}
-        </select> : null}
-        {!compactMode && (!pluginMode || visibility?.["action-apply"] !== false) ? <button className="buff-button" onClick={onApplyBuff} disabled={!buffOptions.length}>应用</button> : null}
-        {!compactMode && pluginMode && visibility?.["action-reverse"] !== false ? <button className="buff-button" onClick={onReverseBuff} disabled={!buffOptions.length}>反向</button> : null}
-      </div>
-      {pluginMode && shortcutRows.length > 0 ? <div className="team-action-shortcuts">
-        {shortcutRows.map((buttons) => {
-          const handlers: Record<string, () => void> = { "battle-live": onRecognizeBattleLive, "battle-start": onRecognizeBattleStart, "skill-powers": onRecognizeSkillPowers, "trait-align": onAlignTraitStacks, "self-buff": onOpenSelfBuff, "enemy-buff": onOpenEnemyBuff, "enemy-attack": onCalculateEnemyAttack, "skill-order": onAdjustSkills, "quick-calculate": onToggleQuickCalculate };
-          return <div className="team-action-shortcut-row" key={buttons[0].row!}>
-            {buttons.map((item) => <button key={item.id} type="button" title={compactMode ? item.label : `${item.label}${shortcuts[item.id] ? ` ${shortcuts[item.id]}` : ""}`} aria-keyshortcuts={shortcutAria(shortcuts[item.id])} aria-pressed={item.id === "quick-calculate" ? quickCalculationActive : undefined} onClick={handlers[item.id]}>{item.label}</button>)}
-          </div>;
+      {pluginMode && !compactMode ? <div className="team-action-buttons team-action-flow">
+        {actionOrder.map((id) => {
+          if (id === "action-calculate") return visibility?.[id] !== false ? <button key={id} className="calc-button" onClick={onCalculate}>计算</button> : null;
+          if (id === "action-reset") return <RefreshButton key={id} className="calc-button" label="对局重置" onClick={onResetBattle} />;
+          if (id === "action-buff") return visibility?.[id] !== false ? <div key={id} className="team-action-buff-application">
+            {buffSelect}
+            <button className="buff-button" onClick={onApplyBuff} disabled={!buffOptions.length}>应用</button>
+            <button className="buff-button" onClick={onReverseBuff} disabled={!buffOptions.length}>反向</button>
+          </div> : null;
+          const item = PLUGIN_SHORTCUTS.find((item) => item.id === id && item.row !== null);
+          return item && shortcutButtons[id] !== false ? shortcutButton(item) : null;
         })}
-      </div> : null}
+      </div> : <>
+        <div className="team-action-buttons">
+          {!compactMode ? <button className="calc-button" onClick={onCalculate}>计算</button> : null}
+          <RefreshButton className="calc-button" label="对局重置" onClick={onResetBattle} />
+          {!compactMode ? buffSelect : null}
+          {!compactMode ? <button className="buff-button" onClick={onApplyBuff} disabled={!buffOptions.length}>应用</button> : null}
+        </div>
+        {pluginMode && compactMode ? <div className="team-action-shortcuts">
+          <div className="team-action-shortcut-row">
+            {compactShortcuts.map(shortcutButton)}
+          </div>
+        </div> : null}
+      </>}
     </section>
   );
 }
