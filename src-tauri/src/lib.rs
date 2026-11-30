@@ -282,6 +282,8 @@ pub fn run() {
             commands::battle::calculate_watch_advantages,
             commands::battle::calculate_willpower,
             commands::battle::calculate_required_power,
+            commands::battle::calculate_compact_required_power,
+            commands::battle::calculate_compact_death_power,
             commands::data::apply_skill_buffs,
             commands::data::skill_trigger_info,
             commands::data::save_preset,

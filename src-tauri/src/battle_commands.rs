@@ -13,6 +13,8 @@ pub const COMMANDS: &[(&str, ExecutionMode)] = &[
     ("calculate-watch-advantages", ExecutionMode::SingleShot),
     ("calculate-willpower", ExecutionMode::SingleShot),
     ("calculate-required-power", ExecutionMode::SingleShot),
+    ("calculate-compact-required-power", ExecutionMode::SingleShot),
+    ("calculate-compact-death-power", ExecutionMode::SingleShot),
 ];
 
 pub fn execution(command: &str) -> Result<ExecutionMode, String> {

@@ -3,7 +3,7 @@ import { savedPluginShortcuts, savedShortcutButtons, shortcutMatches } from "../
 import { trackPointerMovement } from "../../shared/pointerTracking";
 import { useBattleRecognition } from "./useBattleRecognition";
 import { useLatestEffect, useLatestRequest } from "../../services/useLatestRequest";
-import { selectBattleSides } from "../../domain/battleRequests";
+import { buildBattleUnits, selectBattleSides } from "../../domain/battleRequests";
 import { saveConfigPatch } from "../../services/configSaves";
 import { useOptimisticConfig } from "../../services/useOptimisticConfig";
 import {
@@ -16,6 +16,8 @@ import {
   type BattleResult,
   type QuickSkillResult,
   type RequiredPowerResponse,
+  type CompactRequiredPowerResponse,
+  type CompactDeathPowerResponse,
   type WillpowerResponse,
   type BuffOption,
   type BuffShortcutEntry,
@@ -30,10 +32,11 @@ import {
   useMemo,
   useEffect,
   useLayoutEffect,
+  type SetStateAction,
   type PointerEvent as ReactPointerEvent,
   type CSSProperties,
 } from "react";
-import { type EnemyAttackSkillResponse } from "../../enemyAttack";
+import { parseEnemyAttackHealth, type EnemyAttackSkillResponse } from "../../enemyAttack";
 import { desktopApi } from "../../services/desktopApi";
 
 import { beginPluginLongPressDrag, pluginResizeEdges } from "../../pluginLongPressDrag";
@@ -89,7 +92,7 @@ import {
 } from "../plugin/PluginPanels";
 import { asError } from "../../shared/errors";
 import { skillCardSlots } from "../../components/picker/skillPresentation";
-import { ResultView, RequiredPowerView, EnemyAttackSkillPanel } from "./Results";
+import { ResultView, RequiredPowerView, CompactDeathPowerView, CompactRequiredPowerView, EnemyAttackSkillPanel } from "./Results";
 import { useWatchConfiguration, EnemyWatchSkillsPanel } from "../watch/WatchSkills";
 import { Roster } from "./Roster";
 import { SpeedLine } from "./SpeedLine";
@@ -129,10 +132,16 @@ function TeamBattlePage({
   const teamValues = uiTokenValues(configs);
   const teamSlotCount = teamValues["team-slot-count"];
   const teamSkillCardCount = teamValues["team-skill-card-count"];
-  const [regionPositions, setRegionPositions] = useState<TeamRegionPositions>(() =>
+  const [fullRegionPositions, setFullRegionPositions] = useState<TeamRegionPositions>(() =>
     savedTeamRegionPositions(configs, teamValues["team-region-width"], teamValues["team-region-height"]),
   );
   const [overlayLayouts, setOverlayLayouts] = useState<PluginOverlayLayouts>(() => savedPluginOverlayLayouts(configs));
+  const [compactOverlayLayouts, setCompactOverlayLayouts] = useState<PluginOverlayLayouts>(() => savedPluginOverlayLayouts({ team_layout: { overlays: configs.team_layout?.compact_overlays } }));
+  const [pluginLayoutMode, setPluginLayoutMode] = useState<"full" | "compact">(configs.team_layout?.plugin_layout_mode === "compact" ? "compact" : "full");
+  const [compactRegionPositions, setCompactRegionPositions] = useState<TeamRegionPositions>(() => configs.team_layout?.compact_regions
+    ? savedTeamRegionPositions({ team_layout: { regions: configs.team_layout.compact_regions } }, teamValues["team-region-width"], teamValues["team-region-height"])
+    : savedTeamRegionPositions(configs, teamValues["team-region-width"], teamValues["team-region-height"]));
+  const [hasCompactRegionLayout, setHasCompactRegionLayout] = useState(Boolean(configs.team_layout?.compact_regions));
   const defaultOverlayLayoutsRef = useRef<PluginOverlayLayouts>({});
   const [detectionRegions, setDetectionRegions] = useState<DetectionRegions>(() => savedDetectionRegions(configs));
   const [detectionGroup, setDetectionGroup] = useState<DetectionGroup | null>(null);
@@ -148,13 +157,20 @@ function TeamBattlePage({
   });
   const [detectedHealth, setDetectedHealth] = useState({ enemy: "-", self: "-" });
   const [detectedSkillPowers, setDetectedSkillPowers] = useState(["-", "-", "-", "-"]);
-  const [detectionReadoutLayouts, setDetectionReadoutLayouts] = useState<DetectionReadoutLayouts>(() => savedDetectionReadoutLayouts(configs));
-  const [detectionReadoutCoordinateMode, setDetectionReadoutCoordinateMode] = useState<DetectionReadoutCoordinateMode>(() => savedDetectionReadoutCoordinateMode(configs));
+  const [fullDetectionReadoutLayouts, setFullDetectionReadoutLayouts] = useState<DetectionReadoutLayouts>(() => savedDetectionReadoutLayouts(configs));
+  const [compactDetectionReadoutLayouts, setCompactDetectionReadoutLayouts] = useState<DetectionReadoutLayouts>(() => savedDetectionReadoutLayouts(configs.team_layout?.compact_detection_readouts
+    ? { team_layout: { detection_readouts: configs.team_layout.compact_detection_readouts } }
+    : configs));
+  const [hasCompactDetectionReadoutLayout, setHasCompactDetectionReadoutLayout] = useState(Boolean(configs.team_layout?.compact_detection_readouts));
+  const [fullDetectionReadoutCoordinateMode, setFullDetectionReadoutCoordinateMode] = useState<DetectionReadoutCoordinateMode>(() => savedDetectionReadoutCoordinateMode(configs));
+  const [compactDetectionReadoutCoordinateMode, setCompactDetectionReadoutCoordinateMode] = useState<DetectionReadoutCoordinateMode>(() => savedDetectionReadoutCoordinateMode(configs.team_layout?.compact_detection_readouts
+    ? { team_layout: { detection_readouts: configs.team_layout.compact_detection_readouts } }
+    : configs));
   const [recognitionStatus, setRecognitionStatus] = useState<RecognitionStatus | null>(null);
   const recognitionBusyRef = useRef(false);
   const detectionRegionsRef = useRef(detectionRegions);
   const detectionRoiRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const detectionReadoutLayoutsRef = useRef(detectionReadoutLayouts);
+  const detectionReadoutLayoutsRef = useRef(fullDetectionReadoutLayouts);
   const detectionReadoutLayerRef = useRef<HTMLDivElement | null>(null);
   const detectionReadoutRefs = useRef<Record<keyof DetectionReadoutLayouts, HTMLElement | null>>({ health: null, powers: null });
   const [leftSlots, setLeftSlots] = useState<UnitState[]>(() => Array.from({ length: teamSlotCount }, blankUnit));
@@ -177,6 +193,12 @@ function TeamBattlePage({
   const [enemyAttackInitialResults, setEnemyAttackInitialResults] = useState<EnemyAttackSkillResponse | null>(null);
   const [targetHp, setTargetHp] = useState(0);
   const [requiredPower, setRequiredPower] = useState<RequiredPowerResponse | null>(null);
+  const [compactRequiredPower, setCompactRequiredPower] = useState<CompactRequiredPowerResponse | null>(null);
+  const [compactEnemyHealthPercent, setCompactEnemyHealthPercent] = useState(100);
+  const lastRecognizedEnemyHealthPercentRef = useRef(100);
+  const [compactPowerLoading, setCompactPowerLoading] = useState(false);
+  const [compactDeathPower, setCompactDeathPower] = useState<CompactDeathPowerResponse | null>(null);
+  const [compactDeathPowerLoading, setCompactDeathPowerLoading] = useState(false);
   const [willpower, setWillpower] = useState<WillpowerResponse | null>(null);
   const [selectedWillpowerElement, setSelectedWillpowerElement] = useState<string | null>(null);
   const [battleContext, setBattleContext] = useState<BattleContext | null>(null);
@@ -202,7 +224,11 @@ function TeamBattlePage({
     defaultOverlayLayoutsRef.current["buff-shortcut"] = { x: bounds.left, y: bounds.top, width: bounds.width, height: bounds.height };
   }, [buffShortcutSide, buffShortcutTab]);
   const [openBonusTools, setOpenBonusTools] = useState<Array<{ side: "left" | "right"; tool: BonusTool }>>([]);
-  const [bonusToolPositions, setBonusToolPositions] = useState<BonusToolPositions>(() => savedBonusToolPositions(configs));
+  const [fullBonusToolPositions, setFullBonusToolPositions] = useState<BonusToolPositions>(() => savedBonusToolPositions(configs));
+  const [compactBonusToolPositions, setCompactBonusToolPositions] = useState<BonusToolPositions>(() => savedBonusToolPositions(configs.team_layout?.compact_bonus_tool_positions
+    ? { team_layout: { bonus_tool_positions: configs.team_layout.compact_bonus_tool_positions } }
+    : configs));
+  const [hasCompactBonusToolLayout, setHasCompactBonusToolLayout] = useState(Boolean(configs.team_layout?.compact_bonus_tool_positions));
   const enemyAttackPayloadRef = useRef<EnemyAttackPayload | null>(null);
   const [enemySkillPicker, setEnemySkillPicker] = useState(false);
   const [enemySkillData, setEnemySkillData] = useState<SkillListResult>({ petSkills: [], allSkills: [] });
@@ -211,6 +237,8 @@ function TeamBattlePage({
   const resultRequests = useLatestRequest(calculationInputKey);
   const quickSkillRequests = useLatestRequest(calculationInputKey, teamSkillCardCount);
   const requiredPowerRequests = useLatestRequest(targetHp);
+  const compactPowerRequests = useLatestRequest();
+  const compactDeathPowerRequests = useLatestRequest();
   const enemyPickerRequests = useLatestRequest(enemyAttackPayloadRef.current);
   const [layoutMessage, setLayoutMessage] = useState("");
   const [targetHwnd, setTargetHwnd] = useState("");
@@ -231,6 +259,41 @@ function TeamBattlePage({
   const [displayMode, setDisplayMode] = useState<"normal" | "plugin">(
     configs.team_layout?.display_mode === "normal" ? "normal" : "plugin",
   );
+  const regionPositions = displayMode === "plugin" && pluginLayoutMode === "compact" && hasCompactRegionLayout
+    ? compactRegionPositions
+    : fullRegionPositions;
+  const compactLayoutActive = displayMode === "plugin" && pluginLayoutMode === "compact";
+  const detectionReadoutLayouts = compactLayoutActive && hasCompactDetectionReadoutLayout ? compactDetectionReadoutLayouts : fullDetectionReadoutLayouts;
+  const detectionReadoutCoordinateMode = compactLayoutActive && hasCompactDetectionReadoutLayout
+    ? compactDetectionReadoutCoordinateMode
+    : fullDetectionReadoutCoordinateMode;
+  const bonusToolPositions = compactLayoutActive && hasCompactBonusToolLayout ? compactBonusToolPositions : fullBonusToolPositions;
+
+  function setDetectionReadoutLayouts(update: SetStateAction<DetectionReadoutLayouts>) {
+    if (compactLayoutActive) {
+      setCompactDetectionReadoutLayouts((current) => typeof update === "function"
+        ? update(hasCompactDetectionReadoutLayout ? current : fullDetectionReadoutLayouts)
+        : update);
+      setHasCompactDetectionReadoutLayout(true);
+    } else setFullDetectionReadoutLayouts(update);
+  }
+
+  function setDetectionReadoutCoordinateMode(mode: DetectionReadoutCoordinateMode) {
+    if (compactLayoutActive) {
+      setCompactDetectionReadoutCoordinateMode(mode);
+      setHasCompactDetectionReadoutLayout(true);
+    }
+    else setFullDetectionReadoutCoordinateMode(mode);
+  }
+
+  function setBonusToolPositions(update: SetStateAction<BonusToolPositions>) {
+    if (compactLayoutActive) {
+      setCompactBonusToolPositions((current) => typeof update === "function"
+        ? update(hasCompactBonusToolLayout ? current : fullBonusToolPositions)
+        : update);
+      setHasCompactBonusToolLayout(true);
+    } else setFullBonusToolPositions(update);
+  }
   useEffect(() => { diagnostic("battle.context", { targetAttached, mixedMode, displayMode }); }, [targetAttached, mixedMode, displayMode]);
   const enemyAttackRequests = useLatestRequest(calculationInputKey, displayMode);
   const pluginVisibility = savedPluginVisibility(configs);
@@ -446,6 +509,15 @@ function TeamBattlePage({
     setRegionPositions((current) => ({ ...current, [id]: { ...current[id], ...position } }));
   }
 
+  function setRegionPositions(update: (current: TeamRegionPositions) => TeamRegionPositions) {
+    if (displayMode === "plugin" && pluginLayoutMode === "compact") {
+      setCompactRegionPositions((current) => update(hasCompactRegionLayout ? current : fullRegionPositions));
+      setHasCompactRegionLayout(true);
+    } else {
+      setFullRegionPositions(update);
+    }
+  }
+
   function showTemporaryTargetStatus(message: string) {
     window.clearTimeout(targetStatusTimerRef.current);
     setTargetStatus(message);
@@ -487,23 +559,30 @@ function TeamBattlePage({
   }
 
   function overlayLayout(id: string) {
-    if (id === "speed-buffs" && !overlayLayouts[id] && !defaultOverlayLayoutsRef.current[id]) {
-      // 速度增益默认贴在速度线面板正下方，与速度线保持明显间隔。
-      const base = overlayLayouts["speed-line"]
-        || defaultOverlayLayoutsRef.current["speed-line"]
-        || (defaultOverlayLayoutsRef.current["speed-line"] = defaultPluginOverlayLayout("speed-line"));
-      defaultOverlayLayoutsRef.current[id] = { x: base.x, y: base.y + base.height + 8, width: base.width, height: 96 };
-    }
     const defaultLayout = defaultOverlayLayoutsRef.current[id] || (defaultOverlayLayoutsRef.current[id] = defaultPluginOverlayLayout(id));
-    return overlayLayouts[id] || defaultLayout;
+    if (pluginLayoutMode !== "compact") return overlayLayouts[id] || defaultLayout;
+    if (compactOverlayLayouts[id]) return compactOverlayLayouts[id];
+    const fullLayout = overlayLayouts[id] || defaultLayout;
+    const compactDefault = id === "action" ? { ...defaultLayout, width: 320, height: 42 } : defaultLayout;
+    return { ...compactDefault, x: fullLayout.x, y: fullLayout.y };
   }
 
   function updateOverlayLayout(id: string, partial: Partial<PluginOverlayLayout>, syncSkillSize = true) {
-    setOverlayLayouts((current) => {
+    const update = (current: PluginOverlayLayouts) => {
       const nextLayouts = { ...current };
       let changed = false;
       const applyTo = (targetId: string, patch: Partial<PluginOverlayLayout>) => {
-        const previous = nextLayouts[targetId] || defaultOverlayLayoutsRef.current[targetId] || (defaultOverlayLayoutsRef.current[targetId] = defaultPluginOverlayLayout(targetId));
+        const defaultLayout = defaultOverlayLayoutsRef.current[targetId]
+          || (defaultOverlayLayoutsRef.current[targetId] = defaultPluginOverlayLayout(targetId));
+        const fullLayout = overlayLayouts[targetId] || defaultLayout;
+        const compactDefault = targetId === "action" ? { ...defaultLayout, width: 320, height: 42 } : defaultLayout;
+        const inheritedLayout = pluginLayoutMode === "compact"
+          ? { ...compactDefault, x: fullLayout.x, y: fullLayout.y }
+          : undefined;
+        const previous = nextLayouts[targetId]
+          || inheritedLayout
+          || defaultOverlayLayoutsRef.current[targetId]
+          || defaultLayout;
         const next = { ...previous, ...patch };
         if (
           previous.x === next.x && previous.y === next.y
@@ -528,7 +607,9 @@ function TeamBattlePage({
       }
 
       return changed ? nextLayouts : current;
-    });
+    };
+    if (pluginLayoutMode === "compact") setCompactOverlayLayouts(update);
+    else setOverlayLayouts(update);
   }
 
   function sameFamily(first: Pet, second: Pet) {
@@ -546,6 +627,118 @@ function TeamBattlePage({
     if (!imageDataUrl) throw new Error(`截图没有包含识别区域：${key}`);
     return imageDataUrl;
   }
+
+  async function recognizeCompactEnemyHealthPercent() {
+    if (!targetAttached || recognitionBusyRef.current || calibrationGroupRef.current) return null;
+    recognitionBusyRef.current = true;
+    try {
+      const capture = await targetCanvas();
+      const response = await recognizeNumericImages([{
+        key: "enemyHealth",
+        imageDataUrl: cropDetection(capture, "enemyHealth"),
+        mode: "enemy_health",
+      }]);
+      const text = response.items[0]?.text?.trim() || "";
+      const matched = text.match(/^(100|[1-9]?\d)\s*%?$/);
+      if (!matched) return null;
+      const percent = Number(matched[0].replace(/\D/g, ""));
+      if (!Number.isFinite(percent) || percent < 1 || percent > 100) return null;
+      lastRecognizedEnemyHealthPercentRef.current = percent;
+      return percent;
+    } catch {
+      return null;
+    } finally {
+      recognitionBusyRef.current = false;
+    }
+  }
+
+  async function recognizeCompactSelfHealth() {
+    if (!targetAttached || recognitionBusyRef.current || calibrationGroupRef.current) return null;
+    recognitionBusyRef.current = true;
+    try {
+      const capture = await targetCanvas();
+      const response = await recognizeNumericImages([{
+        key: "selfHealth",
+        imageDataUrl: cropDetection(capture, "selfHealth"),
+        mode: "self_health",
+      }]);
+      const health = parseEnemyAttackHealth(response.items[0]?.text || "");
+      setDetectedHealth((current) => ({ ...current, self: health ? `${health.current}/${health.maximum}` : "识别失败" }));
+      return health?.current ?? null;
+    } catch {
+      return null;
+    } finally {
+      recognitionBusyRef.current = false;
+    }
+  }
+
+  async function calculateCompactRequiredPower(healthPercent = compactEnemyHealthPercent, recognizeFirst = false) {
+    const request = compactPowerRequests.start();
+    setError("");
+    setCompactRequiredPower(null);
+    setCompactPowerLoading(true);
+    try {
+      let nextPercent = healthPercent;
+      if (recognizeFirst) nextPercent = (await recognizeCompactEnemyHealthPercent()) ?? 100;
+      if (!request.isCurrent()) return;
+      nextPercent = Math.max(1, Math.min(100, Math.round(nextPercent)));
+      setCompactEnemyHealthPercent(nextPercent);
+      const sides = currentBattleSides();
+      const data = await desktopApi.calculateCompactRequiredPower({
+        ...buildBattleUnits(sides),
+        weather,
+        health_percent: nextPercent,
+      });
+      if (!request.isCurrent()) return;
+      setCompactRequiredPower(data);
+    } catch (err) {
+      if (!request.isCurrent()) return;
+      setCompactRequiredPower(null);
+      setDetectionToast(asError(err));
+      setError(asError(err));
+    } finally {
+      if (request.isCurrent()) setCompactPowerLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (displayMode !== "plugin" || pluginLayoutMode !== "compact") return;
+    if (!leftSlots[leftIndex]?.name || !rightSlots[rightIndex]?.name) return;
+    void calculateCompactRequiredPower(compactEnemyHealthPercent);
+  }, [displayMode, pluginLayoutMode, leftSlots[leftIndex], rightSlots[rightIndex], weather]);
+
+  async function calculateCompactDeathPower() {
+    const request = compactDeathPowerRequests.start();
+    setError("");
+    setCompactDeathPowerLoading(true);
+    try {
+      const targetHp = await recognizeCompactSelfHealth();
+      if (!request.isCurrent()) return;
+      const data = await desktopApi.calculateCompactDeathPower({
+        ...buildBattleUnits(currentBattleSides(true)),
+        weather,
+        target_hp: targetHp ?? 0,
+      });
+      if (!request.isCurrent()) return;
+      setCompactDeathPower(data);
+    } catch (err) {
+      if (!request.isCurrent()) return;
+      setCompactDeathPower(null);
+      setDetectionToast(asError(err));
+      setError(asError(err));
+    } finally {
+      if (request.isCurrent()) setCompactDeathPowerLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (displayMode !== "plugin" || pluginLayoutMode !== "compact") return;
+    if (!leftSlots[leftIndex]?.name || !rightSlots[rightIndex]?.name) {
+      setCompactDeathPower(null);
+      return;
+    }
+    void calculateCompactDeathPower();
+  }, [displayMode, pluginLayoutMode, leftSlots[leftIndex], rightSlots[rightIndex], weather, targetAttached]);
 
   function toggleCalibration(group: DetectionGroup) {
     if (!calibrationGroupRef.current && recognitionBusyRef.current) {
@@ -909,6 +1102,15 @@ function TeamBattlePage({
 
   const modeSaveRequests = useLatestRequest();
 
+  async function changePluginLayoutMode(nextMode: "full" | "compact") {
+    setPluginLayoutMode(nextMode);
+    try {
+      await saveConfigPatch("team_layout", { plugin_layout_mode: nextMode }, onConfigsChanged);
+    } catch (err) {
+      setError(asError(err));
+    }
+  }
+
   async function changeDisplayMode(nextMode: "normal" | "plugin") {
     const request = modeSaveRequests.start();
     calibrationSessionRef.current += 1;
@@ -924,11 +1126,32 @@ function TeamBattlePage({
       const data = await saveConfigPatch("team_layout", { display_mode: nextMode }, onConfigsChanged, { beforeWrite: () => preparation });
       if (!request.isCurrent()) return;
       if (nextMode === "plugin") {
-        setRegionPositions(savedTeamRegionPositions(data.configs, teamValues["team-region-width"], teamValues["team-region-height"]));
+        const nextFullRegions = savedTeamRegionPositions(data.configs, teamValues["team-region-width"], teamValues["team-region-height"]);
+        setFullRegionPositions(nextFullRegions);
+        setCompactRegionPositions(data.configs.team_layout?.compact_regions
+          ? savedTeamRegionPositions({ team_layout: { regions: data.configs.team_layout.compact_regions } }, teamValues["team-region-width"], teamValues["team-region-height"])
+          : nextFullRegions);
+        setHasCompactRegionLayout(Boolean(data.configs.team_layout?.compact_regions));
         setOverlayLayouts(savedPluginOverlayLayouts(data.configs));
-        setBonusToolPositions(savedBonusToolPositions(data.configs));
-        setDetectionReadoutLayouts(savedDetectionReadoutLayouts(data.configs));
-        setDetectionReadoutCoordinateMode(savedDetectionReadoutCoordinateMode(data.configs));
+        setCompactOverlayLayouts(savedPluginOverlayLayouts({ team_layout: { overlays: data.configs.team_layout?.compact_overlays } }));
+        const nextFullReadouts = savedDetectionReadoutLayouts(data.configs);
+        const nextCompactReadoutConfig = data.configs.team_layout?.compact_detection_readouts
+          ? { team_layout: { detection_readouts: data.configs.team_layout.compact_detection_readouts } }
+          : data.configs;
+        setFullBonusToolPositions(savedBonusToolPositions(data.configs));
+        setCompactBonusToolPositions(savedBonusToolPositions(data.configs.team_layout?.compact_bonus_tool_positions
+          ? { team_layout: { bonus_tool_positions: data.configs.team_layout.compact_bonus_tool_positions } }
+          : data.configs));
+        setHasCompactBonusToolLayout(Boolean(data.configs.team_layout?.compact_bonus_tool_positions));
+        setFullDetectionReadoutLayouts(nextFullReadouts);
+        setCompactDetectionReadoutLayouts(data.configs.team_layout?.compact_detection_readouts
+          ? savedDetectionReadoutLayouts(nextCompactReadoutConfig)
+          : nextFullReadouts);
+        setHasCompactDetectionReadoutLayout(Boolean(data.configs.team_layout?.compact_detection_readouts));
+        setFullDetectionReadoutCoordinateMode(savedDetectionReadoutCoordinateMode(data.configs));
+        setCompactDetectionReadoutCoordinateMode(data.configs.team_layout?.compact_detection_readouts
+          ? savedDetectionReadoutCoordinateMode(nextCompactReadoutConfig)
+          : savedDetectionReadoutCoordinateMode(data.configs));
       }
     } catch (err) {
       if (!request.isCurrent()) return;
@@ -940,11 +1163,15 @@ function TeamBattlePage({
     setLayoutMessage("");
     try {
       await saveConfigPatch("team_layout", {
-        regions: regionPositions,
+        regions: fullRegionPositions,
+        ...(hasCompactRegionLayout ? { compact_regions: compactRegionPositions } : {}),
         overlays: overlayLayouts,
-        bonus_tool_positions: bonusToolPositions,
+        compact_overlays: compactOverlayLayouts,
+        bonus_tool_positions: fullBonusToolPositions,
+        ...(hasCompactBonusToolLayout ? { compact_bonus_tool_positions: compactBonusToolPositions } : {}),
         detection_regions: detectionRegions,
-        detection_readouts: { ...detectionReadoutLayouts, coordinate_space: detectionReadoutCoordinateMode },
+        detection_readouts: { ...fullDetectionReadoutLayouts, coordinate_space: fullDetectionReadoutCoordinateMode },
+        ...(hasCompactDetectionReadoutLayout ? { compact_detection_readouts: { ...compactDetectionReadoutLayouts, coordinate_space: compactDetectionReadoutCoordinateMode } } : {}),
       }, onConfigsChanged);
       setLayoutMessage("布局已保存");
     } catch (err) {
@@ -959,21 +1186,45 @@ function TeamBattlePage({
 
   function resetLayout() {
     if (displayMode === "plugin") {
-      setRegionPositions(savedTeamRegionPositions(defaultConfigs, teamValues["team-region-width"], teamValues["team-region-height"]));
+      if (pluginLayoutMode === "compact") {
+        const defaultFullRegions = savedTeamRegionPositions(defaultConfigs, teamValues["team-region-width"], teamValues["team-region-height"]);
+        const defaultCompactRegions = defaultConfigs.team_layout?.compact_regions
+          ? savedTeamRegionPositions({ team_layout: { regions: defaultConfigs.team_layout.compact_regions } }, teamValues["team-region-width"], teamValues["team-region-height"])
+          : defaultFullRegions;
+        setCompactRegionPositions(defaultCompactRegions);
+        setHasCompactRegionLayout(true);
+        setCompactOverlayLayouts(savedPluginOverlayLayouts({ team_layout: { overlays: defaultConfigs.team_layout?.compact_overlays } }));
+        setCompactBonusToolPositions(savedBonusToolPositions(defaultConfigs.team_layout?.compact_bonus_tool_positions
+          ? { team_layout: { bonus_tool_positions: defaultConfigs.team_layout.compact_bonus_tool_positions } }
+          : defaultConfigs));
+        setHasCompactBonusToolLayout(true);
+        setCompactDetectionReadoutLayouts(defaultConfigs.team_layout?.compact_detection_readouts
+          ? savedDetectionReadoutLayouts({ team_layout: { detection_readouts: defaultConfigs.team_layout.compact_detection_readouts } })
+          : savedDetectionReadoutLayouts(defaultConfigs));
+        setHasCompactDetectionReadoutLayout(true);
+        setCompactDetectionReadoutCoordinateMode(defaultConfigs.team_layout?.compact_detection_readouts
+          ? savedDetectionReadoutCoordinateMode({ team_layout: { detection_readouts: defaultConfigs.team_layout.compact_detection_readouts } })
+          : savedDetectionReadoutCoordinateMode(defaultConfigs));
+        setLayoutMessage("已恢复精简模式默认布局，点击保存后写入个人配置");
+        return;
+      }
+      setFullRegionPositions(savedTeamRegionPositions(defaultConfigs, teamValues["team-region-width"], teamValues["team-region-height"]));
       setOverlayLayouts(savedPluginOverlayLayouts(defaultConfigs));
-      setBonusToolPositions(savedBonusToolPositions(defaultConfigs));
+      setFullBonusToolPositions(savedBonusToolPositions(defaultConfigs));
       setDetectionRegions(savedDetectionRegions(defaultConfigs));
-      setDetectionReadoutLayouts(savedDetectionReadoutLayouts(defaultConfigs));
-      setDetectionReadoutCoordinateMode(savedDetectionReadoutCoordinateMode(defaultConfigs));
+      setFullDetectionReadoutLayouts(savedDetectionReadoutLayouts(defaultConfigs));
+      setFullDetectionReadoutCoordinateMode(savedDetectionReadoutCoordinateMode(defaultConfigs));
       setLayoutMessage("已恢复默认布局，点击保存后写入个人配置");
       return;
     }
-    setRegionPositions(initialTeamRegionPositions(teamValues["team-region-width"], teamValues["team-region-height"]));
+    setFullRegionPositions(initialTeamRegionPositions(teamValues["team-region-width"], teamValues["team-region-height"]));
+    setCompactRegionPositions(initialTeamRegionPositions(teamValues["team-region-width"], teamValues["team-region-height"]));
+    setHasCompactRegionLayout(true);
     setOverlayLayouts({});
-    setBonusToolPositions({});
+    setFullBonusToolPositions({});
     setDetectionRegions(DEFAULT_DETECTION_REGIONS);
-    setDetectionReadoutLayouts({ health: { x: 0, y: 0 }, powers: { x: 0, y: 0 } });
-    setDetectionReadoutCoordinateMode("viewport-offset");
+    setFullDetectionReadoutLayouts({ health: { x: 0, y: 0 }, powers: { x: 0, y: 0 } });
+    setFullDetectionReadoutCoordinateMode("viewport-offset");
     setLayoutMessage("已恢复默认布局，点击保存后写入个人配置");
   }
 
@@ -1000,6 +1251,9 @@ function TeamBattlePage({
     setEnemySkillPicker(false);
     setWillpower(null);
     setRequiredPower(null);
+    compactPowerRequests.invalidate();
+    setCompactRequiredPower(null);
+    setCompactPowerLoading(false);
     setBattleContext(null);
     setBuffOptions([]);
     setTargetHp(0);
@@ -1546,7 +1800,7 @@ function TeamBattlePage({
   const [watchConfiguration, updateWatchConfiguration] = useWatchConfiguration(configs, onConfigsChanged, setError);
 return (
     <section
-      className={`battle-page ${displayMode === "plugin" ? "plugin-mode immersive-mode" : "normal-mode"}${calibrationActive ? " calibration-active" : ""}${pluginUnattached ? " plugin-unattached" : ""}${mixedMode ? " mixed-active" : ""}${mixedMode && toolbarOpen ? " toolbar-open" : ""}`}
+      className={`battle-page ${displayMode === "plugin" ? `plugin-mode immersive-mode plugin-${pluginLayoutMode}-mode` : "normal-mode"}${calibrationActive ? " calibration-active" : ""}${pluginUnattached ? " plugin-unattached" : ""}${mixedMode ? " mixed-active" : ""}${mixedMode && toolbarOpen ? " toolbar-open" : ""}`}
       data-plugin-hidden={Object.keys(pluginVisibility).filter((key) => !pluginVisibility[key]).join(" ")}
       style={displayMode === "plugin" ? pluginDensityStyle(configs, pluginDensity) : undefined}
     >
@@ -1591,6 +1845,13 @@ return (
         {displayMode === "plugin" ? <details className="team-layout-actions-more">
           <summary>更多</summary>
           <div className="team-layout-actions-more-grid">
+            <div className="plugin-layout-mode-switch" role="group" aria-label="模式">
+              <span>模式</span>
+              <div className="mode-switch">
+                <button className={pluginLayoutMode === "full" ? "active" : ""} aria-pressed={pluginLayoutMode === "full"} onClick={() => void changePluginLayoutMode("full")}>全量</button>
+                <button className={pluginLayoutMode === "compact" ? "active" : ""} aria-pressed={pluginLayoutMode === "compact"} onClick={() => void changePluginLayoutMode("compact")}>精简</button>
+              </div>
+            </div>
             <button onClick={() => void changeOcrTestMode(!ocrTestMode)} aria-pressed={ocrTestMode} className={ocrTestMode ? "active" : ""}>
               {ocrTestMode ? "关闭测试" : "测试模式"}
             </button>
@@ -1605,23 +1866,19 @@ return (
             </label>
             <button className={detectionGroup === "battleStart" ? "active" : ""} onClick={() => toggleCalibration("battleStart")}>战斗开始框</button>
             <button className={detectionGroup === "battleLive" ? "active" : ""} onClick={() => toggleCalibration("battleLive")}>战斗内框</button>
-            <button onClick={() => void recognizeDetection("battleStart")} disabled={!targetAttached}>战斗初 {shortcuts["battle-start"]}</button>
-            <button onClick={() => void recognizeDetection("battleLive")} disabled={!targetAttached}>战斗内 {shortcuts["battle-live"]}</button>
-            <button onClick={() => void recognizeSkillPowers()} disabled={!targetAttached}>威力识别 {shortcuts["skill-powers"]}</button>
-            <button onClick={() => void calculateEnemyAttackSkills()}>敌方攻击 {shortcuts["enemy-attack"]}</button>
           </div>
         </details> : null}
         {targetStatus || detectionMessage ? <span>{targetStatus || detectionMessage}</span> : null}
         {layoutMessage ? <span role="status" aria-live="polite">{layoutMessage}</span> : null}
       </div>
       <div className="team-layout" style={teamLayoutStyle} onPointerDown={startTeamRegionDrag}>
-        {displayMode === "plugin" && recognitionStatus ? <section className="recognition-status-panel" data-overlay-control data-plugin-resizable data-plugin-overlay-id="recognition-status" style={{ left: overlayLayout("recognition-status").x, top: overlayLayout("recognition-status").y, width: overlayLayouts["recognition-status"]?.width, height: overlayLayouts["recognition-status"]?.height, ...pluginContentStyle(overlayLayouts["recognition-status"]) }} onPointerDown={startRecognitionStatusDrag} role="status" aria-live="polite">
+        {displayMode === "plugin" && pluginLayoutMode === "full" && recognitionStatus ? <section className="recognition-status-panel" data-overlay-control data-plugin-resizable data-plugin-overlay-id="recognition-status" style={{ left: overlayLayout("recognition-status").x, top: overlayLayout("recognition-status").y, width: overlayLayouts["recognition-status"]?.width, height: overlayLayouts["recognition-status"]?.height, ...pluginContentStyle(overlayLayouts["recognition-status"]) }} onPointerDown={startRecognitionStatusDrag} role="status" aria-live="polite">
           <PluginResizeEdges />
           <strong>{recognitionStatus.label}</strong>
           <span>{recognitionStatus.detail}</span>
           <small>{recognitionStatus.progress}</small>
         </section> : null}
-        {displayMode === "plugin" ? <div ref={detectionReadoutLayerRef} className="plugin-readout-layer" data-overlay-control>
+        {displayMode === "plugin" && pluginLayoutMode === "full" ? <div ref={detectionReadoutLayerRef} className="plugin-readout-layer" data-overlay-control>
           <section ref={(element) => { detectionReadoutRefs.current.health = element; }} className="battle-health-readout draggable-readout" data-overlay-control data-plugin-resizable data-plugin-readout="health" style={detectionReadoutStyle("health")} onPointerDown={(event) => startReadoutDrag(event, "health")}><PluginResizeEdges /><span>我方 HP {detectedHealth.self}</span><span>敌方 HP {detectedHealth.enemy}</span></section>
           <section ref={(element) => { detectionReadoutRefs.current.powers = element; }} className="battle-power-readout draggable-readout" data-overlay-control data-plugin-resizable data-plugin-readout="powers" style={detectionReadoutStyle("powers")} onPointerDown={(event) => startReadoutDrag(event, "powers")}><PluginResizeEdges />{detectedSkillPowers.map((power, index) => <span key={index}>技能{index + 1} {power}</span>)}</section>
         </div> : null}
@@ -1651,15 +1908,16 @@ return (
             weather={weather}
             layout={overlayLayout("speed-line")}
             buffLayout={overlayLayout("speed-buffs")}
+            editablePercent={pluginLayoutMode === "compact"}
             onLayoutChange={(partial) => updateOverlayLayout("speed-line", partial)}
             onBuffLayoutChange={(partial) => updateOverlayLayout("speed-buffs", partial)}
             onChangeLeft={(partial) => patchSlot("left", leftIndex, partial)}
             onChangeRight={(partial) => patchSlot("right", rightIndex, partial)}
           />
-          <FloatingTeamPanel panelState={panelState(leftSlots[leftIndex]?.trait_triggered || leftSlots[leftIndex]?.trait_stacks > 0)} className="trait-floating-panel team-left-trait" layout={overlayLayout("left-trait")} onLayoutChange={(partial) => updateOverlayLayout("left-trait", partial)}><TeamTraitEditor pluginMode expanded={openPopover.left === "trait"} onExpandedChange={(next) => togglePopover("left", "trait", next)} value={leftSlots[leftIndex]} pets={pets} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onChange={(partial) => patchSlot("left", leftIndex, partial)} /></FloatingTeamPanel>
-          <FloatingTeamPanel panelState={panelState(rightSlots[rightIndex]?.trait_triggered || rightSlots[rightIndex]?.trait_stacks > 0)} className="trait-floating-panel team-right-trait" layout={overlayLayout("right-trait")} onLayoutChange={(partial) => updateOverlayLayout("right-trait", partial)}><TeamTraitEditor pluginMode expanded={openPopover.right === "trait"} onExpandedChange={(next) => togglePopover("right", "trait", next)} value={rightSlots[rightIndex]} pets={pets} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onChange={(partial) => patchSlot("right", rightIndex, partial)} /></FloatingTeamPanel>
+          {pluginLayoutMode === "full" ? <FloatingTeamPanel panelState={panelState(leftSlots[leftIndex]?.trait_triggered || leftSlots[leftIndex]?.trait_stacks > 0)} className="trait-floating-panel team-left-trait" layout={overlayLayout("left-trait")} onLayoutChange={(partial) => updateOverlayLayout("left-trait", partial)}><TeamTraitEditor pluginMode expanded={openPopover.left === "trait"} onExpandedChange={(next) => togglePopover("left", "trait", next)} value={leftSlots[leftIndex]} pets={pets} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onChange={(partial) => patchSlot("left", leftIndex, partial)} /></FloatingTeamPanel> : null}
+          {pluginLayoutMode === "full" ? <FloatingTeamPanel panelState={panelState(rightSlots[rightIndex]?.trait_triggered || rightSlots[rightIndex]?.trait_stacks > 0)} className="trait-floating-panel team-right-trait" layout={overlayLayout("right-trait")} onLayoutChange={(partial) => updateOverlayLayout("right-trait", partial)}><TeamTraitEditor pluginMode expanded={openPopover.right === "trait"} onExpandedChange={(next) => togglePopover("right", "trait", next)} value={rightSlots[rightIndex]} pets={pets} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onChange={(partial) => patchSlot("right", rightIndex, partial)} /></FloatingTeamPanel> : null}
         </> : null}
-        <section className="team-bonus-toolbar team-left-bonus-toolbar" data-panel-state={panelState(bonusesArmed(leftOtherBonuses))} data-overlay-control data-plugin-resizable={displayMode === "plugin" || undefined} aria-label="己方其他加成">
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <section className="team-bonus-toolbar team-left-bonus-toolbar" data-panel-state={panelState(bonusesArmed(leftOtherBonuses))} data-overlay-control data-plugin-resizable={displayMode === "plugin" || undefined} aria-label="己方其他加成">
           {displayMode === "plugin" ? <PluginResizeEdges /> : null}
           <button className="bonus-tool-button willpower" onClick={() => void calculateWillpower("left")}>愿力</button>
           {(["dedication", "marks", "thunderstorm"] as const).map((tool) => (
@@ -1667,8 +1925,8 @@ return (
               {{ dedication: "奉献", marks: "印记", thunderstorm: "雷暴" }[tool]}
             </button>
           ))}
-        </section>
-        <section className="team-bonus-toolbar team-right-bonus-toolbar" data-panel-state={panelState(bonusesArmed(rightOtherBonuses))} data-overlay-control data-plugin-resizable={displayMode === "plugin" || undefined} aria-label="敌方其他加成">
+        </section> : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <section className="team-bonus-toolbar team-right-bonus-toolbar" data-panel-state={panelState(bonusesArmed(rightOtherBonuses))} data-overlay-control data-plugin-resizable={displayMode === "plugin" || undefined} aria-label="敌方其他加成">
           {displayMode === "plugin" ? <PluginResizeEdges /> : null}
           <button className="bonus-tool-button willpower" onClick={() => void calculateWillpower(displayMode === "plugin" ? "right" : undefined)}>愿力</button>
           {(["dedication", "marks", "thunderstorm"] as const).map((tool) => (
@@ -1676,10 +1934,10 @@ return (
               {{ dedication: "奉献", marks: "印记", thunderstorm: "雷暴" }[tool]}
             </button>
           ))}
-        </section>
-        <TeamBuffPanel className="team-left-buff" title={displayMode === "plugin" ? "buff" : "己方 buff"} expanded={displayMode === "plugin" ? openPopover.left === "buff" : undefined} onExpandedChange={(next) => togglePopover("left", "buff", next)} onMove={(delta) => moveRegion("left-buff", { x: regionPositions["left-buff"].x + delta.x, y: regionPositions["left-buff"].y + delta.y })} value={leftSlots[leftIndex]} onChange={(partial) => patchSlot("left", leftIndex, partial)} />
-        <TeamBuffPanel className="team-right-buff" title={displayMode === "plugin" ? "buff" : "敌方 buff"} expanded={displayMode === "plugin" ? openPopover.right === "buff" : undefined} onExpandedChange={(next) => togglePopover("right", "buff", next)} onMove={(delta) => moveRegion("right-buff", { x: regionPositions["right-buff"].x + delta.x, y: regionPositions["right-buff"].y + delta.y })} value={rightSlots[rightIndex]} onChange={(partial) => patchSlot("right", rightIndex, partial)} />
-        {displayMode === "plugin" ? <>
+        </section> : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <TeamBuffPanel className="team-left-buff" title={displayMode === "plugin" ? "buff" : "己方 buff"} expanded={displayMode === "plugin" ? openPopover.left === "buff" : undefined} onExpandedChange={(next) => togglePopover("left", "buff", next)} onMove={(delta) => moveRegion("left-buff", { x: regionPositions["left-buff"].x + delta.x, y: regionPositions["left-buff"].y + delta.y })} value={leftSlots[leftIndex]} onChange={(partial) => patchSlot("left", leftIndex, partial)} /> : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <TeamBuffPanel className="team-right-buff" title={displayMode === "plugin" ? "buff" : "敌方 buff"} expanded={displayMode === "plugin" ? openPopover.right === "buff" : undefined} onExpandedChange={(next) => togglePopover("right", "buff", next)} onMove={(delta) => moveRegion("right-buff", { x: regionPositions["right-buff"].x + delta.x, y: regionPositions["right-buff"].y + delta.y })} value={rightSlots[rightIndex]} onChange={(partial) => patchSlot("right", rightIndex, partial)} /> : null}
+        {displayMode === "plugin" ? pluginLayoutMode === "full" ? <>
           {Array.from({ length: pluginSkillCardCount }, (_, skillIndex) => (
             <TeamSkillCards key={`left-skill-${skillIndex}`} panelState={panelState(Boolean(leftPluginSkillSlots[skillIndex]))} pluginMode className={`team-left-skill-${skillIndex}`} title={`技能 ${skillIndex + 1}`} cardCount={pluginSkillCardCount} onlyIndex={skillIndex} floating layout={overlayLayout(`left-skill-${skillIndex}`)} onLayoutChange={(partial) => updateOverlayLayout(`left-skill-${skillIndex}`, partial, false)} value={leftSlots[leftIndex]} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onApplySkill={leftAttacks ? (skill) => void applyBuff(skill) : undefined} quickResult={leftAttacks ? quickSkillResults?.find((item) => item.skillName === leftPluginSkillSlots[skillIndex]) || null : null} onChange={(partial) => patchSlot("left", leftIndex, partial)} />
           ))}
@@ -1692,11 +1950,11 @@ return (
             self={leftSlots[leftIndex]}
             enemy={rightSlots[rightIndex]}
           />
-        </> : <>
+        </> : null : <>
           <TeamSkillCards className="team-left-skills" title="己方技能卡片" cardCount={teamSkillCardCount} value={leftSlots[leftIndex]} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onApplySkill={leftAttacks ? (skill) => void applyBuff(skill) : undefined} onChange={(partial) => patchSlot("left", leftIndex, partial)} />
           <TeamSkillCards className="team-right-skills" title="敌方技能卡片" cardCount={teamSkillCardCount} value={rightSlots[rightIndex]} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onApplySkill={!leftAttacks ? (skill) => void applyBuff(skill) : undefined} onChange={(partial) => patchSlot("right", rightIndex, partial)} />
         </>}
-        {displayMode === "plugin" ? <section className="weather-panel team-weather" data-panel-state={panelState(weather !== "none")} data-overlay-control data-plugin-resizable aria-label="天气">
+        {displayMode === "plugin" && pluginLayoutMode === "full" ? <section className="weather-panel team-weather" data-panel-state={panelState(weather !== "none")} data-overlay-control data-plugin-resizable aria-label="天气">
           <PluginResizeEdges />
           <label>
             <select aria-label="天气" value={weather} onChange={(event) => onWeatherChange(event.target.value as (typeof WEATHER_OPTIONS)[number]["value"])}>
@@ -1704,7 +1962,7 @@ return (
             </select>
           </label>
         </section> : null}
-        {displayMode === "plugin" && buffShortcutSide ? <section ref={buffShortcutPanelRef} className="plugin-buff-shortcut-panel" data-tab={buffShortcutTab} data-overlay-control data-plugin-resizable data-plugin-overlay-id="buff-shortcut" aria-label={`${buffShortcutSide === "left" ? "我方" : "敌方"} buff 技能`} style={buffShortcutLayout ? { left: buffShortcutLayout.x, top: buffShortcutLayout.y, width: buffShortcutLayout.width, height: buffShortcutLayout.height, transform: "none", ...pluginContentStyle(buffShortcutLayout) } : undefined}>
+        {displayMode === "plugin" && pluginLayoutMode === "full" && buffShortcutSide ? <section ref={buffShortcutPanelRef} className="plugin-buff-shortcut-panel" data-tab={buffShortcutTab} data-overlay-control data-plugin-resizable data-plugin-overlay-id="buff-shortcut" aria-label={`${buffShortcutSide === "left" ? "我方" : "敌方"} buff 技能`} style={buffShortcutLayout ? { left: buffShortcutLayout.x, top: buffShortcutLayout.y, width: buffShortcutLayout.width, height: buffShortcutLayout.height, transform: "none", ...pluginContentStyle(buffShortcutLayout) } : undefined}>
           <PluginResizeEdges />
           <header><strong>{buffShortcutSide === "left" ? "我方" : "敌方"} Buff 技能表</strong><button type="button" aria-label="关闭 Buff 技能表" onClick={() => setBuffShortcutSide(null)}>×</button></header>
           <div className="plugin-buff-shortcut-tools">
@@ -1734,8 +1992,8 @@ return (
             </div>
           </section>
         </section> : null}
-        <TeamActionPanel shortcuts={shortcuts} shortcutButtons={shortcutButtons} onAdjustSkills={openSkillOrder} pluginMode={displayMode === "plugin"} visibility={pluginVisibility} layout={displayMode === "plugin" ? overlayLayout("action") : undefined} onLayoutChange={(partial) => updateOverlayLayout("action", partial)} leftAttacks={leftAttacks} onToggleDirection={() => setLeftAttacks((value) => !value)} onCalculate={() => void calculate()} onRecognizeBattleLive={() => void recognizeDetection("battleLive")} onRecognizeBattleStart={() => void recognizeDetection("battleStart")} onOpenSelfBuff={() => openBuffShortcut("left")} onOpenEnemyBuff={() => openBuffShortcut("right")} onToggleQuickCalculate={() => quickCalculationActive ? hideQuickSkillResultsRef.current() : calculateQuickSkillsRef.current()} quickCalculationActive={quickCalculationActive} onRecognizeSkillPowers={() => void recognizeSkillPowers()} onCalculateEnemyAttack={() => calculateEnemyAttackSkillsRef.current()} onAlignTraitStacks={() => alignTraitStacksRef.current()} onApplyBuff={() => void applyBuff()} onReverseBuff={() => void applyBuff(undefined, true)} onResetBattle={resetBattle} targetHp={targetHp} onTargetHpChange={setTargetHp} onCalculateRequiredPower={() => void calculateRequiredPower()} buffOptions={buffOptions} selectedBuffOption={selectedBuffOption} onSelectBuffOption={setSelectedBuffOption} />
-        {openBonusTools.map(({ side: bonusSide, tool: bonusTool }) => (
+        <TeamActionPanel shortcuts={shortcuts} shortcutButtons={shortcutButtons} compactMode={displayMode === "plugin" && pluginLayoutMode === "compact"} onAdjustSkills={openSkillOrder} pluginMode={displayMode === "plugin"} visibility={pluginVisibility} layout={displayMode === "plugin" ? overlayLayout("action") : undefined} onLayoutChange={(partial) => updateOverlayLayout("action", partial)} leftAttacks={leftAttacks} onToggleDirection={() => setLeftAttacks((value) => !value)} onCalculate={() => displayMode === "plugin" && pluginLayoutMode === "compact" ? void calculateCompactRequiredPower(compactEnemyHealthPercent, true) : void calculate()} onRecognizeBattleLive={() => void recognizeDetection("battleLive")} onRecognizeBattleStart={() => void recognizeDetection("battleStart")} onOpenSelfBuff={() => openBuffShortcut("left")} onOpenEnemyBuff={() => openBuffShortcut("right")} onToggleQuickCalculate={() => quickCalculationActive ? hideQuickSkillResultsRef.current() : calculateQuickSkillsRef.current()} quickCalculationActive={quickCalculationActive} onRecognizeSkillPowers={() => void recognizeSkillPowers()} onCalculateEnemyAttack={() => calculateEnemyAttackSkillsRef.current()} onAlignTraitStacks={() => alignTraitStacksRef.current()} onApplyBuff={() => void applyBuff()} onReverseBuff={() => void applyBuff(undefined, true)} onResetBattle={resetBattle} targetHp={targetHp} onTargetHpChange={setTargetHp} onCalculateRequiredPower={() => void calculateRequiredPower()} buffOptions={buffOptions} selectedBuffOption={selectedBuffOption} onSelectBuffOption={setSelectedBuffOption} />
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? openBonusTools.map(({ side: bonusSide, tool: bonusTool }) => (
           <BattleBonusToolPanel
             key={`${bonusSide}-${bonusTool}`}
             tool={bonusTool}
@@ -1752,8 +2010,8 @@ return (
               : (partial) => setRightOtherBonuses((current) => ({ ...current, ...partial }))}
             onClose={() => setOpenBonusTools((current) => current.filter((panel) => panel.side !== bonusSide || panel.tool !== bonusTool))}
           />
-        ))}
-        <ResultView
+        )) : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <ResultView
           results={results}
           error={error}
           context={battleContext}
@@ -1763,8 +2021,10 @@ return (
           overlayId={displayMode === "plugin" ? "result" : undefined}
           layout={displayMode === "plugin" ? overlayLayouts["result"] : undefined}
           onLayoutChange={displayMode === "plugin" ? (partial) => updateOverlayLayout("result", partial) : undefined}
-        />
-        {requiredPower ? <RequiredPowerView value={requiredPower} context={battleContext} overlayId={displayMode === "plugin" ? "required-power" : undefined} layout={displayMode === "plugin" ? overlayLayouts["required-power"] : undefined} onLayoutChange={displayMode === "plugin" ? (partial) => updateOverlayLayout("required-power", partial) : undefined} /> : null}
+        /> : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? requiredPower ? <RequiredPowerView value={requiredPower} context={battleContext} overlayId={displayMode === "plugin" ? "required-power" : undefined} layout={displayMode === "plugin" ? overlayLayouts["required-power"] : undefined} onLayoutChange={displayMode === "plugin" ? (partial) => updateOverlayLayout("required-power", partial) : undefined} /> : null : null}
+        {displayMode === "plugin" && pluginLayoutMode === "compact" ? <CompactDeathPowerView value={compactDeathPower} loading={compactDeathPowerLoading} overlayId="compact-death-power" layout={overlayLayout("compact-death-power")} onLayoutChange={(partial) => updateOverlayLayout("compact-death-power", partial)} /> : null}
+        {displayMode === "plugin" && pluginLayoutMode === "compact" && compactRequiredPower ? <CompactRequiredPowerView value={compactRequiredPower} healthPercent={compactEnemyHealthPercent} loading={compactPowerLoading} onHealthPercentChange={(value) => void calculateCompactRequiredPower(value)} onResetHealthPercent={() => void calculateCompactRequiredPower(lastRecognizedEnemyHealthPercentRef.current)} overlayId="compact-required-power" layout={overlayLayout("compact-required-power")} onLayoutChange={(partial) => updateOverlayLayout("compact-required-power", partial)} /> : null}
         {enemyAttackResults ? <EnemyAttackSkillPanel value={enemyAttackResults} onBack={enemyAttackInitialResults && enemyAttackResults !== enemyAttackInitialResults ? () => setEnemyAttackResults(enemyAttackInitialResults) : undefined} onPickSkill={() => void openEnemySkillPicker()} onClose={() => { enemyAttackRequests.invalidate(); enemyPickerRequests.invalidate(); setEnemyAttackResults(null); setEnemySkillPicker(false); }} overlayId={displayMode === "plugin" ? "enemy-attack" : undefined} layout={displayMode === "plugin" ? overlayLayouts["enemy-attack"] : undefined} onLayoutChange={displayMode === "plugin" ? (partial) => updateOverlayLayout("enemy-attack", partial) : undefined} /> : null}
       </div>
       {displayMode === "plugin" && skillOrderTarget ? <SkillOrderPanel skills={skillOrderTarget.unit.skills} petName={skillOrderTarget.unit.name} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onSave={saveSkillOrder} onClose={() => setSkillOrderTarget(null)} /> : null}

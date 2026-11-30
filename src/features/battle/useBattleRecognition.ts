@@ -395,8 +395,6 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
     const sides = currentBattleSides();
     const { attacker } = sides;
     const nextStacks = { ...attacker.skill_trigger_stacks };
-    const trials: Array<{ slot: number; skillName: string; observed: number; trigger: number; count: number; payload: Record<string, unknown> }> = [];
-    let applied = false;
     const triggerInfoStarted = performance.now();
     const skillNames = powerTexts.map((rawPower, index) => {
       if (!rawPower.replace(/\D/g, "")) return null;
@@ -407,35 +405,63 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
       skillName ? cachedSkillTriggerInfo(skillName) : Promise.resolve(null),
     ));
     logRecognitionTiming(`power stack trigger info lookup ${(performance.now() - triggerInfoStarted).toFixed(1)} ms; skills ${skillNames.filter(Boolean).length}`);
-    for (const [index, rawPower] of powerTexts.entries()) {
+
+    let pending = powerTexts.flatMap((rawPower, slot) => {
       const digits = rawPower.replace(/\D/g, "");
-      if (!digits) continue;
       const observed = Number(digits);
-      const skillName = skillNames[index];
-      if (!Number.isFinite(observed) || !skillName) continue;
-      const info = triggerInfos[index];
-      if (!info) continue;
-      for (const trigger of info.stackable) {
-        if (!trigger.affects_power) continue;
-        for (let count = 0; count <= (trigger.max ?? 10); count += 1) {
-          const stacks = [...(attacker.skill_trigger_stacks[skillName] || [])];
-          stacks[trigger.index] = count;
-          trials.push({ slot: index, skillName, observed, trigger: trigger.index, count, payload: {
-            ...buildBattleUnits(sides, { current_skill: skillName, skill_trigger_stacks: { ...attacker.skill_trigger_stacks, [skillName]: stacks } }), skills: [skillName], weather,
-          } });
-        }
-      }
-    }
-    if (!trials.length) return false;
-    const batch = await invokeRecognitionTimed(() => desktopApi.calculateQuickSkillsBatch({ requests: trials.map((trial) => ({ ...trial.payload, powers_only: true })) }), `power stack trial batch (${trials.length} trials)`);
-    const matches = new Map<number, { skillName: string; candidates: Array<{ trigger: number; count: number }> }>();
-    trials.forEach((trial, index) => {
-      if (batch.items[index]?.items[0]?.results.some((result) => Math.round(result.effective_power) === trial.observed)) {
-        const match = matches.get(trial.slot) || { skillName: trial.skillName, candidates: [] };
-        match.candidates.push({ trigger: trial.trigger, count: trial.count });
-        matches.set(trial.slot, match);
-      }
+      const skillName = skillNames[slot];
+      const info = triggerInfos[slot];
+      if (!digits || !Number.isFinite(observed) || !skillName || !info) return [];
+      return info.stackable
+        .filter((trigger) => trigger.affects_power)
+        .map((trigger) => ({ slot, skillName, observed, trigger: trigger.index, max: trigger.max ?? 99 }));
     });
+    if (!pending.length) return false;
+
+    const matches = new Map<number, { skillName: string; candidates: Array<{ trigger: number; count: number }> }>();
+    let rangeStart = 0;
+    let rangeEnd = 10;
+    while (pending.length && rangeStart <= 99) {
+      const active = pending.filter((target) => target.max >= rangeStart);
+      if (!active.length) break;
+      const trials = active.flatMap((target) => {
+        const upper = Math.min(rangeEnd, target.max);
+        return Array.from({ length: upper - rangeStart + 1 }, (_, offset) => {
+          const count = rangeStart + offset;
+          const stacks = [...(attacker.skill_trigger_stacks[target.skillName] || [])];
+          stacks[target.trigger] = count;
+          return {
+            ...target,
+            count,
+            payload: {
+              ...buildBattleUnits(sides, { current_skill: target.skillName, skill_trigger_stacks: { ...attacker.skill_trigger_stacks, [target.skillName]: stacks } }),
+              skills: [target.skillName],
+              weather,
+            },
+          };
+        });
+      });
+      const batch = await invokeRecognitionTimed(
+        () => desktopApi.calculateQuickSkillsBatch({ requests: trials.map((trial) => ({ ...trial.payload, powers_only: true })) }),
+        `power stack trial batch (${rangeStart}-${rangeEnd}, ${trials.length} trials)`,
+      );
+      const candidatesBySlot = new Map<number, Array<{ trigger: number; count: number }>>();
+      trials.forEach((trial, index) => {
+        if (!batch.items[index]?.items[0]?.results.some((result) => Math.round(result.effective_power) === trial.observed)) return;
+        const candidates = candidatesBySlot.get(trial.slot) || [];
+        candidates.push({ trigger: trial.trigger, count: trial.count });
+        candidatesBySlot.set(trial.slot, candidates);
+      });
+      for (const [slot, candidates] of candidatesBySlot) {
+        const target = pending.find((item) => item.slot === slot);
+        if (target) matches.set(slot, { skillName: target.skillName, candidates });
+      }
+      pending = pending.filter((target) => !candidatesBySlot.has(target.slot));
+      rangeStart = rangeEnd + 1;
+      rangeEnd = Math.min(99, rangeStart + 9);
+    }
+
+    let applied = false;
     for (const { skillName, candidates } of matches.values()) {
       if (candidates.length !== 1) continue;
       const match = candidates[0];

@@ -203,6 +203,34 @@ export type RequiredPowerRow = { attack_type: "物攻" | "魔攻"; attacker_labe
 
 export type RequiredPowerResponse = { target_hp: number; rows: RequiredPowerRow[] };
 
+export type CompactRequiredPowerRow = {
+  defense_label: string;
+  physical: [CompactRequiredPowerRange | null, CompactRequiredPowerRange | null];
+  magical: [CompactRequiredPowerRange | null, CompactRequiredPowerRange | null];
+};
+
+export type CompactRequiredPowerResponse = {
+  health_percent: number;
+  hp_labels: [string, string];
+  rows: CompactRequiredPowerRow[];
+  warning: string | null;
+};
+
+export type CompactRequiredPowerRange = { min: number; max: number };
+
+export type CompactDeathPowerEntry = {
+  attack_label: "攻击++" | "攻击+" | "攻击";
+  required_power: number;
+};
+
+export type CompactDeathPowerResponse = {
+  target_hp: number;
+  max_hp: number;
+  health_source: "recognized" | "maximum";
+  physical: CompactDeathPowerEntry[];
+  magical: CompactDeathPowerEntry[];
+};
+
 export type SkillListResult = { petSkills: SkillItem[]; allSkills: SkillItem[] };
 
 export type PresetManagerResult = { presets: PresetGroup[]; groupName?: string; presetName?: string };

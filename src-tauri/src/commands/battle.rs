@@ -50,3 +50,13 @@ pub(crate) async fn calculate_willpower(app: tauri::AppHandle, payload: Value) -
 pub(crate) async fn calculate_required_power(app: tauri::AppHandle, payload: Value) -> Result<Value, String> {
     run_python_payload_async(app, "calculate-required-power", payload).await
 }
+
+#[tauri::command]
+pub(crate) async fn calculate_compact_required_power(app: tauri::AppHandle, payload: Value) -> Result<Value, String> {
+    run_python_payload_async(app, "calculate-compact-required-power", payload).await
+}
+
+#[tauri::command]
+pub(crate) async fn calculate_compact_death_power(app: tauri::AppHandle, payload: Value) -> Result<Value, String> {
+    run_python_payload_async(app, "calculate-compact-death-power", payload).await
+}

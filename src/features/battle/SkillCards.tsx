@@ -150,7 +150,7 @@ function TeamSkillCards({
                 <NumberInput
                   value={stackCount}
                   min={0}
-                  max={trigger.max ?? 10}
+                  max={trigger.max ?? 99}
                   onChange={(nextStackCount) => {
                     const nextStacks = [...stacks];
                     nextStacks[trigger.index] = nextStackCount;

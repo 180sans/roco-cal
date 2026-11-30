@@ -956,7 +956,7 @@ impl DesktopData {
                         ],
                     )
                 };
-                stackable.push(json!({"index":i,"label":label,"max":if array(&o["skill_power_by_count"]).is_empty(){10}else{array(&o["skill_power_by_count"]).len()-1},"affects_power":trigger_affects_power(o)}));
+                stackable.push(json!({"index":i,"label":label,"max":if array(&o["skill_power_by_count"]).is_empty(){99}else{array(&o["skill_power_by_count"]).len()-1},"affects_power":trigger_affects_power(o)}));
             }
             if text(&o["mode"]) == "usage" {
                 usage.push(json!({"index":i,"label":trigger_label(o,&["multiple","condition","override","mode"])}));

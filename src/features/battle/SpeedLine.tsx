@@ -111,13 +111,14 @@ function addSpeedModifiers(first: SpeedModifiers, second: SpeedModifiers): Speed
   return { flat: first.flat + second.flat, percent: first.percent + second.percent };
 }
 
-function SpeedLine({ left, right, pets, weather, layout, buffLayout, onLayoutChange, onBuffLayoutChange, onChangeLeft, onChangeRight }: {
+function SpeedLine({ left, right, pets, weather, layout, buffLayout, editablePercent = false, onLayoutChange, onBuffLayoutChange, onChangeLeft, onChangeRight }: {
   left: UnitState;
   right: UnitState;
   pets: Pet[];
   weather: string;
   layout: PluginOverlayLayout;
   buffLayout: PluginOverlayLayout;
+  editablePercent?: boolean;
   onLayoutChange: (partial: Partial<PluginOverlayLayout>) => void;
   onBuffLayoutChange: (partial: Partial<PluginOverlayLayout>) => void;
   onChangeLeft: (partial: Partial<UnitState>) => void;
@@ -125,6 +126,8 @@ function SpeedLine({ left, right, pets, weather, layout, buffLayout, onLayoutCha
 }) {
   const [leftRuntime, setLeftRuntime] = useState<any>(null);
   const [rightRuntime, setRightRuntime] = useState<any>(null);
+  const [leftPercentAdjustment, setLeftPercentAdjustment] = useState(0);
+  const [rightPercentAdjustment, setRightPercentAdjustment] = useState(0);
   const loadRuntime = (value: UnitState, setter: (runtime: any) => void, request: RequestTicket) => {
     const traitQuery = value.trait_override_query || value.name;
     const selectedMegaForm = value.trait_override_query ? null : value.mega_form;
@@ -145,8 +148,8 @@ function SpeedLine({ left, right, pets, weather, layout, buffLayout, onLayoutCha
   useLatestEffect((request) => loadRuntime(right, setRightRuntime, request), [right.name, right.trait_override_query, right.mega, right.mega_form, right.trait_triggered, right.trait_stacks, right.trait_choices]);
   const leftModifiers = addSpeedModifiers(traitSpeedModifiers(leftRuntime, weather, "self"), traitSpeedModifiers(rightRuntime, weather, "opponent"));
   const rightModifiers = addSpeedModifiers(traitSpeedModifiers(rightRuntime, weather, "self"), traitSpeedModifiers(leftRuntime, weather, "opponent"));
-  const leftScenarios = speedScenarios(left, pets, leftModifiers, leftRuntime?.current_level ?? 60);
-  const rightScenarios = speedScenarios(right, pets, rightModifiers, rightRuntime?.current_level ?? 60);
+  const leftScenarios = speedScenarios(left, pets, { ...leftModifiers, percent: leftModifiers.percent + (editablePercent ? leftPercentAdjustment / 100 : 0) }, leftRuntime?.current_level ?? 60);
+  const rightScenarios = speedScenarios(right, pets, { ...rightModifiers, percent: rightModifiers.percent + (editablePercent ? rightPercentAdjustment / 100 : 0) }, rightRuntime?.current_level ?? 60);
   const sideName = (value: UnitState, fallback: string) => petNameOnly(value.display_name || value.name) || fallback;
   const renderSide = (value: UnitState, scenarios: SpeedScenario[], fallback: string) => (
     <div className="speed-line-side">
@@ -158,14 +161,17 @@ function SpeedLine({ left, right, pets, weather, layout, buffLayout, onLayoutCha
       </div>
     </div>
   );
-  const renderBuffRow = (value: UnitState, modifiers: SpeedModifiers, onChange: (partial: Partial<UnitState>) => void) => {
+  const renderBuffRow = (value: UnitState, modifiers: SpeedModifiers, percentAdjustment: number, setPercentAdjustment: (value: number) => void, onChange: (partial: Partial<UnitState>) => void) => {
     const total = Math.round((value.speed_buff || 0) + modifiers.flat);
     const setTotal = (next: number) => onChange({ speed_buff: Math.min(999, Math.max(-999, next)) - modifiers.flat });
+    const percent = Math.round(modifiers.percent * 100) + percentAdjustment;
     return (
       <div className="speed-buff-row">
         <NumberInput value={total} min={-999} max={999} step={10} onChange={setTotal} />
-        <span className="speed-buff-percent">{`${modifiers.percent >= 0 ? "+" : ""}${Math.round(modifiers.percent * 100)}%`}</span>
-        <RefreshButton type="button" className="compact-button speed-buff-reset" onClick={() => onChange({ speed_buff: 0 })} />
+        {editablePercent
+          ? <><NumberInput className="speed-buff-percent-input" value={percent} min={-100} max={999} step={10} onChange={(next) => setPercentAdjustment(next - Math.round(modifiers.percent * 100))} /><span className="speed-buff-percent">%</span></>
+          : <span className="speed-buff-percent">{`${modifiers.percent >= 0 ? "+" : ""}${Math.round(modifiers.percent * 100)}%`}</span>}
+        <RefreshButton type="button" className="compact-button speed-buff-reset" onClick={() => { onChange({ speed_buff: 0 }); setPercentAdjustment(0); }} />
       </div>
     );
   };
@@ -188,8 +194,8 @@ function SpeedLine({ left, right, pets, weather, layout, buffLayout, onLayoutCha
       }}
     >
       <div className="speed-line-buffs">
-        {renderBuffRow(left, leftModifiers, onChangeLeft)}
-        {renderBuffRow(right, rightModifiers, onChangeRight)}
+        {renderBuffRow(left, leftModifiers, leftPercentAdjustment, setLeftPercentAdjustment, onChangeLeft)}
+        {renderBuffRow(right, rightModifiers, rightPercentAdjustment, setRightPercentAdjustment, onChangeRight)}
       </div>
     </FloatingTeamPanel>
   </>;
