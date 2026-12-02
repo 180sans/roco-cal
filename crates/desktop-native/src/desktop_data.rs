@@ -43,6 +43,28 @@ mod config_merge_tests {
     }
 }
 
+#[cfg(test)]
+mod forbidden_skill_tests {
+    use super::*;
+
+    #[test]
+    fn removes_forbidden_skills_and_pet_references() {
+        let mut skills = vec![
+            json!({"name":"花火","forbiddance":true}),
+            json!({"name":"抓挠"}),
+        ];
+        let mut pets = vec![json!({
+            "name":"测试精灵",
+            "skills":[{"skill_name":"花火"},{"skill_name":"抓挠"}]
+        })];
+
+        remove_forbidden_skills(&mut skills, &mut pets);
+
+        assert_eq!(skills, vec![json!({"name":"抓挠"})]);
+        assert_eq!(pets[0]["skills"], json!([{"skill_name":"抓挠"}]));
+    }
+}
+
 pub fn text(v: &Value) -> &str {
     v.as_str().unwrap_or("")
 }
@@ -54,6 +76,19 @@ pub fn truth(v: &Value) -> bool {
         Value::String(s) => !s.is_empty(),
         Value::Array(a) => !a.is_empty(),
         Value::Object(o) => !o.is_empty(),
+    }
+}
+fn remove_forbidden_skills(skills: &mut Vec<Value>, pets: &mut [Value]) {
+    let forbidden: BTreeSet<String> = skills
+        .iter()
+        .filter(|skill| truth(&skill["forbiddance"]))
+        .map(|skill| text(&skill["name"]).to_owned())
+        .collect();
+    skills.retain(|skill| !truth(&skill["forbiddance"]));
+    for pet in pets {
+        if let Some(pet_skills) = pet.get_mut("skills").and_then(Value::as_array_mut) {
+            pet_skills.retain(|skill| !forbidden.contains(text(&skill["skill_name"])));
+        }
     }
 }
 fn array(v: &Value) -> &[Value] {
@@ -325,6 +360,7 @@ impl DesktopData {
                 skills.push(data);
             }
         }
+        remove_forbidden_skills(&mut skills, &mut pets);
         self.pets = pets;
         self.skills = skills;
         self.traits = traits;

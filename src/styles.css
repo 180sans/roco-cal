@@ -3926,6 +3926,48 @@ body:has(.plugin-mode) .app-header .weather-panel {
   width: min(360px, calc(100vw - 24px));
 }
 
+.overlay-attached .team-layout-actions .plugin-image-warning,
+.app-shell:not(.overlay-attached) .battle-page.plugin-mode > .team-layout-actions .plugin-image-warning {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #ff6565 !important;
+  font-weight: 600;
+  padding-left: 2px;
+  padding-right: 2px;
+  white-space: nowrap;
+}
+
+.overlay-attached .team-layout-actions .plugin-image-warning:hover,
+.app-shell:not(.overlay-attached) .battle-page.plugin-mode > .team-layout-actions .plugin-image-warning:hover {
+  background: rgba(255, 101, 101, 0.12) !important;
+  border-color: rgba(255, 101, 101, 0.35) !important;
+  color: #ff8585 !important;
+  text-decoration: underline;
+}
+
+.modal-backdrop.plugin-image-help-backdrop {
+  z-index: 2100;
+}
+
+.team-code-modal.plugin-image-help-modal {
+  width: min(420px, calc(100vw - 32px));
+}
+
+.plugin-image-help-modal p {
+  line-height: 1.7;
+  margin: 6px 0 2px;
+}
+
+.plugin-image-help-modal .plugin-image-help-link {
+  background: transparent;
+  border: 0;
+  color: #1677b8;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
 .plugin-skill-order-list { position: relative; }
 
 .plugin-skill-order-row {
