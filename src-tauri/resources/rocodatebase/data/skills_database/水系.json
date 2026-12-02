@@ -110,7 +110,8 @@
         ]
       }
     ],
-    "effect": "normal"
+    "effect": "normal",
+    "forbiddance": true
   },
   {
     "name": "涌泉",

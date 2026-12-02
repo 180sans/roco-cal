@@ -36,13 +36,16 @@ import {
   type PointerEvent as ReactPointerEvent,
   type CSSProperties,
 } from "react";
+import { createPortal } from "react-dom";
 import { parseEnemyAttackHealth, type EnemyAttackSkillResponse } from "../../enemyAttack";
 import { desktopApi } from "../../services/desktopApi";
+import { useExternalIcons } from "../../services/externalIcons";
 
 import { beginPluginLongPressDrag, pluginResizeEdges } from "../../pluginLongPressDrag";
 import defaultConfigs from "../../../src-tauri/resources/rocodatebase/data/configs.json";
 import { diagnosticListen as listen, diagnostic } from "../../services/diagnostics";
 import { getCurrentWindow, cursorPosition } from "@tauri-apps/api/window";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { WEATHER_OPTIONS, DEFAULT_SKILL_CARD_COUNT, SKILL_TYPE_FILTERS } from "../../domain/constants";
 import { uiTokenValues } from "../settings/uiTokens";
 import {
@@ -106,6 +109,8 @@ import { SkillOrderPanel } from "./SkillOrderPanel";
 import { PickerIcon, EntityLabel } from "../../components/common/EntityLabel";
 import { BattleBonusToolPanel } from "./BonusPanels";
 import { PickerModal } from "../../components/picker/PickerModal";
+
+const IMAGE_HELP_URL = "https://github.com/180sans/roco-cal/blob/main/%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md#获取图像";
 
 function TeamBattlePage({
   presets,
@@ -258,6 +263,9 @@ function TeamBattlePage({
   const [targetAttached, setTargetAttached] = useState(false);
   const [overlayCollapsed, setOverlayCollapsed] = useState(false);
   const [mixedMode, setMixedMode] = useState(false);
+  const [imageHelpOpen, setImageHelpOpen] = useState(false);
+  const externalIcons = useExternalIcons();
+  const hasExternalIconImages = Object.values(externalIcons.groups).some((group) => Object.keys(group).length > 0);
   const mixedModeTokenRef = useRef(0);
   const [displayMode, setDisplayMode] = useState<"normal" | "plugin">(
     configs.team_layout?.display_mode === "normal" ? "normal" : "plugin",
@@ -1843,6 +1851,7 @@ return (
             <button onClick={() => void toggleMixedMode()} disabled={!targetAttached} aria-pressed={mixedMode} className={mixedMode ? "active" : ""}>
               {mixedMode ? "关闭混合" : "混合模式"}
             </button>
+            {!hasExternalIconImages ? <button type="button" className="plugin-image-warning" onClick={() => setImageHelpOpen(true)}>未检测到图像</button> : null}
           </> : null}
         </div>
         {displayMode === "plugin" ? <details className="team-layout-actions-more">
@@ -2077,6 +2086,30 @@ return (
           onPickSkill={() => undefined}
           onPickTrait={() => undefined}
         />
+      ) : null}
+      {imageHelpOpen ? createPortal(
+        <div
+          data-overlay-control
+          className="modal-backdrop plugin-image-help-backdrop"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              setImageHelpOpen(false);
+            }
+          }}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setImageHelpOpen(false);
+          }}
+        >
+          <section className="team-code-modal plugin-image-help-modal" role="dialog" aria-modal="true" aria-labelledby="plugin-image-help-title">
+            <header>
+              <h2 id="plugin-image-help-title">未检测到本机有图像</h2>
+              <button type="button" className="compact-button" autoFocus onClick={() => setImageHelpOpen(false)}>关闭</button>
+            </header>
+            <p>可以去 <button type="button" className="plugin-image-help-link" onClick={() => void openUrl(IMAGE_HELP_URL)}>操作指南</button> 查看如何获取图像</p>
+          </section>
+        </div>,
+        document.body,
       ) : null}
     </section>
   );
