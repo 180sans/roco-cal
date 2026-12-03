@@ -1,10 +1,12 @@
 {
   "pet_picker": {
-    "sort_desc": false,
+    "sort_desc": true,
     "final_only": true,
     "element": "",
     "active_tab": "library",
-    "preset_group_defenders": "defenders"
+    "preset_group_defenders": "defenders",
+    "selected_elements": [],
+    "preset_group_attackers": "attackers"
   },
   "trait_picker": {
     "sort_desc": false,
@@ -295,7 +297,7 @@
         "zIndex": 470,
         "width": 106.22500610351562,
         "height": 291.6875,
-        "contentX": -1.9073486328125e-06,
+        "contentX": -1.9073486328125e-6,
         "contentY": 0.8000030517578125
       },
       "right-roster": {
@@ -308,22 +310,97 @@
         "contentY": 4.79998779296875
       },
       "left-bonus-tools": {
-        "x": 0,
+        "x": -8,
         "y": 568,
-        "zIndex": 467,
-        "width": 239.6000061035156,
-        "height": 36.33747482299805,
+        "zIndex": 478,
+        "width": 143.60000610351562,
+        "height": 74.78746795654297,
         "contentX": -1.5999984741210938,
-        "contentY": 0.800048828125
+        "contentY": 0.00006103515625
       },
       "right-bonus-tools": {
-        "x": 1304,
+        "x": 1384,
         "y": 512,
-        "zIndex": 466,
-        "width": 227.5625,
-        "height": 43.525001525878906,
-        "contentX": 3.2000732421875,
-        "contentY": 1.60003662109375
+        "zIndex": 480,
+        "width": 147.47494506835938,
+        "height": 45.1875,
+        "contentX": 0.800048828125,
+        "contentY": 0.800018310546875
+      },
+      "left-buff": {
+        "x": 0.7999954223632812,
+        "y": 493.2375717163086,
+        "zIndex": 471,
+        "width": 108.33750915527344,
+        "height": 70.6624984741211,
+        "contentX": 1.600006103515625,
+        "contentY": -5.600067138671875
+      },
+      "right-buff": {
+        "x": 1427.9749755859375,
+        "y": 431.2000274658203,
+        "zIndex": 460,
+        "width": 104.3125,
+        "height": 71.9124755859375,
+        "contentX": -2.4000244140625,
+        "contentY": -4.000030517578125
+      },
+      "left-skills": {
+        "x": 0,
+        "y": 361,
+        "zIndex": 63
+      },
+      "right-skills": {
+        "x": 908,
+        "y": 361,
+        "zIndex": 62
+      },
+      "weather": {
+        "x": 936,
+        "y": 0,
+        "zIndex": 448,
+        "width": 93.57505798339844,
+        "height": 30,
+        "contentX": 0,
+        "contentY": 0
+      }
+    },
+    "compact_regions": {
+      "left-roster": {
+        "x": 0,
+        "y": 144.00000762939453,
+        "zIndex": 470,
+        "width": 106.22500610351562,
+        "height": 291.6875,
+        "contentX": -1.9073486328125e-6,
+        "contentY": 0.8000030517578125
+      },
+      "right-roster": {
+        "x": 1424,
+        "y": 96,
+        "zIndex": 464,
+        "width": 106.1624755859375,
+        "height": 291.6000061035156,
+        "contentX": 0,
+        "contentY": 4.79998779296875
+      },
+      "left-bonus-tools": {
+        "x": -8,
+        "y": 568,
+        "zIndex": 478,
+        "width": 143.60000610351562,
+        "height": 74.78746795654297,
+        "contentX": -1.5999984741210938,
+        "contentY": 0.00006103515625
+      },
+      "right-bonus-tools": {
+        "x": 1384,
+        "y": 512,
+        "zIndex": 480,
+        "width": 147.47494506835938,
+        "height": 45.1875,
+        "contentX": 0.800048828125,
+        "contentY": 0.800018310546875
       },
       "left-buff": {
         "x": 0.7999954223632812,
@@ -413,12 +490,12 @@
     },
     "overlays": {
       "action": {
-        "x": 568,
-        "y": 112,
-        "width": 375.1499938964844,
-        "height": 124.35002517700195,
+        "x": 576,
+        "y": 111.9875030517578,
+        "width": 371.0999450683594,
+        "height": 143.60000610351562,
         "contentX": 1.5999755859375,
-        "contentY": -0.800048828125
+        "contentY": 5.599945068359375
       },
       "left-evolution": {
         "x": 0,
@@ -437,7 +514,7 @@
         "contentY": -8
       },
       "left-skill-1": {
-        "x": 296,
+        "x": 304,
         "y": 400,
         "width": 107,
         "height": 30,
@@ -515,11 +592,11 @@
         "contentY": 1.600006103515625
       },
       "right-watch": {
-        "x": 1184,
-        "y": 8,
-        "width": 123,
-        "height": 486,
-        "contentX": 0,
+        "x": 1272,
+        "y": 88,
+        "width": 115.9750518798828,
+        "height": 251.1999969482422,
+        "contentX": 5.59991455078125,
         "contentY": 0
       },
       "speed-buffs": {
@@ -532,13 +609,29 @@
         "x": 608,
         "y": 0,
         "width": 287,
-        "height": 66
+        "height": 50
       },
       "buff-shortcut": {
         "x": 528,
         "y": 240.8000030517578,
         "width": 480,
         "height": 413.5999755859375,
+        "contentX": 0,
+        "contentY": 0
+      },
+      "enemy-attack": {
+        "x": 438,
+        "y": 188.5,
+        "width": 680.7999877929688,
+        "height": 407.7875061035156,
+        "contentX": 0,
+        "contentY": 0
+      },
+      "result": {
+        "x": 520.7999877929688,
+        "y": 265.6000003814697,
+        "width": 500.5750122070313,
+        "height": 365,
         "contentX": 0,
         "contentY": 0
       }
@@ -589,8 +682,8 @@
       "selfImage": {
         "height": 8,
         "width": 4,
-        "x": 1.750000149011612,
-        "y": 1.370370546976725
+        "x": 1.8020841777324668,
+        "y": 1.7407410056502748
       },
       "enemyHealth": {
         "height": 2.0970877489997344,
@@ -599,34 +692,34 @@
         "y": 6.729233991581087
       },
       "selfHealth": {
-        "height": 1.9865164948812877,
-        "width": 5,
-        "x": 8.020833730697632,
-        "y": 6.784520060156199
+        "height": 1.925925925925926,
+        "width": 4.739583333333333,
+        "x": 8.33333392937978,
+        "y": 6.752518566338033
       },
       "skill1": {
         "height": 2.5737073583510295,
         "width": 3.1250011920928955,
-        "x": 18.85416646798452,
-        "y": 38.99092056647517
+        "x": 18.69791686534882,
+        "y": 39.083515278344024
       },
       "skill2": {
         "height": 2.58616222441902,
         "width": 3.281253774960835,
-        "x": 16.58853779236476,
-        "y": 51.39210195369942
+        "x": 16.953121523062393,
+        "y": 51.48469313344117
       },
       "skill3": {
-        "height": 2.4769810439151767,
-        "width": 3.4375043710072837,
-        "x": 17.447914083798725,
-        "y": 64.36336344917052
+        "height": 2.754768711648829,
+        "width": 3.489587903022766,
+        "x": 17.812492847442627,
+        "y": 64.36335638491633
       },
       "skill4": {
         "height": 2.9444500958478006,
         "width": 3.06780264126459,
-        "x": 21.330684794251127,
-        "y": 75.47221798366971
+        "x": 21.69526852494876,
+        "y": 75.28702855993201
       },
       "enemyDamage": {
         "height": 20,
@@ -643,12 +736,12 @@
     },
     "detection_readouts": {
       "health": {
-        "x": 329.54999542236334,
-        "y": 117.60003662109376
+        "x": 302.3499832153321,
+        "y": 35.200038909912124
       },
       "powers": {
-        "x": 243,
-        "y": 156.800048828125
+        "x": 267,
+        "y": 75.20004272460938
       },
       "coordinate_space": "page"
     },
@@ -790,6 +883,161 @@
         ]
       }
     ],
-    "active_watch_skill_group": "legacy-0"
+    "active_watch_skill_group": "legacy-0",
+    "plugin_layout_mode": "full",
+    "compact_overlays": {
+      "speed-line": {
+        "x": 560,
+        "y": 8,
+        "width": 349,
+        "height": 66,
+        "contentX": 0,
+        "contentY": 0
+      },
+      "speed-buffs": {
+        "x": 616,
+        "y": 136,
+        "width": 349,
+        "height": 44
+      },
+      "action": {
+        "x": 576,
+        "y": 136,
+        "width": 320,
+        "height": 61.18749237060547,
+        "contentX": 1.5999755859375,
+        "contentY": -1.600067138671875
+      },
+      "compact-required-power": {
+        "x": 0,
+        "y": 446.3625030517578,
+        "width": 329.5500183105469,
+        "height": 210,
+        "contentX": -1.600006103515625,
+        "contentY": -4.799896240234375
+      },
+      "compact-death-power": {
+        "x": 1229.987548828125,
+        "y": 413.1875305175781,
+        "width": 244,
+        "height": 174,
+        "contentX": 0,
+        "contentY": 0
+      }
+    },
+    "compact_bonus_tool_positions": {
+      "left-dedication": {
+        "x": 0,
+        "y": 648.8000364303589
+      },
+      "left-marks": {
+        "x": 0,
+        "y": 648.800012588501,
+        "width": 184.8000030517578,
+        "height": 160,
+        "contentX": 0,
+        "contentY": 0
+      },
+      "right-marks": {
+        "x": 1129.5875244140625,
+        "y": 536.7875003814697,
+        "width": 184,
+        "height": 160,
+        "contentX": 0,
+        "contentY": 0
+      },
+      "left-thunderstorm": {
+        "x": 0,
+        "y": 645.6000242233276,
+        "width": 222.38748168945312,
+        "height": 204,
+        "contentX": 0,
+        "contentY": 0
+      },
+      "right-dedication": {
+        "x": 1374.3875484466553,
+        "y": 564.7749509811401
+      },
+      "right-thunderstorm": {
+        "x": 1307.9749755859375,
+        "y": 568.750018119812,
+        "width": 225.5749969482422,
+        "height": 205.6000213623047,
+        "contentX": 1.60009765625,
+        "contentY": 0
+      }
+    },
+    "compact_detection_readouts": {
+      "health": {
+        "x": 302.3499832153321,
+        "y": 35.200038909912124
+      },
+      "powers": {
+        "x": 267,
+        "y": 75.20004272460938
+      },
+      "coordinate_space": "page"
+    },
+    "plugin_visibility": {
+      "weather": true,
+      "left-buff": true,
+      "right-buff": true,
+      "skills": true,
+      "watch": true,
+      "powers": false,
+      "health": false,
+      "speed": true,
+      "left-other": true,
+      "left-willpower": true,
+      "left-dedication": true,
+      "left-marks": true,
+      "left-thunderstorm": true,
+      "right-other": true,
+      "right-willpower": true,
+      "right-dedication": true,
+      "right-marks": true,
+      "right-thunderstorm": true,
+      "action-calculate": true,
+      "action-buff": true
+    },
+    "shortcut_buttons": {
+      "battle-live": true,
+      "battle-start": true,
+      "skill-powers": true,
+      "trait-align": true,
+      "self-buff": true,
+      "enemy-buff": true,
+      "enemy-attack": true,
+      "skill-order": true,
+      "quick-calculate": true
+    },
+    "plugin_action_order": [
+      "action-calculate",
+      "action-reset",
+      "action-buff",
+      "battle-live",
+      "battle-start",
+      "skill-powers",
+      "trait-align",
+      "self-buff",
+      "enemy-buff",
+      "enemy-attack",
+      "skill-order",
+      "quick-calculate"
+    ],
+    "plugin_bonus_order": {
+      "left": [
+        "willpower",
+        "dedication",
+        "marks",
+        "thunderstorm"
+      ],
+      "right": [
+        "willpower",
+        "dedication",
+        "marks",
+        "thunderstorm"
+      ]
+    }
   }
 }
