@@ -1453,13 +1453,27 @@ function TeamBattlePage({
   useEffect(() => {
     let disposed = false;
     const stops: Array<() => void> = [];
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = { code: event.code, key: event.key, ctrlKey: event.ctrlKey, altKey: event.altKey,
+        shiftKey: event.shiftKey, metaKey: event.metaKey, repeat: false } as KeyboardEvent;
+      if (displayMode !== "plugin") return;
+      let action: (() => void) | undefined;
+      if (shortcutMatches(key, shortcuts["battle-start"])) action = () => void recognizeDetection("battleStart");
+      else if (shortcutMatches(key, shortcuts["battle-live"])) action = () => void recognizeDetection("battleLive");
+      else if (shortcutMatches(key, shortcuts["skill-powers"])) action = () => void recognizeSkillPowers();
+      if (!action) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) action();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
     void Promise.all([
       listen("overlay-battle-start-scan", () => void recognizeDetection("battleStart")),
       listen("overlay-battle-live-scan", () => void recognizeDetection("battleLive")),
       listen("overlay-battle-power-scan", () => void recognizeSkillPowers()),
     ]).then((items) => { if (disposed) items.forEach((stop) => stop()); else stops.push(...items); }).catch((err) => setError(asError(err)));
-    return () => { disposed = true; stops.forEach((stop) => stop()); };
-  }, [targetAttached, detectionRegions, pets, leftSlots, rightSlots, shortcuts]);
+    return () => { disposed = true; window.removeEventListener("keydown", onKeyDown, true); stops.forEach((stop) => stop()); };
+  }, [displayMode, targetAttached, detectionRegions, pets, leftSlots, rightSlots, shortcuts]);
 
   useEffect(() => {
     let unlisten: (() => void) | undefined;
@@ -1751,6 +1765,15 @@ function TeamBattlePage({
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     let disposed = false;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = { code: event.code, key: event.key, ctrlKey: event.ctrlKey, altKey: event.altKey,
+        shiftKey: event.shiftKey, metaKey: event.metaKey, repeat: false } as KeyboardEvent;
+      if (displayMode !== "plugin" || !shortcutMatches(key, shortcuts["enemy-attack"])) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) calculateEnemyAttackSkillsRef.current();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
     void listen("overlay-enemy-attack-calculate", () => calculateEnemyAttackSkillsRef.current())
       .then((dispose) => {
         if (disposed) dispose();
@@ -1760,12 +1783,22 @@ function TeamBattlePage({
     return () => {
       disposed = true;
       unlisten?.();
+      window.removeEventListener("keydown", onKeyDown, true);
     };
-  }, []);
+  }, [displayMode, shortcuts]);
 
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     let disposed = false;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = { code: event.code, key: event.key, ctrlKey: event.ctrlKey, altKey: event.altKey,
+        shiftKey: event.shiftKey, metaKey: event.metaKey, repeat: false } as KeyboardEvent;
+      if (displayMode !== "plugin" || !shortcutMatches(key, shortcuts["trait-align"])) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) alignTraitStacksRef.current();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
     void listen("overlay-trait-align", () => alignTraitStacksRef.current())
       .then((dispose) => {
         if (disposed) dispose();
@@ -1775,12 +1808,22 @@ function TeamBattlePage({
     return () => {
       disposed = true;
       unlisten?.();
+      window.removeEventListener("keydown", onKeyDown, true);
     };
-  }, []);
+  }, [displayMode, shortcuts]);
 
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     let disposed = false;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = { code: event.code, key: event.key, ctrlKey: event.ctrlKey, altKey: event.altKey,
+        shiftKey: event.shiftKey, metaKey: event.metaKey, repeat: false } as KeyboardEvent;
+      if (displayMode !== "plugin" || !shortcutMatches(key, shortcuts["hide-results"])) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) hideQuickSkillResultsRef.current();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
     void listen("overlay-hide-quick-results", () => hideQuickSkillResultsRef.current())
       .then((dispose) => {
         if (disposed) dispose();
@@ -1790,8 +1833,9 @@ function TeamBattlePage({
     return () => {
       disposed = true;
       unlisten?.();
+      window.removeEventListener("keydown", onKeyDown, true);
     };
-  }, []);
+  }, [displayMode, shortcuts]);
 
   const bonusesArmed = (bonuses: TeamOtherBonuses) =>
     bonuses.dedication_power_stacks > 0 ||
