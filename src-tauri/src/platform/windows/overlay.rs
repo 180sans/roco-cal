@@ -3,7 +3,11 @@ use serde_json::json;
 use std::sync::{Arc, Mutex};
 use std::sync::atomic::Ordering;
 #[cfg(windows)]
-use std::{ffi::c_void, sync::OnceLock, time::Duration};
+use std::{
+    ffi::c_void,
+    sync::OnceLock,
+    time::{Duration, Instant},
+};
 use tauri::{Emitter, Manager};
 #[cfg(windows)]
 use super::ffi::*;
@@ -198,12 +202,28 @@ fn run_visibility_hotkey_thread(
             match requests.try_recv() {
                 Ok(VisibilityHotkeyRequest::Configure { shortcut, reply }) => {
                     let next = shortcut.into_iter().collect::<Vec<_>>();
-                    let result = plugin_shortcuts::replace(
+                    let mut result = plugin_shortcuts::replace(
                         &mut registered,
-                        next,
+                        next.clone(),
                         register_visibility_hotkey,
                         unregister_visibility_hotkey,
                     );
+                    if result.is_err() && !next.is_empty() {
+                        let deadline = Instant::now() + Duration::from_millis(1500);
+                        while Instant::now() < deadline {
+                            std::thread::sleep(Duration::from_millis(50));
+                            result = plugin_shortcuts::replace(
+                                &mut registered,
+                                next.clone(),
+                                register_visibility_hotkey,
+                                unregister_visibility_hotkey,
+                            );
+                            if result.is_ok() {
+                                diagnostics::event("shortcut.visibility_hotkey_retry_succeeded", json!({}));
+                                break;
+                            }
+                        }
+                    }
                     diagnostics::event(
                         "shortcut.visibility_hotkey_ready",
                         json!({"result": result, "registered": registered.iter().map(|shortcut| &shortcut.chord).collect::<Vec<_>>()}),
