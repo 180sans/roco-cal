@@ -45,7 +45,6 @@ struct OverlayHotkeyContext {
     visibility_state: OverlayVisibilityState,
     overlay_hwnd: usize,
     observed_shortcuts: Arc<Mutex<Vec<Shortcut>>>,
-    visibility_keys: Arc<Mutex<super::shortcut_scope::ShortcutKeys>>,
 }
 
 #[cfg(windows)]
@@ -62,6 +61,172 @@ enum ShortcutRequest {
 
 #[cfg(windows)]
 static SHORTCUT_REQUESTS: OnceLock<std::sync::mpsc::Sender<ShortcutRequest>> = OnceLock::new();
+
+// Games may stop forwarding F9 to Raw Input after the overlay hides. A single
+// system hotkey keeps recovery available without a background input receiver.
+#[cfg(windows)]
+enum VisibilityHotkeyRequest {
+    Configure {
+        shortcut: Option<Shortcut>,
+        reply: std::sync::mpsc::Sender<Result<(), String>>,
+    },
+}
+
+#[cfg(windows)]
+static VISIBILITY_HOTKEY_REQUESTS: OnceLock<std::sync::mpsc::Sender<VisibilityHotkeyRequest>> = OnceLock::new();
+
+#[cfg(windows)]
+fn configure_visibility_hotkey(shortcut: Option<Shortcut>) -> Result<(), String> {
+    let sender = VISIBILITY_HOTKEY_REQUESTS
+        .get()
+        .ok_or("收缩／展开快捷键服务尚未启动")?;
+    let (reply, response) = std::sync::mpsc::channel();
+    sender
+        .send(VisibilityHotkeyRequest::Configure { shortcut, reply })
+        .map_err(|_| "收缩／展开快捷键服务已停止")?;
+    response
+        .recv_timeout(Duration::from_secs(2))
+        .map_err(|_| "收缩／展开快捷键服务响应超时")?
+}
+
+#[cfg(windows)]
+fn register_visibility_hotkey(shortcut: &Shortcut) -> bool {
+    // Suppress held-key repeats while leaving the key's press semantics intact.
+    const MOD_NOREPEAT: u32 = 0x4000;
+    unsafe {
+        RegisterHotKey(
+            std::ptr::null_mut(),
+            shortcut.registration_id,
+            shortcut.modifiers | MOD_NOREPEAT,
+            shortcut.virtual_key,
+        ) != 0
+    }
+}
+
+#[cfg(windows)]
+fn unregister_visibility_hotkey(shortcut: &Shortcut) {
+    unsafe {
+        UnregisterHotKey(std::ptr::null_mut(), shortcut.registration_id);
+    }
+}
+
+#[cfg(windows)]
+fn run_visibility_hotkey_thread(
+    context: OverlayHotkeyContext,
+    requests: std::sync::mpsc::Receiver<VisibilityHotkeyRequest>,
+) {
+    const WM_HOTKEY: u32 = 0x0312;
+    const PM_REMOVE: u32 = 1;
+    let mut registered: Vec<Shortcut> = Vec::new();
+    loop {
+        let mut message = WinMessage {
+            hwnd: std::ptr::null_mut(),
+            message: 0,
+            w_param: 0,
+            l_param: 0,
+            time: 0,
+            point: WinPoint { x: 0, y: 0 },
+        };
+        loop {
+            if unsafe {
+                PeekMessageW(
+                    &mut message,
+                    std::ptr::null_mut(),
+                    0,
+                    0,
+                    PM_REMOVE,
+                )
+            } == 0
+            {
+                break;
+            }
+            if message.message != WM_HOTKEY {
+                continue;
+            }
+            let Some(shortcut) = registered
+                .iter()
+                .find(|shortcut| shortcut.registration_id == message.w_param as i32)
+                .cloned()
+            else {
+                continue;
+            };
+            // WM_HOTKEY only reports ALT/CTRL/SHIFT/WIN in the low word.
+            let modifiers = (message.l_param as usize & 0x000F) as u32;
+            let virtual_key = ((message.l_param as usize >> 16) & 0xFFFF) as u32;
+            if modifiers != shortcut.modifiers || virtual_key != shortcut.virtual_key {
+                diagnostics::event(
+                    "shortcut.visibility_hotkey_mismatch",
+                    json!({"id": shortcut.id, "chord": shortcut.chord}),
+                );
+                continue;
+            }
+            let binding = context
+                .target_state
+                .binding
+                .lock()
+                .ok()
+                .and_then(|binding| *binding);
+            let target = binding
+                .filter(|binding| unsafe {
+                    IsWindow(binding.target_hwnd as *mut c_void) != 0
+                })
+                .map(|binding| binding.target_hwnd);
+            if target.is_none() {
+                diagnostics::event(
+                    "shortcut.skipped",
+                    json!({"id": shortcut.id, "reason": "target_not_bound"}),
+                );
+                continue;
+            }
+            diagnostics::event(
+                "shortcut.visibility_accepted",
+                json!({
+                    "foreground": unsafe { GetForegroundWindow() } as usize,
+                    "target": target,
+                    "collapsed": context.visibility_state.collapsed.load(Ordering::Relaxed),
+                    "receiver": "register_hotkey"
+                }),
+            );
+            if let Some(sender) = SHORTCUT_REQUESTS.get() {
+                if sender.send(ShortcutRequest::Pressed(shortcut)).is_err() {
+                    break;
+                }
+            }
+        }
+        let mut disconnected = false;
+        loop {
+            match requests.try_recv() {
+                Ok(VisibilityHotkeyRequest::Configure { shortcut, reply }) => {
+                    let next = shortcut.into_iter().collect::<Vec<_>>();
+                    let result = plugin_shortcuts::replace(
+                        &mut registered,
+                        next,
+                        register_visibility_hotkey,
+                        unregister_visibility_hotkey,
+                    );
+                    diagnostics::event(
+                        "shortcut.visibility_hotkey_ready",
+                        json!({"result": result, "registered": registered.iter().map(|shortcut| &shortcut.chord).collect::<Vec<_>>()}),
+                    );
+                    let _ = reply.send(result);
+                }
+                Err(std::sync::mpsc::TryRecvError::Empty) => break,
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                    disconnected = true;
+                    break;
+                }
+            }
+        }
+        if disconnected {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(15));
+    }
+    for shortcut in &registered {
+        unregister_visibility_hotkey(shortcut);
+    }
+    diagnostics::event("shortcut.visibility_hotkey_stopped", json!({}));
+}
 
 pub(crate) fn configure_plugin_shortcuts(bindings: serde_json::Value) -> Result<(), String> {
     #[cfg(windows)]
@@ -514,39 +679,6 @@ fn force_overlay_edit_mode_from_hotkey(context: &OverlayHotkeyContext) {
 }
 
 #[cfg(windows)]
-fn route_visibility_shortcut(context: &OverlayHotkeyContext,
-    key: u32, down: bool,
-    modifiers: u32, windows_key: bool) -> Option<Shortcut> {
-    let shortcut = context.observed_shortcuts.lock().ok()
-        .and_then(|shortcuts| shortcuts.iter().find(|shortcut| shortcut.id == "toggle-visibility").cloned());
-    let binding = context.target_state.binding.lock().ok().and_then(|binding| *binding);
-    let target = binding.filter(|binding| unsafe { IsWindow(binding.target_hwnd as *mut c_void) } != 0)
-        .map(|binding| binding.target_hwnd);
-    let foreground = unsafe { GetForegroundWindow() } as usize;
-    // Recovery must not depend on which window Windows reports as foreground
-    // after the overlay hides. The visibility key is enabled by a live binding.
-    let in_scope = target.is_some();
-    let matches = shortcut.as_ref().is_some_and(|shortcut| shortcut.virtual_key == key
-        && shortcut.modifiers == modifiers && !windows_key
-        && (!shortcut.requires_target || target.is_some()));
-    let Ok(mut keys) = context.visibility_keys.lock() else { return None; };
-    let route = keys.route(key, down, in_scope, matches);
-    if !down && shortcut.as_ref().is_some_and(|shortcut| shortcut.virtual_key == key) {
-        diagnostics::event("shortcut.visibility_release", json!({"foreground": foreground,
-            "target": target, "inScope": in_scope, "matches": matches,
-            "modifiers": modifiers, "windowsKey": windows_key}));
-    }
-    // Record only an accepted visibility press. Never log held-key repeats or
-    // keyboard input belonging to other applications.
-    if route == super::shortcut_scope::KeyRoute::Trigger {
-        drop(keys);
-        diagnostics::event("shortcut.visibility_accepted", json!({"foreground": foreground,
-            "target": target, "collapsed": context.visibility_state.collapsed.load(Ordering::Relaxed)}));
-        shortcut
-    } else { None }
-}
-
-#[cfg(windows)]
 unsafe extern "system" fn overlay_keyboard_hook(code: i32, w_param: usize, l_param: isize) -> isize {
     use super::shortcut_scope::{foreground_in_scope, KeyRoute, ShortcutKeys};
     std::thread_local! {
@@ -579,7 +711,7 @@ unsafe extern "system" fn overlay_keyboard_hook(code: i32, w_param: usize, l_par
                     shortcut.id != "toggle-visibility"
                     && shortcut.virtual_key == event.vk_code && shortcut.modifiers == modifiers
                     && (!shortcut.requires_target || target.is_some())
-                    && (!context.visibility_state.collapsed.load(Ordering::Relaxed) || shortcut.id == "toggle-visibility")
+                    && !context.visibility_state.collapsed.load(Ordering::Relaxed)
                 ).cloned())
             } else { None };
             match PRESSED.with(|keys| keys.borrow_mut().route(event.vk_code, down, in_scope, shortcut.is_some())) {
@@ -658,7 +790,6 @@ pub(crate) fn start_overlay_runtime(app: &mut tauri::App) {
         visibility_state: hotkey_visibility_state.clone(),
         overlay_hwnd: app.get_webview_window("main").and_then(|window| window.hwnd().ok()).map_or(0, |hwnd| hwnd.0 as usize),
         observed_shortcuts: Arc::new(Mutex::new(Vec::new())),
-        visibility_keys: Arc::new(Mutex::new(super::shortcut_scope::ShortcutKeys::default())),
     };
     let (sender, requests) = std::sync::mpsc::channel::<ShortcutRequest>();
     let _ = SHORTCUT_REQUESTS.set(sender);
@@ -666,20 +797,18 @@ pub(crate) fn start_overlay_runtime(app: &mut tauri::App) {
         .get_or_init(|| Mutex::new(None))
         .lock()
         .map(|mut slot| *slot = Some(hotkey_context.clone()));
-    let visibility_context = hotkey_context.clone();
-    let (visibility_configuration, visibility_configuration_events) = std::sync::mpsc::channel();
-    let stop_visibility_configuration = visibility_configuration.clone();
-    std::thread::spawn(move || {
-        let result = super::visibility_input::receive_from_helper(visibility_configuration_events,
-            stop_visibility_configuration, |key, down, modifiers, windows_key| {
-            if let Some(shortcut) = route_visibility_shortcut(&visibility_context, key, down, modifiers, windows_key) {
-                if let Some(sender) = SHORTCUT_REQUESTS.get() {
-                    let _ = sender.send(ShortcutRequest::Pressed(shortcut));
-                }
-            }
+    let visibility_hotkey_context = hotkey_context.clone();
+    let (visibility_sender, visibility_requests) = std::sync::mpsc::channel();
+    let visibility_hotkey_started = VISIBILITY_HOTKEY_REQUESTS.set(visibility_sender).is_ok();
+    diagnostics::event(
+        "shortcut.visibility_hotkey_start",
+        json!({"success": visibility_hotkey_started}),
+    );
+    if visibility_hotkey_started {
+        std::thread::spawn(move || {
+            run_visibility_hotkey_thread(visibility_hotkey_context, visibility_requests);
         });
-        diagnostics::event("shortcut.visibility_input_stopped", json!({"result": result}));
-    });
+    }
     std::thread::spawn(move || {
         const WH_KEYBOARD_LL: i32 = 13;
         let hook = unsafe {
@@ -717,8 +846,16 @@ pub(crate) fn start_overlay_runtime(app: &mut tauri::App) {
         plugin_shortcuts::resolve(&serde_json::json!({})).unwrap_or_default()
     });
     if let Ok(mut shortcuts) = hotkey_context.observed_shortcuts.lock() { *shortcuts = initial.clone(); }
-    let _ = visibility_configuration.send(Some(initial.iter().find(|shortcut| shortcut.id == "toggle-visibility")
-        .map(|shortcut| shortcut.virtual_key).unwrap_or(0)));
+    let initial_visibility = initial.iter()
+        .find(|shortcut| shortcut.id == "toggle-visibility")
+        .cloned();
+    if let Err(error) = configure_visibility_hotkey(initial_visibility) {
+        diagnostics::event(
+            "shortcut.visibility_hotkey_register_failed",
+            json!({"error": error}),
+        );
+        eprintln!("Cannot register visibility shortcut: {error}");
+    }
     std::thread::spawn(move || {
         while let Ok(request) = requests.recv() {
             match request {
@@ -762,13 +899,30 @@ pub(crate) fn start_overlay_runtime(app: &mut tauri::App) {
                 }
               }
               ShortcutRequest::Configure { shortcuts, reply } => {
-                let visibility_key = shortcuts.iter().find(|shortcut| shortcut.id == "toggle-visibility")
-                    .map(|shortcut| shortcut.virtual_key).unwrap_or(0);
+                let visibility_shortcut = shortcuts.iter()
+                    .find(|shortcut| shortcut.id == "toggle-visibility")
+                    .cloned();
                 diagnostics::event("shortcut.reconfigure", json!({"scope": "foreground_window", "requested": shortcuts.iter().map(|s| json!({"id": s.id, "chord": s.chord})).collect::<Vec<_>>()}));
-                let result = hotkey_context.observed_shortcuts.lock()
-                    .map(|mut current| *current = shortcuts)
-                    .map_err(|_| "快捷键配置状态不可用".to_string());
-                if result.is_ok() { let _ = visibility_configuration.send(Some(visibility_key)); }
+                let previous = match hotkey_context.observed_shortcuts.lock() {
+                    Ok(mut current) => {
+                        let previous = current.clone();
+                        *current = shortcuts.clone();
+                        Ok(previous)
+                    }
+                    Err(_) => Err("快捷键配置状态不可用".to_string()),
+                };
+                let result = match previous {
+                    Ok(previous) => match configure_visibility_hotkey(visibility_shortcut) {
+                        Ok(()) => Ok(()),
+                        Err(error) => {
+                            if let Ok(mut current) = hotkey_context.observed_shortcuts.lock() {
+                                if *current == shortcuts { *current = previous; }
+                            }
+                            Err(error)
+                        }
+                    },
+                    Err(error) => Err(error),
+                };
                 diagnostics::event("shortcut.reconfigure_result", json!({"result": result}));
                 let _ = reply.send(result);
               }

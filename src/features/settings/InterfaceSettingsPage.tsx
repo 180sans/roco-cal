@@ -33,7 +33,7 @@ function InterfaceSettingsPage({
   const [bonusOrder, setBonusOrder] = useState(() => ({ left: savedPluginBonusOrder(configs, "left"), right: savedPluginBonusOrder(configs, "right") }));
   const [draggingAction, setDraggingAction] = useState<string | null>(null);
   const stopActionDragRef = useRef<(() => void) | null>(null);
-  const [configIndex, setConfigIndex] = useState<"team" | "preset" | "burst" | "plugin" | "shortcuts" | "shortcut-buttons">("team");
+  const [configIndex, setConfigIndex] = useState<"team" | "preset" | "burst" | "plugin" | "shortcuts">("team");
   const [sectionTitle, setSectionTitle] = useState(() => UI_TOKEN_SECTIONS[0]?.title || "");
   const visibleSections = useMemo(
     () => UI_TOKEN_SECTIONS.filter((section) => configIndex === "preset" ? section.title.startsWith("精灵保存：") : configIndex === "team" ? !section.title.startsWith("精灵保存：") : false),
@@ -154,11 +154,6 @@ function InterfaceSettingsPage({
         setMessage("快捷键已保存并生效");
         return;
       }
-      if (configIndex === "shortcut-buttons") {
-        await saveConfigPatch("team_layout", { shortcut_buttons: shortcutButtons }, onConfigsChanged);
-        setMessage("快捷按钮显示配置已保存");
-        return;
-      }
       if (configIndex === "plugin") {
         await saveConfigPatch("team_layout", { plugin_visibility: pluginVisibility, shortcut_buttons: shortcutButtons, plugin_action_order: actionOrder, plugin_bonus_order: bonusOrder }, onConfigsChanged);
         setMessage("插件模式显示配置已保存");
@@ -216,7 +211,6 @@ function InterfaceSettingsPage({
         <button className={configIndex === "burst" ? "active" : ""} onClick={() => switchConfigIndex("burst")}>雷暴面板</button>
         <button className={configIndex === "plugin" ? "active" : ""} onClick={() => switchConfigIndex("plugin")}>插件模式</button>
         <button className={configIndex === "shortcuts" ? "active" : ""} onClick={() => switchConfigIndex("shortcuts")}>快捷键</button>
-        <button className={configIndex === "shortcut-buttons" ? "active" : ""} onClick={() => switchConfigIndex("shortcut-buttons")}>快捷按钮</button>
       </nav>
       {configIndex === "team" || configIndex === "preset" ? <nav className="settings-section-index" aria-label="配置分区">
         <span className="settings-section-index-label">分区</span>
@@ -246,11 +240,6 @@ function InterfaceSettingsPage({
             </div>;
           })}
         </section>
-      </div> : configIndex === "shortcut-buttons" ? <div className="plugin-visibility-settings">
-        <p>勾选需要显示的按钮，点击“保存配置”生效。隐藏按钮不会停用快捷键。</p>
-        {[0, 1].map((row) => <section className="settings-token-section" key={row}><h3>第{row + 1}行</h3>
-          {PLUGIN_SHORTCUTS.filter((item) => item.row === row).map((item) => <label className="plugin-visibility-option" key={item.id}><input type="checkbox" checked={shortcutButtons[item.id]} onChange={(event) => { setShortcutButtons((current) => ({ ...current, [item.id]: event.target.checked })); setMessage(""); }} /><span>{item.label}</span></label>)}
-        </section>)}
       </div> : configIndex === "plugin" ? <div className="plugin-visibility-settings">
         <p>勾选需要显示的框，点击“保存配置”生效。</p>
         <section className="settings-token-section">

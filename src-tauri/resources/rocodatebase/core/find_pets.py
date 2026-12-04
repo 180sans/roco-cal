@@ -71,7 +71,9 @@ class SpiritFinder:
                 spirit = json.load(f)
         except (json.JSONDecodeError, IOError):
             return None
-        return self._merge_trait_summary(self._inherit_mega_skills(spirit))
+        return self._merge_trait_summary(
+            self._filter_forbidden_skills(self._inherit_mega_skills(spirit))
+        )
 
     def _inherit_mega_skills(self, spirit: dict) -> dict:
         """首领技能组只从原进化形态读取，忽略首领文件中的旧技能组。"""
@@ -95,6 +97,18 @@ class SpiritFinder:
             if not isinstance(skills, list):
                 raise ValueError(f"首领技能继承的原形态技能组无效：{previous[0]}")
             spirit["skills"] = deepcopy(skills)
+        return spirit
+
+    @staticmethod
+    def _filter_forbidden_skills(spirit: dict) -> dict:
+        """只过滤该精灵自身的禁用技能，不修改技能库。"""
+        skills = spirit.get("skills")
+        if isinstance(skills, list):
+            spirit["skills"] = [
+                skill
+                for skill in skills
+                if not (isinstance(skill, dict) and skill.get("forbiddance"))
+            ]
         return spirit
 
     def _merge_trait_summary(self, spirit: dict) -> dict:
@@ -222,7 +236,9 @@ class SpiritFinder:
     def load(self, filepath):
         with open(filepath, "r", encoding="utf-8") as f:
             spirit = json.load(f)
-        return self._merge_trait_summary(self._inherit_mega_skills(spirit))
+        return self._merge_trait_summary(
+            self._filter_forbidden_skills(self._inherit_mega_skills(spirit))
+        )
 
     def _apply_devolution(self, spirit: dict, steps: int) -> dict:
         """

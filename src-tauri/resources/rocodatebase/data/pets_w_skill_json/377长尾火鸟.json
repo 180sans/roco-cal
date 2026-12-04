@@ -191,7 +191,8 @@
     },
     {
       "skill_name": "幽灵爆发",
-      "unlock_condition": "[技能石]幽灵爆发"
+      "unlock_condition": "[技能石]幽灵爆发",
+      "forbiddance": true
     },
     {
       "skill_name": "倾泻",

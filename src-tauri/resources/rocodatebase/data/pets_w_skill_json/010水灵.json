@@ -207,7 +207,8 @@
     },
     {
       "skill_name": "润泽",
-      "unlock_condition": "技能石"
+      "unlock_condition": "技能石",
+      "forbiddance": true
     }
   ]
 }
