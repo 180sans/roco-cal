@@ -3,10 +3,6 @@ mod battle_commands;
 mod runtime;
 mod platform;
 mod diagnostics;
-#[cfg(windows)]
-pub fn run_visibility_input_helper() -> bool {
-    platform::windows::visibility_input::run_helper_if_requested()
-}
 use runtime::python::stop_persistent_python_worker;
 use roco_desktop_native::{desktop_data, inference};
 #[cfg(windows)]

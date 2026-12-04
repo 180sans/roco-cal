@@ -73,14 +73,10 @@ class SkillRepository:
 
             if isinstance(data, list):
                 for item in data:
-                    if isinstance(item, dict) and item.get("forbiddance"):
-                        continue
                     name = item.get("name")
                     if name:
                         self.index[name] = item
             elif isinstance(data, dict):
-                if data.get("forbiddance"):
-                    continue
                 name = data.get("name")
                 if name:
                     self.index[name] = data

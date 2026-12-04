@@ -48,20 +48,25 @@ mod forbidden_skill_tests {
     use super::*;
 
     #[test]
-    fn removes_forbidden_skills_and_pet_references() {
-        let mut skills = vec![
-            json!({"name":"花火","forbiddance":true}),
-            json!({"name":"抓挠"}),
+    fn removes_forbidden_pet_skill_entries_only() {
+        let mut pets = vec![
+            json!({
+                "name":"测试精灵",
+                "skills":[
+                    {"skill_name":"花火","forbiddance":true},
+                    {"skill_name":"抓挠"}
+                ]
+            }),
+            json!({
+                "name":"其他精灵",
+                "skills":[{"skill_name":"花火"}]
+            }),
         ];
-        let mut pets = vec![json!({
-            "name":"测试精灵",
-            "skills":[{"skill_name":"花火"},{"skill_name":"抓挠"}]
-        })];
 
-        remove_forbidden_skills(&mut skills, &mut pets);
+        remove_forbidden_pet_skills(&mut pets);
 
-        assert_eq!(skills, vec![json!({"name":"抓挠"})]);
         assert_eq!(pets[0]["skills"], json!([{"skill_name":"抓挠"}]));
+        assert_eq!(pets[1]["skills"], json!([{"skill_name":"花火"}]));
     }
 }
 
@@ -78,16 +83,10 @@ pub fn truth(v: &Value) -> bool {
         Value::Object(o) => !o.is_empty(),
     }
 }
-fn remove_forbidden_skills(skills: &mut Vec<Value>, pets: &mut [Value]) {
-    let forbidden: BTreeSet<String> = skills
-        .iter()
-        .filter(|skill| truth(&skill["forbiddance"]))
-        .map(|skill| text(&skill["name"]).to_owned())
-        .collect();
-    skills.retain(|skill| !truth(&skill["forbiddance"]));
+fn remove_forbidden_pet_skills(pets: &mut [Value]) {
     for pet in pets {
         if let Some(pet_skills) = pet.get_mut("skills").and_then(Value::as_array_mut) {
-            pet_skills.retain(|skill| !forbidden.contains(text(&skill["skill_name"])));
+            pet_skills.retain(|skill| !truth(&skill["forbiddance"]));
         }
     }
 }
@@ -360,7 +359,7 @@ impl DesktopData {
                 skills.push(data);
             }
         }
-        remove_forbidden_skills(&mut skills, &mut pets);
+        remove_forbidden_pet_skills(&mut pets);
         self.pets = pets;
         self.skills = skills;
         self.traits = traits;

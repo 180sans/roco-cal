@@ -87,11 +87,13 @@
     },
     {
       "skill_name": "花火",
-      "unlock_condition": "[技能石]花火"
+      "unlock_condition": "[技能石]花火",
+      "forbiddance": true
     },
     {
       "skill_name": "火焰切割",
-      "unlock_condition": "[技能石]火焰切割"
+      "unlock_condition": "[技能石]火焰切割",
+      "forbiddance": true
     },
     {
       "skill_name": "龙卷风",

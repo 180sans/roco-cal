@@ -146,8 +146,7 @@
     "type": "魔攻",
     "skill_power": 140,
     "description": "对敌方精灵造成魔法伤害。",
-    "effect": "no",
-    "forbiddance": true
+    "effect": "no"
   },
   {
     "name": "幻象",
