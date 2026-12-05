@@ -241,6 +241,7 @@ fn create_main_window(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>
 pub fn run() {
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(NativeData::default())
         .manage(NativeInference::default())
         .manage(OverlayTargetState::default())

@@ -1,0 +1,11 @@
+{
+  "version": "0.5.3",
+  "notes": "更新内容写在这里",
+  "pub_date": "2026-12-04T12:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRc05yMmNhR0lGNWl1L05VRHVQREJsSHYwUlVOWUxMR05RVk5pMlQyZTZBSnpJOC9tQ0RwRC8wVHl0aW44YWkvV2haaDJVU0krNmtXci9YYks3SnhaVWpHY2VzZTdoU0FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQyMDIxCWZpbGU6Um9jbyBEYXRhY2FsXzAuNS4yX3g2NC1zZXR1cC5leGUKKzAza3E3cFFyRnE3c3EvdFFOS0xPQUhUcWd2aTRESFpEaWcwVUZJUG84Qy9kT0JOVkRaQVFWV3Q1TGRFZWUwdWo4TzVvZFkyMlZNd2JqOWVUT3ZyRFE9PQo=",
+      "url": "https://github.com/180sans/roco-cal/releases/download/v0.5.2/更新包文件名"
+    }
+  }
+}

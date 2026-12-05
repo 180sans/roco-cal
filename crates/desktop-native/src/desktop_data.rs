@@ -525,6 +525,7 @@ impl DesktopData {
                     "burst_panel",
                     "team_layout",
                     "replay",
+                    "network",
                 ]
                 .contains(&section)
                 {

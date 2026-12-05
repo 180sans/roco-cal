@@ -22,7 +22,7 @@ function invoke<T>(command: string, args?: Record<string, unknown>): Promise<T> 
 }
 
 type Payload = Record<string, unknown>;
-export type ConfigSection = "pet_picker" | "trait_picker" | "skill_picker" | "ui_tokens" | "burst_panel" | "team_layout" | "replay";
+export type ConfigSection = "pet_picker" | "trait_picker" | "skill_picker" | "ui_tokens" | "burst_panel" | "team_layout" | "replay" | "network";
 type ImageSample = { key?: string; imageDataUrl: string };
 type NumericImage = ImageSample & { key: string; mode: NumericOcrMode };
 type CaptureRequest = {

@@ -16,11 +16,13 @@ function InterfaceSettingsPage({
   configs,
   onConfigsChanged,
   onPreviewValues,
+  onCheckForUpdates,
   burstEffects,
 }: {
   configs: PickerConfigs;
   onConfigsChanged: (configs: PickerConfigs) => void;
   onPreviewValues: (values: UiTokenValues | null) => void;
+  onCheckForUpdates: () => void;
   burstEffects: BurstEffectItem[];
 }) {
   const [values, setValues] = useState(() => uiTokenValues(configs));
@@ -31,9 +33,10 @@ function InterfaceSettingsPage({
   const [shortcutButtons, setShortcutButtons] = useState(() => savedShortcutButtons(configs));
   const [actionOrder, setActionOrder] = useState(() => savedPluginActionOrder(configs));
   const [bonusOrder, setBonusOrder] = useState(() => ({ left: savedPluginBonusOrder(configs, "left"), right: savedPluginBonusOrder(configs, "right") }));
+  const [checkUpdatesOnStartup, setCheckUpdatesOnStartup] = useState(() => configs.network?.check_updates_on_startup !== false);
   const [draggingAction, setDraggingAction] = useState<string | null>(null);
   const stopActionDragRef = useRef<(() => void) | null>(null);
-  const [configIndex, setConfigIndex] = useState<"team" | "preset" | "burst" | "plugin" | "shortcuts">("team");
+  const [configIndex, setConfigIndex] = useState<"team" | "preset" | "burst" | "plugin" | "shortcuts" | "network">("team");
   const [sectionTitle, setSectionTitle] = useState(() => UI_TOKEN_SECTIONS[0]?.title || "");
   const visibleSections = useMemo(
     () => UI_TOKEN_SECTIONS.filter((section) => configIndex === "preset" ? section.title.startsWith("精灵保存：") : configIndex === "team" ? !section.title.startsWith("精灵保存：") : false),
@@ -47,6 +50,7 @@ function InterfaceSettingsPage({
     setShortcutButtons(savedShortcutButtons(configs));
     setActionOrder(savedPluginActionOrder(configs));
     setBonusOrder({ left: savedPluginBonusOrder(configs, "left"), right: savedPluginBonusOrder(configs, "right") });
+    setCheckUpdatesOnStartup(configs.network?.check_updates_on_startup !== false);
   }, [configs]);
   useEffect(() => () => { stopActionDragRef.current?.(); }, []);
 
@@ -181,6 +185,24 @@ function InterfaceSettingsPage({
     onPreviewValues(nextValues);
   }
 
+  async function changeStartupUpdateCheck(enabled: boolean) {
+    if (saving) return;
+    const previous = checkUpdatesOnStartup;
+    setCheckUpdatesOnStartup(enabled);
+    setSaving(true);
+    setMessage("");
+    try {
+      await saveConfigPatch("network", { check_updates_on_startup: enabled }, onConfigsChanged);
+      setMessage(enabled ? "已开启：正在检查新版本" : "已关闭：不会请求更新网络");
+      if (enabled) onCheckForUpdates();
+    } catch (err) {
+      setCheckUpdatesOnStartup(previous);
+      setMessage(`保存失败：${asError(err)}`);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   function switchConfigIndex(nextIndex: typeof configIndex) {
     const nextSections = UI_TOKEN_SECTIONS.filter((section) => nextIndex === "preset" ? section.title.startsWith("精灵保存：") : nextIndex === "team" ? !section.title.startsWith("精灵保存：") : false);
     setConfigIndex(nextIndex);
@@ -202,7 +224,7 @@ function InterfaceSettingsPage({
         <h2>界面配置</h2>
         <div className="header-actions">
           <button className="compact-button" onClick={() => void openConfigDirectory()}>打开配置目录</button>
-          {configIndex !== "burst" ? <button className="compact-button" disabled={saving} onClick={() => void save()}>保存配置</button> : null}
+          {configIndex !== "burst" && configIndex !== "network" ? <button className="compact-button" disabled={saving} onClick={() => void save()}>保存配置</button> : null}
         </div>
       </header>
       <nav className="settings-config-index" aria-label="配置位置">
@@ -211,6 +233,7 @@ function InterfaceSettingsPage({
         <button className={configIndex === "burst" ? "active" : ""} onClick={() => switchConfigIndex("burst")}>雷暴面板</button>
         <button className={configIndex === "plugin" ? "active" : ""} onClick={() => switchConfigIndex("plugin")}>插件模式</button>
         <button className={configIndex === "shortcuts" ? "active" : ""} onClick={() => switchConfigIndex("shortcuts")}>快捷键</button>
+        <button className={configIndex === "network" ? "active" : ""} onClick={() => switchConfigIndex("network")}>网络</button>
       </nav>
       {configIndex === "team" || configIndex === "preset" ? <nav className="settings-section-index" aria-label="配置分区">
         <span className="settings-section-index-label">分区</span>
@@ -292,6 +315,16 @@ function InterfaceSettingsPage({
               </div>;
             })}
           </div>
+        </section>
+      </div> : configIndex === "network" ? <div className="plugin-visibility-settings">
+        <section className="settings-token-section">
+          <h3>自动更新</h3>
+          <label className="plugin-visibility-option">
+            <input type="checkbox" checked={checkUpdatesOnStartup} disabled={saving} onChange={(event) => void changeStartupUpdateCheck(event.target.checked)} />
+            <span>启动时检查新版本</span>
+          </label>
+          <p className="save-message">正式安装版启动时只检查一次；从关闭切换为开启时会立即检查一次。关闭后完全不请求更新网络，源码开发模式也不会检查。</p>
+          <p className="save-message">此开关修改后立即保存，不需要点击“保存配置”。</p>
         </section>
       </div> : configIndex === "burst" ? (
         <BurstPanelPage effects={burstEffects} configs={configs} onConfigsChanged={onConfigsChanged} />

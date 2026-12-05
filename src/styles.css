@@ -4929,6 +4929,48 @@ button.trigger-button > img {
   z-index: 20;
 }
 
+.modal-backdrop.update-backdrop { z-index: 2300; }
+
+.team-code-modal.update-modal { width: min(460px, calc(100vw - 32px)); }
+
+.update-version {
+  color: #536474;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.update-notes {
+  background: #f5f8fb;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  line-height: 1.65;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre-wrap;
+}
+
+.update-progress-area p {
+  color: #536474;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.update-progress-track {
+  background: #dfe7ee;
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.update-progress-track span {
+  background: #3e8cc3;
+  display: block;
+  height: 100%;
+  transition: width 120ms ease;
+}
+
 .skill-picker-backdrop {
   --ov-panel-border: rgba(154, 178, 202, 0.3);
   --ov-field: rgba(226, 238, 252, 0.13);

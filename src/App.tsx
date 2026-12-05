@@ -1,10 +1,11 @@
-import { startFrontendDiagnostics } from "./services/diagnostics";
+import { diagnostic, startFrontendDiagnostics } from "./services/diagnostics";
 import { useLatestRequest } from "./services/useLatestRequest";
-import { useState, type PointerEvent as ReactPointerEvent, useEffect, useMemo } from "react";
+import { useState, type PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef } from "react";
 import { type AppState } from "./services/desktopTypes";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { desktopApi } from "./services/desktopApi";
 import { listen } from "@tauri-apps/api/event";
+import { check, type Update } from "@tauri-apps/plugin-updater";
 import { WEATHER_OPTIONS } from "./domain/constants";
 import { type UiTokenValues, uiTokenStyleFromValues, uiTokenStyle } from "./features/settings/uiTokens";
 import { asError } from "./shared/errors";
@@ -24,6 +25,69 @@ function App() {
   const [overlayAttached, setOverlayAttached] = useState(false);
   const [teamDisplayMode, setTeamDisplayMode] = useState<"normal" | "plugin">("plugin");
   const [fullscreenEnabled, setFullscreenEnabled] = useState(false);
+  const [availableUpdate, setAvailableUpdate] = useState<Update | null>(null);
+  const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [updateProgress, setUpdateProgress] = useState<number | null>(null);
+  const [updateError, setUpdateError] = useState("");
+  const updateCheckInFlight = useRef(false);
+  const startupUpdateCheckHandled = useRef(false);
+
+  const checkForUpdate = useCallback(async () => {
+    if (import.meta.env.DEV || updateCheckInFlight.current) return;
+    updateCheckInFlight.current = true;
+    try {
+      const update = await check();
+      if (!update) return;
+      setInstallingUpdate(false);
+      setUpdateProgress(null);
+      setUpdateError("");
+      setAvailableUpdate((current) => {
+        if (current && current !== update) void current.close().catch(() => undefined);
+        return update;
+      });
+    } catch (err) {
+      diagnostic("updater.check_failed", { error: String(err).slice(0, 2000) });
+    } finally {
+      updateCheckInFlight.current = false;
+    }
+  }, []);
+
+  async function installUpdate() {
+    if (!availableUpdate || installingUpdate) return;
+    setInstallingUpdate(true);
+    setUpdateError("");
+    setUpdateProgress(null);
+    let contentLength = 0;
+    let downloaded = 0;
+    try {
+      await availableUpdate.downloadAndInstall((event) => {
+        if (event.event === "Started") {
+          contentLength = event.data.contentLength ?? 0;
+          downloaded = 0;
+          setUpdateProgress(contentLength > 0 ? 0 : null);
+        } else if (event.event === "Progress") {
+          downloaded += event.data.chunkLength;
+          if (contentLength > 0) setUpdateProgress(Math.min(100, Math.round(downloaded / contentLength * 100)));
+        } else {
+          setUpdateProgress(100);
+        }
+      });
+      setInstallingUpdate(false);
+    } catch (err) {
+      setInstallingUpdate(false);
+      setUpdateError(asError(err));
+      diagnostic("updater.install_failed", { error: String(err).slice(0, 2000) });
+    }
+  }
+
+  function dismissUpdate() {
+    if (installingUpdate) return;
+    const current = availableUpdate;
+    setAvailableUpdate(null);
+    setUpdateProgress(null);
+    setUpdateError("");
+    if (current) void current.close().catch(() => undefined);
+  }
 
   async function toggleFullscreen() {
     try {
@@ -59,6 +123,12 @@ function App() {
   useEffect(() => {
     void load();
   }, []);
+
+  useEffect(() => {
+    if (!data || startupUpdateCheckHandled.current) return;
+    startupUpdateCheckHandled.current = true;
+    if (data.configs.network?.check_updates_on_startup !== false) void checkForUpdate();
+  }, [data, checkForUpdate]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("overlay-attached", overlayAttached);
@@ -139,13 +209,36 @@ function App() {
             />
           </div>
           <div className="battle-view" hidden={tab !== "settings"}>
-            <InterfaceSettingsPage configs={data.configs} onConfigsChanged={(configs) => setData((current) => current ? { ...current, configs } : current)} onPreviewValues={setPreviewUiTokens} burstEffects={data.burstEffects} />
+            <InterfaceSettingsPage configs={data.configs} onConfigsChanged={(configs) => setData((current) => current ? { ...current, configs } : current)} onPreviewValues={setPreviewUiTokens} onCheckForUpdates={() => { void checkForUpdate(); }} burstEffects={data.burstEffects} />
           </div>
         </>
       ) : (
         <section className="loading-panel">正在读取 Python 核心和 JSON 数据...</section>
       )}
     </main>
+    {availableUpdate ? (
+      <div data-overlay-control className="modal-backdrop update-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) dismissUpdate(); }}>
+        <section className="team-code-modal update-modal" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+          <header>
+            <h2 id="update-modal-title">发现新版本</h2>
+            <button className="compact-button" disabled={installingUpdate} onClick={dismissUpdate}>稍后</button>
+          </header>
+          <p className="update-version">当前版本 {availableUpdate.currentVersion} → 新版本 {availableUpdate.version}</p>
+          <div className="update-notes">{availableUpdate.body?.trim() || "本次更新暂无说明。"}</div>
+          {installingUpdate ? (
+            <div className="update-progress-area">
+              <p>{updateProgress === 100 ? "下载完成，正在启动安装程序…" : updateProgress === null ? "正在下载更新…" : `正在下载更新… ${updateProgress}%`}</p>
+              <div className="update-progress-track"><span style={{ width: `${updateProgress ?? 8}%` }} /></div>
+            </div>
+          ) : null}
+          {updateError ? <p className="error-text">更新失败：{updateError}</p> : null}
+          <div className="team-code-actions">
+            <button className="compact-button" disabled={installingUpdate} onClick={() => void installUpdate()}>{installingUpdate ? "正在更新…" : "下载并安装"}</button>
+            <button className="compact-button" disabled={installingUpdate} onClick={dismissUpdate}>稍后</button>
+          </div>
+        </section>
+      </div>
+    ) : null}
     </MegaPetIconContext.Provider>
   );
 }
