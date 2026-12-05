@@ -636,7 +636,7 @@ body:has(.preset-shell) {
 .app-header {
   align-items: center;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   margin-bottom: 12px;
   min-height: 42px;
   position: relative;
@@ -668,11 +668,44 @@ body:has(.preset-shell) {
   cursor: pointer;
 }
 
+.app-header-left {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-version-button {
+  background: #f5f8fb;
+  border: 1px solid #c8d4df;
+  border-radius: 5px;
+  color: #536474;
+  font-size: 11px;
+  height: 26px;
+  padding: 0 7px;
+  white-space: nowrap;
+}
+
+.app-version-button:hover {
+  background: #e5f2fc;
+  border-color: #3e8cc3;
+  color: #15577e;
+}
+
+.app-update-check-button {
+  color: #2f607f;
+}
+
+.app-version-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .app-header .weather-panel {
-  left: 0;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  left: auto;
+  position: static;
+  top: auto;
+  transform: none;
 }
 
 .app-header .tabs {
@@ -1177,6 +1210,20 @@ body:has(.plugin-mode) .app-header .weather-panel {
 .calibration-result.success { border-color: #4cc28a; }
 .calibration-result.failure { border-color: #ff5050; color: #ffacac; }
 .plugin-visibility-settings { display: grid; gap: 12px; }
+.settings-update-url {
+  background: #f5f8fb;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  color: #2f607f;
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  user-select: text;
+}
 .plugin-visibility-option { align-items: center; display: inline-flex; gap: 6px; margin: 6px 16px 6px 0; }
 .plugin-visibility-option input[type="checkbox"] { height: 16px; min-width: 16px; width: 16px; }
 .plugin-action-order { display: grid; gap: 4px; position: relative; }
@@ -4933,6 +4980,90 @@ button.trigger-button > img {
 
 .team-code-modal.update-modal { width: min(460px, calc(100vw - 32px)); }
 
+.team-code-modal.version-history-modal {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.update-download-url {
+  background: #fffaf0;
+  border: 1px solid #ead5a6;
+  border-radius: 6px;
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.update-download-url strong {
+  color: #74520b;
+}
+
+.update-download-url span {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.update-pub-date,
+.update-current-status {
+  color: #667789;
+  font-size: 12px;
+  margin: 0;
+}
+
+.update-current-status {
+  color: #2d7a57;
+  font-weight: 700;
+}
+
+.version-history-section {
+  display: grid;
+  gap: 6px;
+}
+
+.version-history-section h3,
+.version-history-entry h4 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.version-history-section p {
+  color: #667789;
+  font-size: 12px;
+  margin: 0;
+}
+
+.version-history-section ul {
+  display: grid;
+  gap: 4px;
+  line-height: 1.55;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.version-history-current {
+  background: #f5f8fb;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.version-history-list {
+  display: grid;
+  gap: 8px;
+  max-height: 42vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.version-history-entry {
+  background: #f8fafc;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  padding: 9px 10px;
+}
+
 .update-version {
   color: #536474;
   font-size: 12px;
@@ -4949,6 +5080,18 @@ button.trigger-button > img {
   overflow: auto;
   padding: 10px;
   white-space: pre-wrap;
+}
+
+.update-notes ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 20px;
+  white-space: normal;
+}
+
+.update-notes li {
+  overflow-wrap: anywhere;
 }
 
 .update-progress-area p {

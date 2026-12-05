@@ -11,6 +11,7 @@ import { asError } from "../../shared/errors";
 import { BurstPanelPage } from "./BurstPanelPage";
 import { NumberInput } from "../../components/common/Controls";
 import { PLUGIN_SHORTCUTS, SHORTCUT_KEYS, SHORTCUT_MODIFIERS, savedPluginShortcuts, savedShortcutButtons, validatePluginShortcuts } from "../../shared/pluginShortcuts";
+import { UPDATE_MANIFEST_URL } from "../../services/updaterConfig";
 
 function InterfaceSettingsPage({
   configs,
@@ -325,6 +326,10 @@ function InterfaceSettingsPage({
           </label>
           <p className="save-message">正式安装版启动时只检查一次；从关闭切换为开启时会立即检查一次。关闭后完全不请求更新网络，源码开发模式也不会检查。</p>
           <p className="save-message">此开关修改后立即保存，不需要点击“保存配置”。</p>
+        </section>
+        <section className="settings-token-section">
+          <h3>更新请求地址</h3>
+          <code className="settings-update-url">{UPDATE_MANIFEST_URL}</code>
         </section>
       </div> : configIndex === "burst" ? (
         <BurstPanelPage effects={burstEffects} configs={configs} onConfigsChanged={onConfigsChanged} />
