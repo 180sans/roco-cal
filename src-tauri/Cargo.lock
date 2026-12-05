@@ -2934,7 +2934,7 @@ dependencies = [
 
 [[package]]
 name = "rocodatebase"
-version = "0.5.3"
+version = "0.5.2"
 dependencies = [
  "roco-desktop-native",
  "serde",

@@ -1,6 +1,6 @@
 [package]
 name = "rocodatebase"
-version = "0.5.3"
+version = "0.5.2"
 description = "Roco Database desktop app"
 authors = ["180sans"]
 edition = "2021"

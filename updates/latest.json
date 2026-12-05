@@ -1,5 +1,5 @@
 {
-  "version": "0.5.3",
+  "version": "0.5.2",
   "notes": "完善在线更新检测、下载安装和下载地址展示。\n增加版本记录公告，可以查看先前更新内容。",
   "notes_list": [
     "完善在线更新检测、下载安装和下载地址展示。",
@@ -8,8 +8,8 @@
   "pub_date": "2026-12-04T12:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRc05yMmNhR0lGNWtYbGVQbHFveVJ0T0VoWFFLL1pTYkFwaFMzY2tJbitxck1UWUJ2TWRPR1lWeWpXT25BZERtOGQwVGVqdmJxVlpNVllMN3NzeVFzdnNMTkFncklTVUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDczMDc1CWZpbGU6Um9jbyBEYXRhY2FsXzAuNS4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjUuMwpKREk4dHg2ZUVwQWFDUlFPdG1nKzFwdC93aW5rM3hGWTdvWkJPajlzVDd5TEZZelFkeGdDcHhLS0d0Z25FYmE1UGV6MlBmQ3h3aWxUSkh0WmJSTXpEUT09Cg==",
-      "url": "https://github.com/180sans/roco-cal/releases/download/v0.5.3test/Roco.Datacal_0.5.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRc05yMmNhR0lGNXJaeWczbEwwajRjYmk2Y1B2bWRuN1BmNUpXVkF5RTVxQjBBd2NpRVlEWGlqLys0eGEzck01dzBRZFg5UUxnT3ZqZE85Mnl1eldTVXRuY09ZWFBYOHdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDczNzI3CWZpbGU6Um9jbyBEYXRhY2FsXzAuNS4yX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjUuMgo0YWVDdm8rdGs4dzdJRHpncGxXcUNMUGh2dTFtbjFxVmpYMHhkQkNpVHVJRExqRUZNWUk3TE5nd0RjNy9QQzVDU0pta2ZtOTlqK2tyaEgwSjBSL3hDUT09Cg==",
+      "url": "https://github.com/180sans/roco-cal/releases/download/v0.5.3test/Roco.Datacal_0.5.2_x64-setup.exe"
     }
   }
 }
