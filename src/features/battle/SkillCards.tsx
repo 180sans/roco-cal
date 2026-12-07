@@ -189,6 +189,7 @@ function TeamSkillCards({
           petSkills={skillData.petSkills}
           allSkills={skillData.allSkills}
           traits={[]}
+          initialSkillName={cards[onlyIndex === undefined ? pickerIndex : 0]?.name || ""}
           configs={configs}
           onConfigsChanged={onConfigsChanged}
           onClose={() => setPickerIndex(null)}

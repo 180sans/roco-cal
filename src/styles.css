@@ -5428,6 +5428,11 @@ button.trigger-button > img {
   text-align: left;
 }
 
+.compact-picker-card.is-current {
+  background: #e3f1ea;
+  border-color: #7cae98;
+}
+
 .compact-picker-card:has(> strong .entity-icon) {
   padding-left: 56px;
   position: relative;
@@ -5866,6 +5871,12 @@ button.trigger-button > img {
   background: var(--ov-field) !important;
   border: 1px solid var(--ov-field-border) !important;
   color: var(--ov-field-text) !important;
+}
+
+.battle-page.immersive-mode.plugin-mode .picker-modal .compact-picker-card.is-current,
+.skill-picker-backdrop .picker-modal .compact-picker-card.is-current {
+  background: var(--ov-accent-bg) !important;
+  border-color: var(--ov-accent-border) !important;
 }
 
 .battle-page.immersive-mode.plugin-mode .picker-modal .compact-picker-card :is(strong, span, em),

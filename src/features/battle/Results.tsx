@@ -585,12 +585,15 @@ function CompactRequiredPowerView({ value, healthPercent, loading = false, onHea
   );
 }
 
-function EnemyAttackSkillPanel({ value, onBack, onPickSkill, onClose, overlayId, layout, onLayoutChange }: { value: EnemyAttackSkillResponse; onBack?: () => void; onPickSkill: () => void; onClose: () => void } & ResultPanelLayoutProps) {
+function EnemyAttackSkillPanel({ value, freezeStacks, onBack, onPickSkill, onClose, overlayId, layout, onLayoutChange }: { value: EnemyAttackSkillResponse; freezeStacks: number; onBack?: () => void; onPickSkill: () => void; onClose: () => void } & ResultPanelLayoutProps) {
   const [localPosition, setLocalPosition] = useState<{ x: number; y: number } | null>(null);
   const position = layout || localPosition;
   const panelRef = useRef<HTMLElement | null>(null);
   const setPosition = useResultPanelLayout(panelRef, layout, onLayoutChange, setLocalPosition);
   const dragRef = useRef<{ pointerId: number; pointerX: number; pointerY: number; x: number; y: number } | null>(null);
+  const targetHp = value.targetHp == null ? null : Math.max(0, value.targetHp);
+  const baseTargetHp = targetHp ?? (value.maxHp > 0 ? value.maxHp : null);
+  const effectiveTargetHp = baseTargetHp == null ? null : Math.floor(baseTargetHp * (100 - Math.min(20, Math.max(0, freezeStacks)) * 5) / 100);
 
   function startDrag(event: ReactPointerEvent<HTMLElement>) {
     if (event.button !== 0 || (event.target as HTMLElement).closest("button")) return;
@@ -644,14 +647,14 @@ function EnemyAttackSkillPanel({ value, onBack, onPickSkill, onClose, overlayId,
         {onBack ? <button onClick={onBack} aria-label="返回最初结果" title="返回最初结果">←</button> : null}
         <div>
           <strong>敌方攻击我方</strong>
-          <span>当前我方 HP：{value.targetHp ?? "未识别"}{value.targetHp == null && value.maxHp > 0 ? `（最大 ${value.maxHp}）` : ""}</span>
+          <span>{targetHp == null ? `当前我方 HP：未识别${baseTargetHp == null ? "" : `；按最大生命：${baseTargetHp}；冻结后生命：${effectiveTargetHp}`}` : `识别生命：${targetHp}；冻结后生命：${effectiveTargetHp}`}</span>
         </div>
         <button onClick={onPickSkill}>选择技能计算</button>
         <button onClick={onClose} aria-label="关闭" title="关闭">×</button>
       </header>
       <div className="enemy-attack-groups">
         {value.groups.length ? value.groups.map((group) => {
-          const rows = enemyAttackRows(group, value.targetHp, value.maxHp);
+          const rows = enemyAttackRows(group, effectiveTargetHp, value.maxHp);
           const visibleRows = rows.slice(0, 15);
           const tableHeight = Array.from({ length: Math.ceil(visibleRows.length / 5) }, (_, index) =>
             Math.max(...visibleRows.slice(index * 5, index * 5 + 5).map((skill) => skill.stackable ? 70 : 42)),

@@ -169,6 +169,7 @@ export type UnitState = {
   power_bonus: number;
   combo_plus: number;
   combo_mul: number;
+  freeze_stacks: number;
   trait_override_query: string | null;
   trait_triggered: boolean;
   trait_stacks: number;

@@ -15,7 +15,8 @@ type BuffFieldKey =
   | "power_bonus"
   | "combo_plus"
   | "combo_mul"
-  | "usage_time_plus";
+  | "usage_time_plus"
+  | "freeze_stacks";
 
 type BuffField = {
   key: BuffFieldKey;
@@ -51,6 +52,9 @@ const BUFF_GROUPS: Array<{ title: string; fields: BuffField[] }> = [
   { title: "连击", fields: [
     { key: "combo_plus", label: "连击+", short: "连击", suffix: "", min: -20, max: 20 },
     { key: "combo_mul", label: "连击倍", short: "连击倍", suffix: "", min: 0, max: 10, base: 0 },
+  ] },
+  { title: "状态", fields: [
+    { key: "freeze_stacks", label: "冻结", short: "冻结", suffix: "层", min: 0, max: 20 },
   ] },
 ];
 
@@ -132,7 +136,9 @@ function TeamBuffPanel({
           <span className="team-buff-summary-title">
           <span>{title === "buff" ? "B" : title}</span>
           </span>
-          {activeBuffs.length ? <span className="buff-summary-values">{activeBuffs.map((field) => <span key={field.key}>{field.short}{buffSummaryValue(field, value[field.key])}</span>)}</span> : null}
+          {activeBuffs.length ? <span className="buff-summary-values">
+            {activeBuffs.map((field) => <span key={field.key}>{field.short}{buffSummaryValue(field, value[field.key])}</span>)}
+          </span> : null}
         <RefreshButton
           className="compact-button buff-reset-button"
           onClick={(event) => {
@@ -161,6 +167,7 @@ function TeamBuffPanel({
             </div>
           </div>
         ))}
+
       </div>
     </details>
   );

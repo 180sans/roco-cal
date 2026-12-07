@@ -52,6 +52,7 @@ function blankUnit(): UnitState {
     power_bonus: 0,
     combo_plus: 0,
     combo_mul: 0,
+    freeze_stacks: 0,
     trait_override_query: null,
     trait_triggered: false,
     trait_stacks: 0,

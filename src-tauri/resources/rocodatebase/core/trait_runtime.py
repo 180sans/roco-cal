@@ -100,6 +100,14 @@ def _resolve_group_runtime(
     if is_level_trait:
         level_stack = next((group["stack"] for group in groups if group.get("mode") == "current_level"), {})
         normalized_stacks = max(1, normalized_stacks or int(level_stack.get("default", 60)))
+    if not is_level_trait and normalized_stacks == 0:
+        normalized_stacks = next((
+            max(int(effect.get("default_stack", 0)), 0)
+            for group in groups
+            if isinstance(group.get("stack"), dict) and group["stack"].get("enabled") is True
+            for effect in group.get("effects", [])
+            if isinstance(effect, dict) and isinstance(effect.get("default_stack"), (int, float))
+        ), 0)
     choices = choices if isinstance(choices, dict) else {}
     exclusive_choices = {}
     for group in groups:

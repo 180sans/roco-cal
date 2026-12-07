@@ -405,14 +405,14 @@ function PickerModal({
             return (
           mode === "skill"
             ? (
-                <button key={`${skill.name}-${index}`} className="compact-picker-card picker-skill-card" title={[skill.name, skillText(skill)].filter(Boolean).join("\n")} onClick={() => onPickSkill(skill)}>
+                <button key={`${skill.name}-${index}`} className={`compact-picker-card picker-skill-card${skill.name === initialSkillName ? " is-current" : ""}`} title={[skill.name, skillText(skill)].filter(Boolean).join("\n")} onClick={() => onPickSkill(skill)}>
                   <strong><EntityLabel kind="skill" value={skill.name} imageLoading="lazy" />{skillMeta(skill, "lazy", "icons")}</strong>
                   {skillMeta(skill, "lazy", "numbers")}
                 </button>
               )
             : mode === "pet" && petTab === "preset" && onPickPreset
               ? (
-                  <button key={preset.key} className="compact-picker-card" onClick={() => onPickPreset(preset)}>
+                  <button key={preset.key} className={`compact-picker-card${petFromPreset(preset, petLookup)?.label === initialPet?.label ? " is-current" : ""}`} onClick={() => onPickPreset(preset)}>
                     <strong className="preset-name" title={`${preset.id} ${preset.name}`}><EntityLabel kind="pet" value={`${preset.id}${preset.name}`} imageLoading="lazy">{preset.key}</EntityLabel></strong>
                     <span>{preset.id} {preset.name} | {(preset.skills || []).slice(0, DEFAULT_SKILL_CARD_COUNT).filter(Boolean).length ? preset.skills.slice(0, DEFAULT_SKILL_CARD_COUNT).filter(Boolean).map((name, index) => <Fragment key={`${name}-${index}`}>{index ? " / " : ""}<EntityLabel kind="skill" value={name} imageLoading="lazy" /></Fragment>) : "未保存技能"}</span>
                   </button>
@@ -420,7 +420,7 @@ function PickerModal({
               : (
                 <button
                   key={`${mode}-${pet.label}`}
-                  className="compact-picker-card"
+                  className={`compact-picker-card${pet.label === initialPet?.label ? " is-current" : ""}`}
                   onClick={() => (mode === "trait" ? onPickTrait(pet) : onPickPet(pet))}
                 >
                   <strong>
