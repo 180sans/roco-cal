@@ -5,6 +5,7 @@ import { useBattleRecognition } from "./useBattleRecognition";
 import { useLatestEffect, useLatestRequest } from "../../services/useLatestRequest";
 import { buildBattleUnits, selectBattleSides } from "../../domain/battleRequests";
 import { saveConfigPatch } from "../../services/configSaves";
+import { normalizeBuffOptionList, presetGroupBuffOptions } from "../../domain/buffOptions";
 import { useOptimisticConfig } from "../../services/useOptimisticConfig";
 import {
   type PresetGroup,
@@ -186,6 +187,8 @@ function TeamBattlePage({
   const [leftIndex, setLeftIndex] = useState(0);
   const [rightIndex, setRightIndex] = useState(0);
   const [leftGroupName, setLeftGroupName] = useState("");
+  const [rightGroupName, setRightGroupName] = useState("");
+  const dragonMarkPromptedGroupsRef = useRef<Set<string>>(new Set());
   const importedGroupsRef = useRef<Partial<Record<"left" | "right", { name: string; items: string }>>>({});
   const [petPicker, setPetPicker] = useState<{ side: "left" | "right"; index: number } | null>(null);
   const [leftAttacks, setLeftAttacks] = useState(true);
@@ -318,6 +321,7 @@ function TeamBattlePage({
   // 运行态工具条默认收起，靠顶部把手召回（解绑窗口 / 天气 / 保存布局等无热键）。
   const [toolbarOpen, setToolbarOpen] = useState(false);
   const activeBuffUnit = leftAttacks ? leftSlots[leftIndex] : rightSlots[rightIndex];
+  const activeGroupName = leftAttacks ? leftGroupName : rightGroupName;
   const activeBuffSkillName = activeBuffUnit?.current_skill || activeBuffUnit?.skills?.[0] || "";
   const activeBuffSkillNames = useMemo(() => displayMode === "plugin"
     ? (activeBuffUnit?.skills || []).filter(Boolean)
@@ -1266,7 +1270,6 @@ function TeamBattlePage({
     setCompactRequiredPower(null);
     setCompactPowerLoading(false);
     setBattleContext(null);
-    setBuffOptions([]);
     setTargetHp(0);
   }
 
@@ -1634,10 +1637,17 @@ function TeamBattlePage({
   }
 
   useLatestEffect((request) => {
-
     setBuffOptions([]);
     setSelectedBuffOption(0);
-    if (!activeBuffSkillNames.length) return;
+
+    const petBuffOptions = normalizeBuffOptionList(activeBuffUnit?.buff_options).map((option) => ({
+      ...option,
+      label: `精灵 · ${option.label}`,
+    }));
+    const groupBuffOptions = presetGroupBuffOptions(configs, activeGroupName).map((option) => ({
+      ...option,
+      label: `队伍 · ${option.label}`,
+    }));
 
     void Promise.all(activeBuffSkillNames.map(async (skillName) => {
       try {
@@ -1651,13 +1661,12 @@ function TeamBattlePage({
       }
     }))
       .then((options) => {
-        if (request.isCurrent()) setBuffOptions(options.flat());
+        if (request.isCurrent()) setBuffOptions([...options.flat(), ...petBuffOptions, ...groupBuffOptions]);
       })
       .catch(() => {
-        if (request.isCurrent()) setBuffOptions([]);
+        if (request.isCurrent()) setBuffOptions([...petBuffOptions, ...groupBuffOptions]);
       });
-    return;
-  }, [displayMode, activeBuffSkillKey]);
+  }, [displayMode, activeBuffSkillKey, activeBuffUnit?.buff_options, activeGroupName, configs]);
 
   function setSlot(side: "left" | "right", index: number, state: UnitState) {
     const setter = side === "left" ? setLeftSlots : setRightSlots;
@@ -1692,6 +1701,7 @@ function TeamBattlePage({
     setter((slots) => slots.map((slot, index) => (index < group.items.length ? mergePresetIntoUnit(slot, group.items[index]) : blankUnit())));
   }
 
+
   function importGroup(side: "left" | "right", groupName: string) {
     const group = presets.find((item) => item.name === groupName);
     if (!group) return;
@@ -1700,6 +1710,7 @@ function TeamBattlePage({
       setLeftGroupName(groupName);
       setLeftIndex(0);
     } else {
+      setRightGroupName(groupName);
       setRightIndex(0);
     }
   }
@@ -1955,7 +1966,7 @@ return (
           })}
         </div> : null}
         <Roster selectedGroup={leftGroupName} panelState={panelState(leftSlots.some((slot) => Boolean(slot.name)))} pluginMode={displayMode === "plugin"} className="team-left-roster" title="队伍" presets={presets} pets={pets} elements={elements} configs={configs} slots={leftSlots} activeIndex={leftIndex} onConfigsChanged={onConfigsChanged} onImportGroup={(groupName) => importGroup("left", groupName)} onSelect={setLeftIndex} onPatchSlot={(partial) => patchSlot("left", leftIndex, partial)} onPatchSlotAt={(index, partial) => patchSlot("left", index, partial)} onChoose={(index) => { setLeftIndex(index); setPetPicker({ side: "left", index }); }} />
-        <Roster panelState={panelState(rightSlots.some((slot) => Boolean(slot.name)))} pluginMode={displayMode === "plugin"} className="team-right-roster" title="队伍" presets={presets} pets={pets} elements={elements} configs={configs} slots={rightSlots} activeIndex={rightIndex} onConfigsChanged={onConfigsChanged} onImportGroup={(groupName) => importGroup("right", groupName)} onSelect={setRightIndex} onPatchSlot={(partial) => patchSlot("right", rightIndex, partial)} onPatchSlotAt={(index, partial) => patchSlot("right", index, partial)} onChoose={(index) => { setRightIndex(index); setPetPicker({ side: "right", index }); }} />
+        <Roster selectedGroup={rightGroupName} panelState={panelState(rightSlots.some((slot) => Boolean(slot.name)))} pluginMode={displayMode === "plugin"} className="team-right-roster" title="队伍" presets={presets} pets={pets} elements={elements} configs={configs} slots={rightSlots} activeIndex={rightIndex} onConfigsChanged={onConfigsChanged} onImportGroup={(groupName) => importGroup("right", groupName)} onSelect={setRightIndex} onPatchSlot={(partial) => patchSlot("right", rightIndex, partial)} onPatchSlotAt={(index, partial) => patchSlot("right", index, partial)} onChoose={(index) => { setRightIndex(index); setPetPicker({ side: "right", index }); }} />
         {displayMode === "plugin" ? <>
           <SpeedLine
             left={leftSlots[leftIndex]}

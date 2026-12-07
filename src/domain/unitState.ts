@@ -37,6 +37,7 @@ function blankUnit(): UnitState {
     personality_bouns: null,
     personality_down: null,
     skills: [],
+    buff_options: [],
     current_skill: "",
     skill_trigger_stacks: {},
     skill_usage_mode_choices: {},
@@ -102,6 +103,7 @@ function unitFromPreset(preset: PresetItem, showPresetName = false): UnitState {
     mega: Boolean(preset.mega),
     mega_form: preset.mega_form ?? null,
     skills,
+    buff_options: preset.buff_options || [],
     current_skill: skills.find(Boolean) || "",
   };
 }
@@ -119,6 +121,7 @@ function mergePresetIntoUnit(current: UnitState, preset: PresetItem): UnitState 
     personality_down: saved.personality_down,
     bloodline: saved.bloodline,
     skills: saved.skills,
+    buff_options: saved.buff_options,
     current_skill: saved.current_skill,
     skill_trigger_stacks: {},
     skill_usage_mode_choices: {},

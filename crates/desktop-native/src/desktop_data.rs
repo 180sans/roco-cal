@@ -451,7 +451,7 @@ impl DesktopData {
                         "skills":v.get("skills").unwrap_or(&json!([])),"trait_triggered":truth(&v["trait_triggered"]),
                         "trait_stacks":integer(&v["trait_stacks"]),"trait_choices":v.get("trait_choices").unwrap_or(&json!({})),
                         "devolution":integer(&v["devolution"]),"mega":truth(&v["mega"]),"skillCount":array(&v["skills"]).len()});
-                    for k in ["iv","personality_bouns","personality_down","bloodline","trait_override_query","mega_form"] { item[k] = v[k].clone(); }
+                    for k in ["iv","personality_bouns","personality_down","bloodline","trait_override_query","mega_form","buff_options"] { item[k] = v[k].clone(); }
                     item
                 }).collect();
                 groups.push(json!({"name":group,"items":items}));
@@ -698,7 +698,8 @@ impl DesktopData {
             "bloodline":if text(&state["bloodline"]).trim().is_empty(){Value::Null}else{json!(text(&state["bloodline"]).trim())},
             "trait_triggered":truth(&state["trait_triggered"]),"trait_stacks":integer(&state["trait_stacks"]).max(0),
             "trait_choices":if truth(&state["trait_choices"]){state["trait_choices"].clone()}else{json!({})},
-            "devolution":integer(&state["devolution"]).max(0),"mega":truth(&state["mega"]),"mega_form":if truth(&state["mega_form"]){state["mega_form"].clone()}else{Value::Null}});
+            "devolution":integer(&state["devolution"]).max(0),"mega":truth(&state["mega"]),"mega_form":if truth(&state["mega_form"]){state["mega_form"].clone()}else{Value::Null},
+            "buff_options":if array(&state["buff_options"]).is_empty(){json!([])}else{state["buff_options"].clone()}});
         for k in [
             "iv",
             "personality_bouns",

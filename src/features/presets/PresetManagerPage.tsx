@@ -6,6 +6,7 @@ import {
   type UnitState,
   type SkillListResult,
   type PresetItem,
+  type BuffOption,
 } from "../../services/desktopTypes";
 import { useState, useRef, useMemo, useEffect } from "react";
 import { cachedListSkills, desktopApi } from "../../services/desktopApi";
@@ -22,6 +23,15 @@ import { RefreshButton } from "../../components/common/ActionButtons";
 import { TeamSkillCardGrid } from "../battle/SkillCards";
 import { PickerModal } from "../../components/picker/PickerModal";
 import { WatchSkillsSettings } from "../watch/WatchSkills";
+import { saveConfigPatch } from "../../services/configSaves";
+import { normalizeBuffOptionList, savedPresetGroupBuffs } from "../../domain/buffOptions";
+import { DRAGON_MARK_OPTION, PresetBuffEditor } from "./PresetBuffEditor";
+
+const DRAGON_MARK_SKILLS = new Set(["龙威", "咒火"]);
+
+function hasDragonMarkSkill(items: PresetItem[]) {
+  return items.some((item) => item.skills.some((skill) => DRAGON_MARK_SKILLS.has(skill)));
+}
 
 function PresetManagerPage({
   presets,
@@ -62,11 +72,17 @@ function PresetManagerPage({
   const [codeReport, setCodeReport] = useState<string[]>([]);
   const [deleteGroupConfirm, setDeleteGroupConfirm] = useState<PresetGroup | null>(null);
   const [deleteGroupBusy, setDeleteGroupBusy] = useState(false);
+  const [originalBuffOptions, setOriginalBuffOptions] = useState<BuffOption[]>([]);
+  const [originalBuffLoading, setOriginalBuffLoading] = useState(false);
+  const groupBuffValuesRef = useRef(savedPresetGroupBuffs(configs));
+  const [groupBuffOptions, setGroupBuffOptions] = useState<BuffOption[]>(groupBuffValuesRef.current[groupName] || []);
 
   const currentGroup = presets.find((group) => group.name === groupName) || presets[0];
   const selectedPreset = currentGroup?.items.find((item) => item.key === selectedKey) || null;
   const initialGroupSelectedRef = useRef(false);
   const petLookup = useMemo(() => buildPetLookup(pets), [pets]);
+  const originalBuffSkillNames = useMemo(() => editor.skills.filter(Boolean), [editor.skills]);
+  const originalBuffSkillKey = JSON.stringify(originalBuffSkillNames);
 
   useEffect(() => {
     if (initialGroupSelectedRef.current) return;
@@ -85,6 +101,11 @@ function PresetManagerPage({
     }
   }, [firstGroupName, groupName, presets, targetGroup]);
 
+  useEffect(() => {
+    groupBuffValuesRef.current = { ...savedPresetGroupBuffs(configs), ...groupBuffValuesRef.current };
+    setGroupBuffOptions(groupBuffValuesRef.current[groupName] || []);
+  }, [configs, groupName]);
+
   useLatestEffect((request) => {
     if (skillPickerIndex === null) return;
 
@@ -97,6 +118,34 @@ function PresetManagerPage({
     });
     return;
   }, [editor.name, skillPickerIndex]);
+
+  useLatestEffect((request) => {
+    setOriginalBuffOptions([]);
+    if (!originalBuffSkillNames.length) {
+      setOriginalBuffLoading(false);
+      return;
+    }
+
+    setOriginalBuffLoading(true);
+    void Promise.all(originalBuffSkillNames.map(async (skillName) => {
+      try {
+        const data = await desktopApi.applySkillBuffs({ skill_name: skillName });
+        if (data.skill_name !== skillName) return [];
+        return normalizeBuffOptionList(data.options).map((option) => ({
+          ...option,
+          label: `${skillName} · ${option.label}`,
+        }));
+      } catch {
+        return [];
+      }
+    })).then((options) => {
+      if (request.isCurrent()) setOriginalBuffOptions(options.flat());
+    }).catch(() => {
+      if (request.isCurrent()) setOriginalBuffOptions([]);
+    }).finally(() => {
+      if (request.isCurrent()) setOriginalBuffLoading(false);
+    });
+  }, [originalBuffSkillKey]);
 
   function defaultBloodlineForPet(name: string) {
     const element = petLookup.get(name)?.elements[0];
@@ -143,6 +192,9 @@ function PresetManagerPage({
     const next = skillCardSlots(editor.skills, Math.max(DEFAULT_SKILL_CARD_COUNT, editor.skills.length));
     next[index] = skillName;
     patchEditor({ skills: next, current_skill: skillName });
+    if (DRAGON_MARK_SKILLS.has(skillName)) {
+      promptAddDragonMarkBuff(groupName, groupBuffOptions);
+    }
   }
 
   function clearSkillAt(index: number) {
@@ -196,6 +248,27 @@ function PresetManagerPage({
       setCodeError(asError(err));
     } finally {
       setCodeBusy(false);
+    }
+  }
+
+  function updateGroupBuffOptionsForGroup(targetGroupName: string, options: BuffOption[]) {
+    setError("");
+    const nextGroups = { ...groupBuffValuesRef.current, [targetGroupName]: options };
+    groupBuffValuesRef.current = nextGroups;
+    if (targetGroupName === groupName) setGroupBuffOptions(options);
+    void saveConfigPatch("team_layout", { preset_group_buffs: nextGroups }, onConfigsChanged).catch((err) => {
+      setError(asError(err));
+    });
+  }
+
+  function updateGroupBuffOptions(options: BuffOption[]) {
+    updateGroupBuffOptionsForGroup(groupName, options);
+  }
+
+  function promptAddDragonMarkBuff(targetGroupName: string, options: BuffOption[]) {
+    if (!targetGroupName || options.some((option) => option.label === "龙噬印记")) return;
+    if (window.confirm("队伍携带“龙威”或“咒火”，是否添加“龙噬印记”？")) {
+      updateGroupBuffOptionsForGroup(targetGroupName, [...options, DRAGON_MARK_OPTION]);
     }
   }
 
@@ -284,6 +357,13 @@ function PresetManagerPage({
     try {
       const data = await desktopApi.importTeamCode({ text: codeText, mode, groupName: target });
       onPresetsChanged(data.presets);
+      const importedGroup = data.presets.find((group) => group.name === data.groupName);
+      if (importedGroup && hasDragonMarkSkill(importedGroup.items)) {
+        const importedOptions = groupBuffValuesRef.current[data.groupName]
+          ?? savedPresetGroupBuffs(configs)[data.groupName]
+          ?? [];
+        promptAddDragonMarkBuff(data.groupName, importedOptions);
+      }
       setGroupName(data.groupName);
       setTargetGroup(data.groupName);
       setSelectedKey("");
@@ -406,6 +486,15 @@ function PresetManagerPage({
             onClear={clearSkillAt}
           />
         </section>
+        <PresetBuffEditor
+          originalOptions={originalBuffOptions}
+          originalLoading={originalBuffLoading}
+          petOptions={editor.buff_options || []}
+          groupOptions={groupBuffOptions}
+          groupName={groupName}
+          onPetOptionsChange={(buff_options) => patchEditor({ buff_options })}
+          onGroupOptionsChange={updateGroupBuffOptions}
+        />
         {message ? <p className="save-message">{message}</p> : null}
         {error ? <p className="error-text preset-message">错误：{error}</p> : null}
       </section>

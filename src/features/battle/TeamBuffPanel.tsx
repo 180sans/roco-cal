@@ -35,12 +35,12 @@ type BuffField = {
 
 const BUFF_GROUPS: Array<{ title: string; fields: BuffField[] }> = [
   { title: "攻击", fields: [
-    { key: "phys_atk_buff", label: "物攻%", short: "物攻", suffix: "%", min: -300, max: 300, step: 10 },
-    { key: "mag_atk_buff", label: "魔攻%", short: "魔攻", suffix: "%", min: -300, max: 300, step: 10 },
+    { key: "phys_atk_buff", label: "物攻%", short: "物攻", suffix: "%", min: -990, max: 990, step: 10 },
+    { key: "mag_atk_buff", label: "魔攻%", short: "魔攻", suffix: "%", min: -990, max: 990, step: 10 },
   ] },
   { title: "防御", fields: [
-    { key: "phys_def_buff", label: "物防%", short: "物防", suffix: "%", min: -300, max: 300, step: 10 },
-    { key: "mag_def_buff", label: "魔防%", short: "魔防", suffix: "%", min: -300, max: 300, step: 10 },
+    { key: "phys_def_buff", label: "物防%", short: "物防", suffix: "%", min: -990, max: 990, step: 10 },
+    { key: "mag_def_buff", label: "魔防%", short: "魔防", suffix: "%", min: -990, max: 990, step: 10 },
   ] },
   { title: "威力", fields: [
     { key: "power_multiplier", label: "威力%", short: "威力", suffix: "%", min: -100, max: 1000, step: 10 },

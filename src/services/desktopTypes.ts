@@ -29,6 +29,7 @@ export type PresetItem = {
   personality_bouns: string | null;
   personality_down: string | null;
   skills: string[];
+  buff_options?: BuffOption[];
   bloodline?: string | null;
   trait_override_query?: string | null;
   trait_triggered?: boolean;
@@ -153,6 +154,7 @@ export type UnitState = {
   personality_bouns: string | null;
   personality_down: string | null;
   skills: string[];
+  buff_options: BuffOption[];
   current_skill: string;
   skill_trigger_stacks: Record<string, number[]>;
   skill_usage_mode_choices: Record<string, number>;

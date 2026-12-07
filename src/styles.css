@@ -821,7 +821,7 @@ body:has(.plugin-mode) .app-header .weather-panel {
   border: 1px solid #d8e0e8;
   border-radius: 8px;
   margin: 0 auto;
-  max-width: 420px;
+  max-width: 504px;
   padding: 12px;
 }
 
@@ -6571,4 +6571,131 @@ button.trigger-button > img {
 :is(.battle-page.immersive-mode.plugin-mode .skill-card-floating, .battle-page, .preset-editor-panel) .team-skill-card[data-skill-element].selected {
   background: color-mix(in srgb, var(--skill-element-bg) 88%, #000) !important;
   border-color: #ff3030 !important;
+}
+
+/* Preset buff editor */
+.preset-buff-open-button {
+  justify-self: start;
+}
+
+.preset-buff-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.preset-buff-modal {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(80vh, 720px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 10px;
+  background: #f7f9fb;
+  color: #25313c;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
+}
+
+.preset-buff-modal-head,
+.preset-buff-block-head,
+.preset-buff-option-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preset-buff-modal-head {
+  margin-bottom: 10px;
+}
+
+.preset-buff-modal-head h2 {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+
+.preset-buff-modal-head span,
+.preset-buff-block-head span {
+  color: #687987;
+  font-size: 12px;
+}
+
+.preset-buff-close {
+  width: 30px;
+  min-width: 30px;
+}
+
+.preset-buff-content,
+.preset-buff-block,
+.preset-buff-option-list,
+.preset-buff-effect-list {
+  display: grid;
+  gap: 8px;
+}
+
+.preset-buff-block {
+  padding: 9px;
+  border: 1px solid #d9e1e7;
+  border-radius: 7px;
+}
+
+.preset-buff-readonly-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-buff-readonly-option {
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #e9eef2;
+  font-size: 12px;
+}
+
+.preset-buff-option {
+  display: grid;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #d9e1e7;
+  border-radius: 6px;
+}
+
+.preset-buff-name-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.preset-buff-effect-row {
+  display: grid;
+  grid-template-columns: 70px 104px minmax(80px, 1fr) 28px;
+  align-items: center;
+  gap: 6px;
+}
+
+.preset-buff-effect-row :is(.preset-buff-target-select, .preset-buff-field-select, .preset-buff-number-input, input, select) {
+  width: 100%;
+  min-width: 0;
+}
+
+.preset-buff-remove-button {
+  min-width: 42px;
+}
+
+.preset-buff-remove-effect {
+  width: 28px;
+  min-width: 28px;
+}
+
+.preset-buff-add-button {
+  justify-self: start;
+}
+
+@media (max-width: 620px) {
+  .preset-buff-effect-row {
+    grid-template-columns: 70px minmax(88px, 1fr) minmax(72px, 1fr) 28px;
+  }
 }
