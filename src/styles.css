@@ -3771,6 +3771,11 @@ body:has(.plugin-mode) .app-header .weather-panel {
   grid-column: 1 / -1;
 }
 
+.preset-runtime-section > .team-slot-section > .trait-note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .preset-main-section {
   display: grid;
   gap: 6px;

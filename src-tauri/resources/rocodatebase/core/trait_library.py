@@ -66,7 +66,14 @@ def load_trait_data_by_name(trait_name: str) -> dict[str, Any] | None:
 def resolve_trait_data_for_pet(pet_data: dict[str, Any]) -> dict[str, Any] | None:
     raw_trait = pet_data.get("特性")
     if isinstance(raw_trait, dict):
-        return {"特性": deepcopy(raw_trait)}
+        trait_data = {"特性": deepcopy(raw_trait)}
+        note = pet_data.get("note")
+        if not (isinstance(note, str) and note.strip()):
+            canonical = load_trait_data_by_name(trait_name_from_value(raw_trait))
+            note = canonical.get("note") if canonical else None
+        if isinstance(note, str) and note.strip():
+            trait_data["note"] = note
+        return trait_data
 
     trait_name = trait_name_from_value(raw_trait)
     return load_trait_data_by_name(trait_name)

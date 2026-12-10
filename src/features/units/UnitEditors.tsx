@@ -193,6 +193,7 @@ function TeamTraitEditor({
   onChange,
   onConfigsChanged,
   pluginMode = false,
+  showNote = false,
   expanded: expandedProp,
   onExpandedChange,
 }: {
@@ -203,6 +204,7 @@ function TeamTraitEditor({
   onChange: (partial: Partial<UnitState>) => void;
   onConfigsChanged: (configs: PickerConfigs) => void;
   pluginMode?: boolean;
+  showNote?: boolean;
   expanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
 }) {
@@ -237,8 +239,11 @@ function TeamTraitEditor({
         const stack = Array.isArray(groups)
           ? groups.find((group: any) => group.stack?.enabled === true && group.stack?.input !== false)?.stack
           : undefined;
-        setTraitRuntime({ ...data.runtime,
-          stack_step: typeof stack?.step === "number" && stack.step > 0 ? stack.step : 1 });
+        setTraitRuntime({
+          ...data.runtime,
+          note: data.trait?.note ?? data.runtime?.note,
+          stack_step: typeof stack?.step === "number" && stack.step > 0 ? stack.step : 1,
+        });
       })
       .catch((err) => { if (request.isCurrent()) setTraitRuntime({ error: asError(err) }); });
   }, [traitQuery, selectedMegaForm, resolveMega, value.trait_triggered, value.trait_stacks, value.trait_choices]);
@@ -284,11 +289,11 @@ function TeamTraitEditor({
           </label>
         ))}
       </div>
+      {showNote && traitRuntime?.note ? <p className="muted trait-note">{traitRuntime.note}</p> : null}
       {expanded ? (
         <div ref={popupRef} className="trait-expanded-content">
           <strong className="trait-expanded-name">{traitLabel}</strong>
           {traitDetail ? <p className="trait-text">{traitDetail}</p> : null}
-          {traitRuntime?.note ? <p className="muted trait-note">{traitRuntime.note}</p> : null}
           <div className="inline-row trait-action-row"><button className="compact-button trait-select-button" onClick={() => setPicker(true)}>选特</button></div>
         </div>
       ) : null}

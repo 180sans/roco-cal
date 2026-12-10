@@ -195,12 +195,15 @@ def resolve_trait_runtime(
     name = trait.get("名称", "")
     effect_text = trait.get("效果", "")
     battle_effect = trait.get("battle_effect")
+    top_level_note = trait_data.get("note")
 
     if not isinstance(battle_effect, dict):
-        return empty_trait_runtime(name=name, effect_text=effect_text)
+        runtime = empty_trait_runtime(name=name, effect_text=effect_text)
+        runtime["note"] = top_level_note
+        return runtime
 
     if isinstance(battle_effect.get("effect_groups"), list):
-        return _resolve_group_runtime(
+        runtime = _resolve_group_runtime(
             name,
             effect_text,
             battle_effect,
@@ -208,12 +211,14 @@ def resolve_trait_runtime(
             stacks=stacks,
             choices=choices,
         )
+        runtime["note"] = top_level_note or runtime.get("note")
+        return runtime
 
     stackable = bool(battle_effect.get("stackable", False))
     affects_battle = bool(battle_effect.get("affects_battle", False))
     template = battle_effect.get("template", "ignored")
     permanent = bool(battle_effect.get("permanent", False))
-    note = battle_effect.get("note")
+    note = top_level_note or battle_effect.get("note")
     conditions = battle_effect.get("conditions", [])
     # `conditions` on stack templates describe how stacks are acquired; they
     # are not a manual condition toggle for the trait's effect.

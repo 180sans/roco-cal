@@ -398,7 +398,7 @@ function PresetManagerPage({
             newPreset();
             setNewPresetHint(true);
             presetNameInputRef.current?.focus();
-          }}>新建预设</button>
+          }}>新建精灵</button>
           <button className="preset-create-button" onClick={openCreateGroup}>创建分组</button>
           <button className="compact-button preset-watch-button" onClick={() => setWatchSettingsOpen(true)}>醒目技能</button>
           <button className="compact-button preset-delete-group-button" disabled={!currentGroup} onClick={() => { setError(""); setDeleteGroupConfirm(currentGroup || null); }}>删除当前分组</button>
@@ -468,7 +468,7 @@ function PresetManagerPage({
           </FieldLabel>
         </section>
         <div className="slot-inline-controls preset-runtime-section">
-          <TeamTraitEditor value={editor} pets={pets} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onChange={patchEditor} />
+          <TeamTraitEditor value={editor} pets={pets} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onChange={patchEditor} showNote />
           <TeamIvEditor value={editor} onChange={patchEditor} alwaysOpen />
           <TeamEvolutionControls value={editor} pets={pets} onChange={patchEditor} className="preset-evolution-controls" />
         </div>
