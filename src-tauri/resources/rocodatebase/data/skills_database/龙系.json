@@ -252,5 +252,14 @@
     "cost": 3,
     "combo": 5,
     "effect": "normal"
+  },
+  {
+    "name": "圣龙狂斩",
+    "element": "龙",
+    "type": "物攻",
+    "description": "造成大量物伤，自己等级-5。",
+    "skill_power": 160,
+    "cost": 3,
+    "effect": "normal"
   }
 ]
