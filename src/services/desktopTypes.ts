@@ -62,9 +62,12 @@ export type AppState = {
 
 export type PickerConfigs = Record<string, Record<string, unknown>>;
 
+export type ExternalIconGroup = "pet" | "skill" | "element" | "skill_type" | "buffs";
+
 export type ExternalIconCatalog = {
   directory: string;
-  groups: Record<"pet" | "skill" | "element" | "skill_type", Record<string, string>>;
+  groups: Record<ExternalIconGroup, Record<string, string>>;
+  expected: Record<ExternalIconGroup, number>;
 };
 
 export type BurstEffectItem = {

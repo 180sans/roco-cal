@@ -1,9 +1,10 @@
-import { type UnitState } from "../../services/desktopTypes";
+import { type PickerConfigs, type UnitState } from "../../services/desktopTypes";
 import { useState, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { usePopupPlacement, PluginResizeEdges } from "../plugin/PluginPanels";
 import { panelState } from "../plugin/layout";
 import { RefreshButton } from "../../components/common/ActionButtons";
 import { FieldLabel, NumberInput } from "../../components/common/Controls";
+import { useExternalIcons } from "../../services/externalIcons";
 
 type BuffFieldKey =
   | "phys_atk_buff"
@@ -44,14 +45,14 @@ const BUFF_GROUPS: Array<{ title: string; fields: BuffField[] }> = [
     { key: "mag_def_buff", label: "魔防%", short: "魔防", suffix: "%", min: -990, max: 990, step: 10 },
   ] },
   { title: "威力", fields: [
-    { key: "power_multiplier", label: "威力%", short: "威力", suffix: "%", min: -100, max: 1000, step: 10 },
-    { key: "power_bonus", label: "威力+", short: "威力", suffix: "", min: -500, max: 500, step: 10 },
+    { key: "power_multiplier", label: "威力%", short: "威%", suffix: "%", min: -100, max: 1000, step: 10 },
+    { key: "power_bonus", label: "威力+", short: "威+", suffix: "", min: -500, max: 500, step: 10 },
     { key: "light_power_buff", label: "光威%", short: "光威", suffix: "%", min: 0, max: 1000, step: 10, labelClassName: "buff-light-power-label" },
     { key: "usage_time_plus", label: "使用+", short: "使用", suffix: "", min: 0, max: 20, labelClassName: "buff-usage-label", inputClassName: "buff-usage-input" },
   ] },
   { title: "连击", fields: [
-    { key: "combo_plus", label: "连击+", short: "连击", suffix: "", min: -20, max: 20 },
-    { key: "combo_mul", label: "连击倍", short: "连击倍", suffix: "", min: 0, max: 10, base: 0 },
+    { key: "combo_plus", label: "连击+", short: "连+", suffix: "", min: -20, max: 20 },
+    { key: "combo_mul", label: "连击倍", short: "连倍", suffix: "", min: 0, max: 10, base: 0 },
   ] },
   { title: "状态", fields: [
     { key: "freeze_stacks", label: "冻结", short: "冻结", suffix: "层", min: 0, max: 20 },
@@ -62,9 +63,37 @@ const BUFF_FIELDS = BUFF_GROUPS.flatMap((group) => group.fields);
 
 const BUFF_RESET = Object.fromEntries(BUFF_FIELDS.map((field) => [field.key, field.base ?? 0])) as Record<BuffFieldKey, number>;
 
+const DEFAULT_PINNED_BUFF_FIELDS: BuffFieldKey[] = [
+  "phys_atk_buff",
+  "mag_atk_buff",
+  "phys_def_buff",
+  "mag_def_buff",
+];
+
+function savedPinnedBuffFields(configs: PickerConfigs): BuffFieldKey[] {
+  const saved = configs.team_layout?.buff_pinned_fields;
+  if (!Array.isArray(saved)) return [...DEFAULT_PINNED_BUFF_FIELDS];
+  const validKeys = new Set(BUFF_FIELDS.map((field) => field.key));
+  return [...new Set(saved.filter((key): key is BuffFieldKey => typeof key === "string" && validKeys.has(key as BuffFieldKey)))];
+}
+
 function buffSummaryValue(field: BuffField, value: number) {
-  const display = field.suffix === "%" ? value / 10 : value;
+  const display = field.suffix === "%" || field.key === "power_bonus" ? value / 10 : value;
   return Number(display.toFixed(2)).toString();
+}
+
+function buffIconSource(label: string, icons: Record<string, string>) {
+  return icons[label] || icons[label.replace(/[%+]+$/, "")];
+}
+
+function BuffFieldLabel({ field, iconSrc }: { field: BuffField; iconSrc?: string }) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  if (!iconSrc || failedSrc === iconSrc) return <FieldLabel className={field.labelClassName}>{field.label}</FieldLabel>;
+  return (
+    <FieldLabel className={field.labelClassName}>
+      <img className="buff-field-icon" src={iconSrc} alt={field.label} title={field.label} draggable={false} onError={() => setFailedSrc(iconSrc)} />
+    </FieldLabel>
+  );
 }
 
 function TeamBuffPanel({
@@ -75,6 +104,7 @@ function TeamBuffPanel({
   expanded: expandedProp,
   onExpandedChange,
   onMove,
+  pinnedFields = [],
 }: {
   title: string;
   className?: string;
@@ -83,15 +113,23 @@ function TeamBuffPanel({
   expanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
   onMove?: (delta: { x: number; y: number }) => void;
+  pinnedFields?: BuffFieldKey[];
 }) {
   const [localExpanded, setLocalExpanded] = useState(false);
   const suppressSummaryClickRef = useRef(false);
-  const panelRef = useRef<HTMLDetailsElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const popupRef = useRef<HTMLDivElement | null>(null);
+  const buffIcons = useExternalIcons().groups.buffs;
   const expanded = expandedProp ?? localExpanded;
   const setExpanded = (next: boolean) => (expandedProp === undefined ? setLocalExpanded(next) : onExpandedChange?.(next));
   const isActive = (field: BuffField) => value[field.key] !== (field.base ?? 0);
   const activeBuffs = BUFF_FIELDS.filter(isActive);
+  const pinnedSet = new Set(pinnedFields);
+  const summaryBuffs = BUFF_FIELDS.filter((field) => isActive(field) && !pinnedSet.has(field.key));
+  const pinnedFieldDefs = BUFF_FIELDS.filter((field) => pinnedSet.has(field.key));
+  const unpinnedGroups = BUFF_GROUPS
+    .map((group) => ({ title: group.title, fields: group.fields.filter((field) => !pinnedSet.has(field.key)) }))
+    .filter((group) => group.fields.length > 0);
   const popupPlacement = usePopupPlacement(Boolean(expanded), panelRef, popupRef);
 
   function startSummaryInteraction(event: ReactPointerEvent<HTMLElement>) {
@@ -125,20 +163,34 @@ function TeamBuffPanel({
     window.addEventListener("pointercancel", stop);
   }
 
+  function renderField(field: BuffField) {
+    return (
+      <div className={`buff-field${isActive(field) ? " is-active" : ""}`} key={field.key}>
+        <BuffFieldLabel field={field} iconSrc={buffIconSource(field.label, buffIcons)} />
+        <NumberInput
+          className={field.inputClassName}
+          value={value[field.key]}
+          min={field.min}
+          max={field.max}
+          step={field.step}
+          onChange={(next) => onChange({ [field.key]: next } as Partial<UnitState>)}
+        />
+      </div>
+    );
+  }
+
   return (
-    <details ref={panelRef} className={`team-buff-panel ${className}`.trim()} data-panel-state={panelState(activeBuffs.length > 0)} data-popup-flip={popupPlacement.up ? "up" : undefined} data-popup-side={popupPlacement.left ? "left" : undefined} data-overlay-control data-plugin-resizable open={expanded}>
+    <div ref={panelRef} className={`team-buff-panel ${className}`.trim()} data-panel-state={panelState(activeBuffs.length > 0)} data-expanded={expanded ? "true" : undefined} data-popup-flip={popupPlacement.up ? "up" : undefined} data-popup-side={popupPlacement.left ? "left" : undefined} data-overlay-control data-plugin-resizable>
       <PluginResizeEdges />
-      <summary onPointerDown={startSummaryInteraction} onClick={(event) => {
-        event.preventDefault();
-        if (suppressSummaryClickRef.current || (event.target as HTMLElement).closest("button")) return;
-        setExpanded(!expanded);
-      }}>
+      <details className="team-buff-details" open={expanded}>
+        <summary onPointerDown={startSummaryInteraction} onClick={(event) => {
+          event.preventDefault();
+          if (suppressSummaryClickRef.current || (event.target as HTMLElement).closest("button")) return;
+          setExpanded(!expanded);
+        }}>
           <span className="team-buff-summary-title">
           <span>{title === "buff" ? "B" : title}</span>
           </span>
-          {activeBuffs.length ? <span className="buff-summary-values">
-            {activeBuffs.map((field) => <span key={field.key}>{field.short}{buffSummaryValue(field, value[field.key])}</span>)}
-          </span> : null}
         <RefreshButton
           className="compact-button buff-reset-button"
           onClick={(event) => {
@@ -146,31 +198,25 @@ function TeamBuffPanel({
             onChange(BUFF_RESET);
           }}
         />
-      </summary>
-      <div ref={popupRef} className="buff-grid team-buff-grid">
-        {BUFF_GROUPS.map((group) => (
-          <div className="buff-group" key={group.title}>
-            <div className="buff-group-fields">
-              {group.fields.map((field) => (
-                <div className={`buff-field${isActive(field) ? " is-active" : ""}`} key={field.key}>
-                  <FieldLabel className={field.labelClassName}>{field.label}</FieldLabel>
-                  <NumberInput
-                    className={field.inputClassName}
-                    value={value[field.key]}
-                    min={field.min}
-                    max={field.max}
-                    step={field.step}
-                    onChange={(next) => onChange({ [field.key]: next } as Partial<UnitState>)}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-
+        </summary>
+      </details>
+      {pinnedFieldDefs.length ? <div className="buff-grid team-buff-pinned">{pinnedFieldDefs.map(renderField)}</div> : null}
+      <div className="buff-summary-values">
+        {summaryBuffs.map((field) => <span key={field.key}>{field.short}{buffSummaryValue(field, value[field.key])}</span>)}
       </div>
-    </details>
+      {expanded ? (
+        <div ref={popupRef} className="buff-grid team-buff-grid">
+          {unpinnedGroups.map((group) => (
+            <div className="buff-group" key={group.title}>
+              <div className="buff-group-fields">
+                {group.fields.map(renderField)}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
-export { TeamBuffPanel };
+export { TeamBuffPanel, BUFF_FIELDS, DEFAULT_PINNED_BUFF_FIELDS, savedPinnedBuffFields, type BuffFieldKey };

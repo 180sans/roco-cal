@@ -65,6 +65,7 @@ export const desktopApi = {
   classifyImageSamples: (payload: { images: ImageSample[] }) => invoke<{ items: Array<{ label: string }> }>("classify_image_samples", { payload }),
   saveOcrDebugImages: (category: string, images: ImageSample[]) => invoke("save_ocr_debug_images", { category, images }),
   recordRecognitionTiming: (message: string) => invoke("record_recognition_timing", { message }),
+  selectCalibrationImage: () => invoke<{ dataUrl: string; fileName: string } | null>("select_calibration_image"),
 
   captureOverlayTarget: (args: CaptureRequest) => invoke<{ regions: Record<string, string> }>("capture_overlay_target", args),
   setOverlayClickThrough: (enabled: boolean) => invoke("update_overlay_click_through", { enabled }),

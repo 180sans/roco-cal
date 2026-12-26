@@ -196,7 +196,7 @@ select {
 body:has(.battle-page.mixed-active) .app-header,
 .battle-page.mixed-active:not(.toolbar-open) .team-layout-actions,
 .battle-page.plugin-mode .floating-team-panel:has(.trait-expanded-content)::after,
-.battle-page.plugin-mode .team-buff-panel[open]::after,
+.battle-page.plugin-mode .team-buff-panel[data-expanded="true"]::after,
 .team-layout-actions-more summary::-webkit-details-marker {
   display: none;
 }
@@ -409,9 +409,8 @@ body:has(.battle-page.mixed-active) .app-header,
   overflow: visible;
 }
 
-.battle-page.plugin-mode .team-buff-panel[open] {
+.battle-page.plugin-mode .team-buff-panel[data-expanded="true"] {
   overflow: visible;
-  min-height: 0 !important;
 }
 
 .battle-page.plugin-mode .trait-expanded-content,
@@ -521,6 +520,12 @@ body:has(.battle-page.mixed-active) .app-header,
   gap: 6px;
 }
 
+.battle-page.plugin-mode .team-layout > .team-buff-panel {
+  --plugin-content-x: 0px !important;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
 .battle-page.plugin-mode .team-buff-panel summary .team-buff-summary-title {
   flex: 0 0 18px;
   justify-content: center;
@@ -553,8 +558,8 @@ body:has(.battle-page.mixed-active) .app-header,
 }
 
 /* buff 面板展开高亮铺满整块面板，不再只是里面一小条。 */
-.battle-page.immersive-mode.plugin-mode .team-layout > .team-buff-panel[open],
-.battle-page.plugin-mode .team-layout > .team-buff-panel[open] {
+.battle-page.immersive-mode.plugin-mode .team-layout > .team-buff-panel[data-expanded="true"],
+.battle-page.plugin-mode .team-layout > .team-buff-panel[data-expanded="true"] {
   background: var(--ov-accent-bg, rgba(36, 107, 88, 0.62)) !important;
 }
 
@@ -1100,6 +1105,53 @@ body:has(.plugin-mode) .app-header .weather-panel {
   pointer-events: none;
 }
 
+.detection-calibration.hidden {
+  visibility: hidden;
+}
+
+.detection-calibration.imported-image {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+}
+
+.battle-page.plugin-mode.calibration-plugin-windows-hidden .team-layout > :not(.detection-calibration-background, .detection-calibration, .calibration-results, .detection-toast),
+.battle-page.plugin-mode.calibration-plugin-windows-hidden .team-layout > :not(.detection-calibration-background, .detection-calibration, .calibration-results, .detection-toast) * {
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.battle-page.plugin-mode.image-calibration-active > .team-layout-actions {
+  display: none;
+}
+
+body:has(.battle-page.plugin-mode.image-calibration-active) .app-header {
+  display: none;
+}
+
+.battle-page.plugin-mode.image-calibration-active .calibration-results {
+  position: fixed;
+  z-index: 2000;
+}
+
+.detection-calibration-background {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+
+.detection-calibration-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
 .detection-roi {
   position: absolute;
   display: grid;
@@ -1153,8 +1205,7 @@ body:has(.plugin-mode) .app-header .weather-panel {
   outline-offset: 1px;
 }
 
-.battle-page.plugin-mode.calibration-active .team-layout > :not(.detection-calibration, .calibration-results, .detection-toast),
-.battle-page.plugin-mode.calibration-active .team-layout > :not(.detection-calibration, .calibration-results, .detection-toast) *,
+
 .battle-page.plugin-mode[data-plugin-hidden~="weather"] :is(.team-weather, .team-weather *),
 .battle-page.plugin-mode[data-plugin-hidden~="left-buff"] :is(.team-left-buff, .team-left-buff *),
 .battle-page.plugin-mode[data-plugin-hidden~="right-buff"] :is(.team-right-buff, .team-right-buff *),
@@ -1201,9 +1252,25 @@ body:has(.plugin-mode) .app-header .weather-panel {
   top: 50%;
   transform: translate(-50%, -50%);
   width: min(440px, 85vw);
-  z-index: 1100;
+  z-index: 1800;
 }
 .calibration-results header { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+.calibration-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.battle-page.plugin-mode .calibration-results .calibration-popup-actions button.active,
+.battle-page.plugin-mode .calibration-results .calibration-popup-actions button.active:hover {
+  background: #246b58 !important;
+  border-color: #1e5b4b !important;
+  color: #fff !important;
+}
+.calibration-results .calibration-layout-message {
+  color: #4cc28a;
+  font-weight: 600;
+}
 .calibration-results p { font-size: 12px; margin: 8px 0; }
 .calibration-result-grid { display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .calibration-result { border: 1px solid #687483; border-radius: 4px; display: grid; font-size: 12px; gap: 4px; overflow-wrap: anywhere; padding: 7px; }
@@ -1238,7 +1305,7 @@ body:has(.plugin-mode) .app-header .weather-panel {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 1100;
+  z-index: 1900;
   max-width: min(80%, 420px);
   padding: 10px 14px;
   border: 1px solid rgba(20, 34, 48, 0.7);
@@ -1294,7 +1361,7 @@ body:has(.plugin-mode) .app-header .weather-panel {
 .battle-page.plugin-mode :is(.enemy-attack-panel, .bonus-tool-floating, .result-floating, .required-power-panel),
 .battle-page.plugin-mode .team-layout > .roster:has(.slot-iv-popover),
 .battle-page.plugin-mode .floating-team-panel:has(.trait-expanded-content),
-.battle-page.plugin-mode .team-buff-panel[open] {
+.battle-page.plugin-mode .team-buff-panel[data-expanded="true"] {
   z-index: 1600;
 }
 
@@ -2157,7 +2224,7 @@ body:has(.plugin-mode) .app-header .weather-panel {
   box-shadow: inset 0 0 0 1px #d8f1df;
 }
 
-.team-layout details.team-buff-panel[open] {
+.team-layout .team-buff-panel[data-expanded="true"] {
   min-height: var(--buff-region-height);
 }
 
@@ -2684,9 +2751,8 @@ body:has(.plugin-mode) .app-header .weather-panel {
 }
 
 .team-buff-panel summary {
-  display: grid;
   gap: 10px;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-content: flex-start;
 }
 
 .team-buff-summary-title {
@@ -2697,11 +2763,13 @@ body:has(.plugin-mode) .app-header .weather-panel {
 
 .buff-summary-values {
   color: #257154;
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   font-size: 11px;
-  gap: 1px;
+  gap: 1px 5px;
   line-height: 1.35;
   margin: 0;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
@@ -4010,6 +4078,24 @@ body:has(.plugin-mode) .app-header .weather-panel {
   margin: 6px 0 2px;
 }
 
+.plugin-image-help-modal .plugin-image-stats {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.plugin-image-help-modal .plugin-image-stats-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.plugin-image-help-modal .plugin-image-stats-row.missing {
+  color: #d64545;
+  font-weight: 600;
+}
+
 .plugin-image-help-modal .plugin-image-help-link {
   background: transparent;
   border: 0;
@@ -4260,6 +4346,18 @@ body:has(.plugin-mode) .app-header .weather-panel {
   gap: 6px;
 }
 
+/* 常驻显示的 buff 字段：按可用宽度横向排列，放不下自动换行。 */
+.team-buff-pinned {
+  --pinned-buff-width: calc(var(--buff-width) * 0.82);
+  --pinned-buff-height: calc(var(--buff-height) * 0.8);
+  --pinned-buff-font-size: calc(var(--buff-font-size) * 0.85);
+  --pinned-buff-number-font-size: calc(var(--buff-number-font-size) * 0.85);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 5px;
+  margin-bottom: 4px;
+}
+
 /* 每组一行：左侧组名 + 右侧该组的字段对。 */
 .buff-group {
   align-items: center;
@@ -4320,6 +4418,46 @@ body:has(.plugin-mode) .app-header .weather-panel {
 
 .team-buff-panel .field-label {
   font-size: var(--buff-font-size);
+}
+
+.buff-field-icon {
+  display: block;
+  flex: 0 0 auto;
+  height: 1.4em;
+  object-fit: contain;
+  width: 1.4em;
+}
+
+/* 常驻显示的 buff 使用更紧凑的标签、输入框与增减箭头。 */
+.team-buff-pinned .buff-field {
+  gap: 3px;
+  grid-template-columns: auto var(--pinned-buff-width);
+  padding: 1px 2px;
+}
+
+.team-buff-pinned .field-label {
+  font-size: var(--pinned-buff-font-size);
+}
+
+.team-buff-pinned .number-input-control {
+  width: var(--pinned-buff-width);
+}
+
+.team-buff-pinned .num-input {
+  font-size: var(--pinned-buff-number-font-size);
+  height: var(--pinned-buff-height);
+  padding-right: 13px;
+}
+
+.team-buff-pinned .number-stepper {
+  bottom: 1px;
+  right: 1px;
+  top: 1px;
+  width: 11px;
+}
+
+.team-buff-pinned .number-stepper button {
+  font-size: 7px;
 }
 
 .buff-reset-button {
@@ -5057,9 +5195,6 @@ button.trigger-button > img {
 .version-history-list {
   display: grid;
   gap: 8px;
-  max-height: 42vh;
-  overflow: auto;
-  padding-right: 4px;
 }
 
 .version-history-entry {
@@ -5081,8 +5216,6 @@ button.trigger-button > img {
   border: 1px solid #d8e0e8;
   border-radius: 6px;
   line-height: 1.65;
-  max-height: 40vh;
-  overflow: auto;
   padding: 10px;
   white-space: pre-wrap;
 }
@@ -5097,6 +5230,11 @@ button.trigger-button > img {
 
 .update-notes li {
   overflow-wrap: anywhere;
+}
+
+.update-note-red {
+  color: #d64545;
+  font-weight: 700;
 }
 
 .update-progress-area p {

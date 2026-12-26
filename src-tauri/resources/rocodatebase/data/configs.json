@@ -1038,6 +1038,12 @@
         "marks",
         "thunderstorm"
       ]
-    }
+    },
+    "buff_pinned_fields": [
+      "phys_atk_buff",
+      "mag_atk_buff",
+      "phys_def_buff",
+      "mag_def_buff"
+    ]
   }
 }

@@ -291,6 +291,7 @@ pub fn run() {
             commands::data::recognize_images,
             commands::data::save_ocr_debug_images,
             commands::data::record_recognition_timing,
+            commands::data::select_calibration_image,
             commands::window::capture_overlay_target,
             commands::window::attach_overlay_target,
             commands::window::find_overlay_window,

@@ -14,6 +14,8 @@ export default defineConfig({
         '**/__pycache__/**',
         '**/*.pyc',
         '**/*.pyo',
+        '**/.*.tmpdir/**',
+        '**/*.tmp',
       ],
     },
   },

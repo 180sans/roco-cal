@@ -12,6 +12,7 @@ import { BurstPanelPage } from "./BurstPanelPage";
 import { NumberInput } from "../../components/common/Controls";
 import { PLUGIN_SHORTCUTS, SHORTCUT_KEYS, SHORTCUT_MODIFIERS, savedPluginShortcuts, savedShortcutButtons, validatePluginShortcuts } from "../../shared/pluginShortcuts";
 import { UPDATE_MANIFEST_URL } from "../../services/updaterConfig";
+import { BUFF_FIELDS, savedPinnedBuffFields, type BuffFieldKey } from "../battle/TeamBuffPanel";
 
 function InterfaceSettingsPage({
   configs,
@@ -34,6 +35,7 @@ function InterfaceSettingsPage({
   const [shortcutButtons, setShortcutButtons] = useState(() => savedShortcutButtons(configs));
   const [actionOrder, setActionOrder] = useState(() => savedPluginActionOrder(configs));
   const [bonusOrder, setBonusOrder] = useState(() => ({ left: savedPluginBonusOrder(configs, "left"), right: savedPluginBonusOrder(configs, "right") }));
+  const [pinnedBuffFields, setPinnedBuffFields] = useState<BuffFieldKey[]>(() => savedPinnedBuffFields(configs));
   const [checkUpdatesOnStartup, setCheckUpdatesOnStartup] = useState(() => configs.network?.check_updates_on_startup !== false);
   const [draggingAction, setDraggingAction] = useState<string | null>(null);
   const stopActionDragRef = useRef<(() => void) | null>(null);
@@ -51,6 +53,7 @@ function InterfaceSettingsPage({
     setShortcutButtons(savedShortcutButtons(configs));
     setActionOrder(savedPluginActionOrder(configs));
     setBonusOrder({ left: savedPluginBonusOrder(configs, "left"), right: savedPluginBonusOrder(configs, "right") });
+    setPinnedBuffFields(savedPinnedBuffFields(configs));
     setCheckUpdatesOnStartup(configs.network?.check_updates_on_startup !== false);
   }, [configs]);
   useEffect(() => () => { stopActionDragRef.current?.(); }, []);
@@ -160,7 +163,7 @@ function InterfaceSettingsPage({
         return;
       }
       if (configIndex === "plugin") {
-        await saveConfigPatch("team_layout", { plugin_visibility: pluginVisibility, shortcut_buttons: shortcutButtons, plugin_action_order: actionOrder, plugin_bonus_order: bonusOrder }, onConfigsChanged);
+        await saveConfigPatch("team_layout", { plugin_visibility: pluginVisibility, shortcut_buttons: shortcutButtons, plugin_action_order: actionOrder, plugin_bonus_order: bonusOrder, buff_pinned_fields: pinnedBuffFields }, onConfigsChanged);
         setMessage("插件模式显示配置已保存");
         return;
       }
@@ -269,6 +272,18 @@ function InterfaceSettingsPage({
         <section className="settings-token-section">
           <h3>固定显示</h3>
           {["我方队伍框", "敌方队伍框", "我方萌化框", "敌方萌化框", "我方特性框", "敌方特性框", "总控框"].map((label) => <label className="plugin-visibility-option" key={label}><input type="checkbox" checked disabled /><span>{label}（不能关闭）</span></label>)}
+        </section>
+        <section className="settings-token-section">
+          <h3>Buff 框常驻显示</h3>
+          <p>勾选在 buff 框收起时也始终显示的 buff，点击“保存配置”生效。</p>
+          {BUFF_FIELDS.map((field) => <label className="plugin-visibility-option" key={field.key}>
+            <input type="checkbox" checked={pinnedBuffFields.includes(field.key)} onChange={(event) => {
+              const checked = event.target.checked;
+              setPinnedBuffFields((current) => checked ? [...current, field.key] : current.filter((key) => key !== field.key));
+              setMessage("");
+            }} />
+            <span>{field.label}</span>
+          </label>)}
         </section>
         {PLUGIN_VISIBILITY_GROUPS.map((group) => {
           const side = group.items[0][0] === "left-other" ? "left" : group.items[0][0] === "right-other" ? "right" : null;

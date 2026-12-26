@@ -1,6 +1,6 @@
 [package]
 name = "rocodatebase"
-version = "0.5.2"
+version = "0.5.3"
 description = "Roco Database desktop app"
 authors = ["180sans"]
 edition = "2021"
@@ -30,7 +30,10 @@ windows = { version = "0.61.3", features = [
   "Win32_Graphics_Direct3D11",
   "Win32_Graphics_Dxgi",
   "Win32_Graphics_Dxgi_Common",
+  "Win32_System_Com",
   "Win32_System_WinRT",
   "Win32_System_WinRT_Direct3D11",
   "Win32_System_WinRT_Graphics_Capture",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
 ] }

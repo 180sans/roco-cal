@@ -104,7 +104,7 @@ import { useWatchConfiguration, EnemyWatchSkillsPanel } from "../watch/WatchSkil
 import { Roster } from "./Roster";
 import { SpeedLine } from "./SpeedLine";
 import { TeamTraitEditor } from "../units/UnitEditors";
-import { TeamBuffPanel } from "./TeamBuffPanel";
+import { TeamBuffPanel, savedPinnedBuffFields } from "./TeamBuffPanel";
 import { TeamSkillCards } from "./SkillCards";
 import { SkillOrderPanel } from "./SkillOrderPanel";
 import { PickerIcon, EntityLabel } from "../../components/common/EntityLabel";
@@ -112,6 +112,23 @@ import { BattleBonusToolPanel } from "./BonusPanels";
 import { PickerModal } from "../../components/picker/PickerModal";
 
 const IMAGE_HELP_URL = "https://github.com/180sans/roco-cal/blob/main/%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md#获取图像";
+
+type ImportedCalibrationImage = {
+  token: number;
+  dataUrl: string;
+  fileName: string;
+  width: number;
+  height: number;
+  source: HTMLImageElement;
+};
+
+async function loadCalibrationImage(dataUrl: string, fileName: string): Promise<ImportedCalibrationImage> {
+  const source = new Image();
+  source.decoding = "async";
+  source.src = dataUrl;
+  await source.decode();
+  return { token: Date.now(), dataUrl, fileName, width: window.innerWidth, height: window.innerHeight, source };
+}
 
 function TeamBattlePage({
   presets,
@@ -154,6 +171,7 @@ function TeamBattlePage({
   const defaultOverlayLayoutsRef = useRef<PluginOverlayLayouts>({});
   const [detectionRegions, setDetectionRegions] = useState<DetectionRegions>(() => savedDetectionRegions(configs));
   const [detectionGroup, setDetectionGroup] = useState<DetectionGroup | null>(null);
+  const [hidePluginWindowsDuringCalibration, setHidePluginWindowsDuringCalibration] = useState(true);
   const [calibrationResults, setCalibrationResults] = useState<Record<string, CalibrationResult>>({});
   const calibrationGroupRef = useRef<DetectionGroup | null>(null);
   const calibrationSessionRef = useRef(0);
@@ -265,11 +283,34 @@ function TeamBattlePage({
   const alignTraitStacksRef = useRef<() => void>(() => undefined);
   const openSkillOrderRef = useRef<() => void>(() => undefined);
   const [targetAttached, setTargetAttached] = useState(false);
+  const [calibrationImage, setCalibrationImage] = useState<ImportedCalibrationImage | null>(null);
+  const [importingCalibrationImage, setImportingCalibrationImage] = useState(false);
+  useEffect(() => {
+    function syncCalibrationViewport() {
+      setCalibrationImage((current) => {
+        if (!current) return current;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        if (current.width === width && current.height === height) return current;
+        return { ...current, width, height };
+      });
+    }
+    syncCalibrationViewport();
+    window.addEventListener("resize", syncCalibrationViewport);
+    return () => window.removeEventListener("resize", syncCalibrationViewport);
+  }, []);
   const [overlayCollapsed, setOverlayCollapsed] = useState(false);
   const [mixedMode, setMixedMode] = useState(false);
   const [imageHelpOpen, setImageHelpOpen] = useState(false);
   const externalIcons = useExternalIcons();
-  const hasExternalIconImages = Object.values(externalIcons.groups).some((group) => Object.keys(group).length > 0);
+  const externalIconStats = (["pet", "skill", "element", "skill_type", "buffs"] as const).map((group) => {
+    const actual = Object.keys(externalIcons.groups[group] ?? {}).length;
+    const expected = externalIcons.expected[group] ?? 0;
+    const label = { pet: "精灵", skill: "技能", element: "属性", skill_type: "技能类型", buffs: "buff" }[group];
+    return { group, label, actual, expected, missing: expected > 0 && actual < expected };
+  });
+  const hasExternalIconImages = externalIconStats.some((item) => item.actual > 0);
+  const hasMissingExternalIcons = externalIconStats.some((item) => item.missing);
   const mixedModeTokenRef = useRef(0);
   const [displayMode, setDisplayMode] = useState<"normal" | "plugin">(
     configs.team_layout?.display_mode === "normal" ? "normal" : "plugin",
@@ -315,9 +356,39 @@ function TeamBattlePage({
   const shortcuts = useMemo(() => savedPluginShortcuts(configs), [configs]);
   const shortcutButtons = useMemo(() => savedShortcutButtons(configs), [configs]);
   const traitAlignmentSnapshotRef = useRef("");
-  traitAlignmentSnapshotRef.current = JSON.stringify([leftIndex, rightIndex, leftSlots[leftIndex], rightSlots[rightIndex], leftOtherBonuses, rightOtherBonuses, weather, displayMode, targetAttached, targetHwnd, detectionRegions, detectionGroup]);
+  traitAlignmentSnapshotRef.current = JSON.stringify([leftIndex, rightIndex, leftSlots[leftIndex], rightSlots[rightIndex], leftOtherBonuses, rightOtherBonuses, weather, displayMode, targetAttached, calibrationImage?.token, targetHwnd, detectionRegions, detectionGroup]);
   const calibrationActive = displayMode === "plugin" && detectionGroup !== null;
+  const imageCalibrationActive = calibrationActive && calibrationImage !== null;
   calibrationGroupRef.current = calibrationActive ? detectionGroup : null;
+  useEffect(() => {
+    if (!imageCalibrationActive) return;
+    onOverlayAttachmentChange(true);
+    return () => onOverlayAttachmentChange(false);
+  }, [imageCalibrationActive, onOverlayAttachmentChange]);
+  useEffect(() => {
+    if (!imageCalibrationActive) return;
+    let disposed = false;
+    let changedFullscreen = false;
+    const currentWindow = getCurrentWindow();
+    void currentWindow.isFullscreen().then(async (alreadyFullscreen) => {
+      if (alreadyFullscreen || disposed) return;
+      await currentWindow.setFullscreen(true);
+      changedFullscreen = true;
+      if (disposed) {
+        changedFullscreen = false;
+        await currentWindow.setFullscreen(false);
+      }
+    }).catch((error) => {
+      if (!disposed) setError(asError(error));
+    });
+    return () => {
+      disposed = true;
+      if (changedFullscreen) {
+        changedFullscreen = false;
+        void currentWindow.setFullscreen(false).catch((error) => setError(asError(error)));
+      }
+    };
+  }, [imageCalibrationActive, setError]);
   const [openPopover, setOpenPopover] = useState<{ left: string | null; right: string | null }>({ left: null, right: null });
   // 运行态工具条默认收起，靠顶部把手召回（解绑窗口 / 天气 / 保存布局等无热键）。
   const [toolbarOpen, setToolbarOpen] = useState(false);
@@ -556,7 +627,7 @@ function TeamBattlePage({
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
       if (target && traitSummaryAtPoint(target, event.clientX, event.clientY)) return;
-      if (target?.closest(".trait-expanded-content, .team-buff-grid, .trait-summary-button, .team-buff-panel summary, .modal-backdrop")) return;
+      if (target?.closest(".trait-expanded-content, .team-buff-grid, .team-buff-pinned, .trait-summary-button, .team-buff-panel summary, .modal-backdrop")) return;
       close();
     };
     window.addEventListener("keydown", onKeyDown);
@@ -633,9 +704,10 @@ function TeamBattlePage({
     return [second.label, ...(second.evolutionChain || [])].some((form) => firstForms.has(form));
   }
 
+  const recognitionSourceReady = targetAttached || calibrationImage !== null;
   const { recognizeDetection, recognizeSkillPowers, targetCanvas, recognizeNumericImages, alignTraitStacks } = useBattleRecognition({
     shortcuts,
-    pets, setLeftSlots, setRightSlots, setLeftIndex, setRightIndex, leftSlots, rightSlots, sameFamily, detectionRoiRefs, ocrTestMode, targetAttached, setDetectionToast, recognitionBusyRef, calibrationSessionRef, setCalibrationResults, cropDetection, setDetectionMessage, calibrationGroupRef, setRecognitionStatus, setDetectedHealth, setDetectedSkillPowers, displayMode, traitAlignmentSnapshotRef, setError, currentBattleSides, weather, patchSlot, leftIndex, teamSkillCardCount, leftAttacks, rightIndex
+    pets, setLeftSlots, setRightSlots, setLeftIndex, setRightIndex, leftSlots, rightSlots, sameFamily, detectionRoiRefs, ocrTestMode, recognitionSourceReady, calibrationImage, setDetectionToast, recognitionBusyRef, calibrationSessionRef, setCalibrationResults, cropDetection, setDetectionMessage, calibrationGroupRef, setRecognitionStatus, setDetectedHealth, setDetectedSkillPowers, displayMode, traitAlignmentSnapshotRef, setError, currentBattleSides, weather, patchSlot, leftIndex, teamSkillCardCount, leftAttacks, rightIndex
   });
 
   function cropDetection(capture: TargetCapture, key: string) {
@@ -645,7 +717,7 @@ function TeamBattlePage({
   }
 
   async function recognizeCompactEnemyHealthPercent() {
-    if (!targetAttached || recognitionBusyRef.current || calibrationGroupRef.current) return null;
+    if (!recognitionSourceReady || recognitionBusyRef.current || calibrationGroupRef.current) return null;
     recognitionBusyRef.current = true;
     try {
       const capture = await targetCanvas();
@@ -669,7 +741,7 @@ function TeamBattlePage({
   }
 
   async function recognizeCompactSelfHealth() {
-    if (!targetAttached || recognitionBusyRef.current || calibrationGroupRef.current) return null;
+    if (!recognitionSourceReady || recognitionBusyRef.current || calibrationGroupRef.current) return null;
     recognitionBusyRef.current = true;
     try {
       const capture = await targetCanvas();
@@ -754,7 +826,7 @@ function TeamBattlePage({
       return;
     }
     void calculateCompactDeathPower();
-  }, [displayMode, pluginLayoutMode, leftSlots[leftIndex], rightSlots[rightIndex], weather, targetAttached]);
+  }, [displayMode, pluginLayoutMode, leftSlots[leftIndex], rightSlots[rightIndex], weather, recognitionSourceReady]);
 
   function toggleCalibration(group: DetectionGroup) {
     if (!calibrationGroupRef.current && recognitionBusyRef.current) {
@@ -762,9 +834,14 @@ function TeamBattlePage({
       return;
     }
     const next = detectionGroup === group ? null : group;
+    if (detectionGroup === null && next !== null) {
+      setHidePluginWindowsDuringCalibration(true);
+      setLayoutMessage("");
+    }
     calibrationSessionRef.current += 1;
     calibrationGroupRef.current = next;
     setDetectionGroup(next);
+    if (!next && calibrationImage) setCalibrationImage(null);
     setDetectionToast("");
     setDetectionMessage("");
     setCalibrationResults(next ? Object.fromEntries((next === "battleStart" ? BATTLE_START_IMAGE_KEYS : [...BATTLE_LIVE_IMAGE_KEYS, ...BATTLE_LIVE_HEALTH_KEYS, ...(["skill1", "skill2", "skill3", "skill4"] as const)]).map((key) => [key, { status: "pending", text: "等待测试" }])) : {});
@@ -939,15 +1016,21 @@ function TeamBattlePage({
           const minX = start.x + (isBonusToolbar ? 0 : workspace.left) - bounds.left;
           const maxX = start.x + (isBonusToolbar ? window.innerWidth : workspace.right) - bounds.right;
           const minY = start.y + workspace.top - bounds.top;
-          const maxY = start.y + workspace.bottom - bounds.bottom;
+          // 未绑定态的 team-layout 只有固定最小高度，不能拿它当可视区下边界；
+          // 用当前视口下边界换算到面板坐标系，避免面板在窗口底部上方被卡住。
+          const maxY = start.y + window.innerHeight - bounds.bottom;
           x = Math.min(Math.max(minX, x), Math.max(minX, maxX));
           y = Math.min(Math.max(minY, y), Math.max(minY, maxY));
         }
         moveRegion(regionId, { x, y });
       } else if (overlayId) {
         if (overlayId === "action") {
-          x = Math.min(Math.max(8, x), Math.max(8, window.innerWidth - panel.offsetWidth - 8));
-          y = Math.min(Math.max(8, y), Math.max(8, window.innerHeight - panel.offsetHeight));
+          const panelLeft = bounds.left + (x - start.x);
+          const panelTop = bounds.top + (y - start.y);
+          const clampedLeft = Math.min(Math.max(8, panelLeft), Math.max(8, window.innerWidth - panel.offsetWidth - 8));
+          const clampedTop = Math.min(Math.max(8, panelTop), Math.max(8, window.innerHeight - panel.offsetHeight));
+          x = start.x + (clampedLeft - bounds.left);
+          y = start.y + (clampedTop - bounds.top);
         } else {
           x = Math.max(0, x);
           y = Math.max(0, y);
@@ -965,7 +1048,7 @@ function TeamBattlePage({
       cleanupGesture?.();
       cleanupGesture = undefined;
       const path = event.composedPath();
-      if (path.some((node) => node instanceof HTMLElement && node.matches(".modal-backdrop, .trait-expanded-content, .team-buff-grid, .slot-iv-popover, .plugin-resize-edge, .number-input-control"))) return;
+      if (path.some((node) => node instanceof HTMLElement && node.matches(".modal-backdrop, .trait-expanded-content, .team-buff-grid, .team-buff-pinned, .slot-iv-popover, .plugin-resize-edge, .number-input-control"))) return;
       const panel = path.find((node): node is HTMLElement => node instanceof HTMLElement && node.matches("[data-plugin-resizable]"));
       if (!panel) return;
       if (pluginResizeEdges(panel.getBoundingClientRect(), event.clientX, event.clientY)) return;
@@ -989,7 +1072,7 @@ function TeamBattlePage({
       cleanupResize?.();
       cleanupResizeClick?.();
       const path = event.composedPath();
-      if (path.some((node) => node instanceof HTMLElement && node.matches(".modal-backdrop, .trait-expanded-content, .team-buff-grid, .slot-iv-popover, .number-input-control"))) return;
+      if (path.some((node) => node instanceof HTMLElement && node.matches(".modal-backdrop, .trait-expanded-content, .team-buff-grid, .team-buff-pinned, .slot-iv-popover, .number-input-control"))) return;
       const resizeEdge = path.find((node): node is HTMLElement => node instanceof HTMLElement && node.classList.contains("plugin-resize-edge"));
       const panel = resizeEdge?.closest<HTMLElement>("[data-plugin-resizable]")
         || path.find((node): node is HTMLElement => node instanceof HTMLElement && node.matches("[data-plugin-resizable]"));
@@ -1274,6 +1357,36 @@ function TeamBattlePage({
     setTargetHp(0);
   }
 
+  async function openCalibrationImagePicker() {
+    if (importingCalibrationImage || recognitionBusyRef.current) {
+      setDetectionToast("正在识别，请等待完成后再导入图片");
+      return;
+    }
+    setImportingCalibrationImage(true);
+    try {
+      const selected = await desktopApi.selectCalibrationImage();
+      if (!selected) return;
+      const image = await loadCalibrationImage(selected.dataUrl, selected.fileName);
+      if (targetAttached && !(await detachTargetWindow())) return;
+      setCalibrationImage(image);
+      calibrationSessionRef.current += 1;
+      calibrationGroupRef.current = "battleLive";
+      setHidePluginWindowsDuringCalibration(true);
+      setLayoutMessage("");
+      setDetectionGroup("battleLive");
+      setDetectionMessage("");
+      setCalibrationResults(Object.fromEntries(
+        [...BATTLE_LIVE_IMAGE_KEYS, ...BATTLE_LIVE_HEALTH_KEYS, ...(["skill1", "skill2", "skill3", "skill4"] as const)]
+          .map((key) => [key, { status: "pending", text: "等待测试" }]),
+      ));
+      setDetectionToast(`已导入图片校对：${selected.fileName}`);
+    } catch (err) {
+      setDetectionToast(`导入图片失败：${asError(err)}`);
+    } finally {
+      setImportingCalibrationImage(false);
+    }
+  }
+
   async function attachTargetWindow() {
     diagnostic("attach.request", { hwnd: targetHwnd, displayMode, mixedMode });
     setTargetStatus("");
@@ -1285,6 +1398,7 @@ function TeamBattlePage({
       calibrationGroupRef.current = null;
       await desktopApi.setOverlayClickThrough(false).catch(() => undefined);
       const response = await desktopApi.attachOverlayTarget(targetHwnd);
+      if (response.attached) setCalibrationImage(null);
       setTargetAttached(response.attached);
       onOverlayAttachmentChange(response.attached);
       setTargetStatus(`已绑定 ${response.hwnd}`);
@@ -1317,8 +1431,10 @@ function TeamBattlePage({
       setMixedMode(false);
       onOverlayAttachmentChange(false);
       setTargetStatus("已解除窗口绑定");
+      return true;
     } catch (err) {
       setError(asError(err));
+      return false;
     }
   }
 
@@ -1477,7 +1593,7 @@ function TeamBattlePage({
       listen("overlay-battle-power-scan", () => void recognizeSkillPowers()),
     ]).then((items) => { if (disposed) items.forEach((stop) => stop()); else stops.push(...items); }).catch((err) => setError(asError(err)));
     return () => { disposed = true; window.removeEventListener("keydown", onKeyDown, true); stops.forEach((stop) => stop()); };
-  }, [displayMode, targetAttached, detectionRegions, pets, leftSlots, rightSlots, shortcuts]);
+  }, [displayMode, recognitionSourceReady, detectionRegions, pets, leftSlots, rightSlots, shortcuts]);
 
   useEffect(() => {
     let unlisten: (() => void) | undefined;
@@ -1510,7 +1626,7 @@ function TeamBattlePage({
     const target = event.target as HTMLElement;
     if (target.closest("button, input, select, textarea, a, [role=button], .plugin-resize-edge")) return;
     // 展开浮层是面板的子节点，但在视觉上是独立层，不应触发面板拖动。
-    if (target.closest(".trait-expanded-content, .team-buff-grid")) return;
+    if (target.closest(".trait-expanded-content, .team-buff-grid, .team-buff-pinned")) return;
     if (target.closest("summary") && !target.closest(".team-region-drag-handle")) return;
     const regionClasses: Array<[TeamRegionId, string]> = [
       ["left-roster", "team-left-roster"],
@@ -1538,7 +1654,7 @@ function TeamBattlePage({
     const minX = start.x + (isBonusToolbar ? 0 : workspaceBounds.left) - regionBounds.left;
     const maxX = start.x + (isBonusToolbar ? window.innerWidth : workspaceBounds.right) - regionBounds.right;
     const minY = start.y + workspaceBounds.top - regionBounds.top;
-    const maxY = start.y + workspaceBounds.bottom - regionBounds.bottom;
+    const maxY = start.y + window.innerHeight - regionBounds.bottom;
     const move = (moveEvent: PointerEvent) => {
       const nextX = snapToGrid(start.x + moveEvent.clientX - start.pointerX);
       const nextY = snapToGrid(start.y + moveEvent.clientY - start.pointerY);
@@ -1731,7 +1847,7 @@ function TeamBattlePage({
   }
 
   const { calculate, calculateQuickSkills, calculateEnemyAttackSkills, openEnemySkillPicker, calculateWillpower, calculateRequiredPower, selectWillpowerElement, applyShortcutBuff, applyBuff } = useBattleCalculation({
-    resultRequests, setError, currentBattleSides, weather, setBattleContext, setResults, setWillpower, setRequiredPower, quickSkillRequests, teamSkillCardCount, setQuickSkillResults, setQuickCalculationActive, displayMode, enemyAttackPayloadRef, enemyAttackRequests, targetAttached, calibrationGroupRef, targetCanvas, recognizeNumericImages, cropDetection, setDetectedHealth, setEnemyAttackResults, setEnemyAttackInitialResults, enemyPickerRequests, setEnemySkillData, setEnemySkillPicker, leftAttacks, setSelectedWillpowerElement, requiredPowerRequests, targetHp, normalizeBuffOptions, leftSlots, rightSlots, leftIndex, rightIndex, setLeftSlots, setRightSlots, buffOptions, selectedBuffOption, currentBuffPayload, setBuffOptions, activeBuffSkillName,
+    resultRequests, setError, currentBattleSides, weather, setBattleContext, setResults, setWillpower, setRequiredPower, quickSkillRequests, teamSkillCardCount, setQuickSkillResults, setQuickCalculationActive, displayMode, enemyAttackPayloadRef, enemyAttackRequests, recognitionSourceReady, calibrationGroupRef, targetCanvas, recognizeNumericImages, cropDetection, setDetectedHealth, setEnemyAttackResults, setEnemyAttackInitialResults, enemyPickerRequests, setEnemySkillData, setEnemySkillPicker, leftAttacks, setSelectedWillpowerElement, requiredPowerRequests, targetHp, normalizeBuffOptions, leftSlots, rightSlots, leftIndex, rightIndex, setLeftSlots, setRightSlots, buffOptions, selectedBuffOption, currentBuffPayload, setBuffOptions, activeBuffSkillName,
   });
 
   calculateQuickSkillsRef.current = () => void calculateQuickSkills();
@@ -1860,14 +1976,14 @@ function TeamBattlePage({
     bonuses.starfall_mark_stacks > 0 ||
     bonuses.burst_triggered_effect_ids.length > 0;
 
-  const pluginUnattached = displayMode === "plugin" && !targetAttached;
+  const pluginUnattached = displayMode === "plugin" && !targetAttached && !calibrationImage;
   const pluginSkillCardCount = Math.max(DEFAULT_SKILL_CARD_COUNT, teamSkillCardCount);
   const leftPluginSkillSlots = skillCardSlots(leftSlots[leftIndex].skills, pluginSkillCardCount);
   const rightPluginSkillSlots = skillCardSlots(rightSlots[rightIndex].skills, pluginSkillCardCount);
   const [watchConfiguration, updateWatchConfiguration] = useWatchConfiguration(configs, onConfigsChanged, setError);
 return (
     <section
-      className={`battle-page ${displayMode === "plugin" ? `plugin-mode immersive-mode plugin-${pluginLayoutMode}-mode` : "normal-mode"}${calibrationActive ? " calibration-active" : ""}${pluginUnattached ? " plugin-unattached" : ""}${mixedMode ? " mixed-active" : ""}${mixedMode && toolbarOpen ? " toolbar-open" : ""}`}
+      className={`battle-page ${displayMode === "plugin" ? `plugin-mode immersive-mode plugin-${pluginLayoutMode}-mode` : "normal-mode"}${calibrationActive ? " calibration-active" : ""}${imageCalibrationActive ? " image-calibration-active" : ""}${calibrationActive && hidePluginWindowsDuringCalibration ? " calibration-plugin-windows-hidden" : ""}${pluginUnattached ? " plugin-unattached" : ""}${mixedMode ? " mixed-active" : ""}${mixedMode && toolbarOpen ? " toolbar-open" : ""}`}
       data-plugin-hidden={Object.keys(pluginVisibility).filter((key) => !pluginVisibility[key]).join(" ")}
       style={displayMode === "plugin" ? pluginDensityStyle(configs, pluginDensity) : undefined}
     >
@@ -1907,7 +2023,7 @@ return (
             <button onClick={() => void toggleMixedMode()} disabled={!targetAttached} aria-pressed={mixedMode} className={mixedMode ? "active" : ""}>
               {mixedMode ? "关闭混合" : "混合模式"}
             </button>
-            {!hasExternalIconImages ? <button type="button" className="plugin-image-warning" onClick={() => setImageHelpOpen(true)}>未检测到图像</button> : null}
+            {!hasExternalIconImages || hasMissingExternalIcons ? <button type="button" className="plugin-image-warning" onClick={() => setImageHelpOpen(true)}>{hasExternalIconImages ? "缺少部分图像" : "未检测到图像"}</button> : null}
           </> : null}
         </div>
         {displayMode === "plugin" ? <details className="team-layout-actions-more">
@@ -1934,12 +2050,16 @@ return (
             </label>
             <button className={detectionGroup === "battleStart" ? "active" : ""} onClick={() => toggleCalibration("battleStart")}>战斗开始框</button>
             <button className={detectionGroup === "battleLive" ? "active" : ""} onClick={() => toggleCalibration("battleLive")}>战斗内框</button>
+            <button onClick={() => void openCalibrationImagePicker()} disabled={importingCalibrationImage}>导入图片校对</button>
           </div>
         </details> : null}
         {targetStatus || detectionMessage ? <span>{targetStatus || detectionMessage}</span> : null}
         {layoutMessage ? <span role="status" aria-live="polite">{layoutMessage}</span> : null}
       </div>
       <div className="team-layout" style={teamLayoutStyle} onPointerDown={startTeamRegionDrag}>
+        {displayMode === "plugin" && calibrationImage ? <div className="detection-calibration-background" aria-hidden="true">
+          <img className="detection-calibration-image" src={calibrationImage.dataUrl} width={calibrationImage.width} height={calibrationImage.height} alt="" draggable={false} />
+        </div> : null}
         {displayMode === "plugin" && pluginLayoutMode === "full" && recognitionStatus ? <section className="recognition-status-panel" data-overlay-control data-plugin-resizable data-plugin-overlay-id="recognition-status" style={{ left: overlayLayout("recognition-status").x, top: overlayLayout("recognition-status").y, width: overlayLayouts["recognition-status"]?.width, height: overlayLayouts["recognition-status"]?.height, ...pluginContentStyle(overlayLayouts["recognition-status"]) }} onPointerDown={startRecognitionStatusDrag} role="status" aria-live="polite">
           <PluginResizeEdges />
           <strong>{recognitionStatus.label}</strong>
@@ -1953,13 +2073,20 @@ return (
         {displayMode === "plugin" && detectionToast ? <div className="detection-toast" role="status">{detectionToast}</div> : null}
         {calibrationActive ? <section className="calibration-results" data-overlay-control aria-live="polite">
           <header><strong>{detectionGroup === "battleStart" ? "战斗开始校对" : "战斗内校对"}</strong><button onClick={() => toggleCalibration(detectionGroup!)}>退出校对</button></header>
+          <div className="calibration-popup-actions">
+            <button className={hidePluginWindowsDuringCalibration ? "active" : ""} aria-pressed={hidePluginWindowsDuringCalibration} onClick={() => setHidePluginWindowsDuringCalibration((current) => !current)}>屏蔽其他窗口</button>
+            <button className={detectionGroup === "battleLive" ? "active" : ""} aria-pressed={detectionGroup === "battleLive"} onClick={() => { if (detectionGroup !== "battleLive") toggleCalibration("battleLive"); }}>战斗内框</button>
+            <button className={detectionGroup === "battleStart" ? "active" : ""} aria-pressed={detectionGroup === "battleStart"} onClick={() => { if (detectionGroup !== "battleStart") toggleCalibration("battleStart"); }}>战斗开始框</button>
+            <button onClick={() => void saveCurrentLayout()}>保存布局</button>
+          </div>
+          {layoutMessage ? <p className="calibration-layout-message" role="status">{layoutMessage}</p> : null}
           <p>{detectionGroup === "battleStart" ? `${shortcuts["battle-start"] || "未绑定"} 测试精灵框` : `${shortcuts["battle-live"] || "未绑定"} 测试精灵和血量 · ${shortcuts["skill-powers"] || "未绑定"} 测试技能威力`}</p>
           <p>成功 {Object.values(calibrationResults).filter((item) => item.status === "success").length}/{Object.keys(calibrationResults).length} · 失败 {Object.values(calibrationResults).filter((item) => item.status === "failure").length}</p>
           <div className="calibration-result-grid">
             {Object.entries(calibrationResults).map(([key, item]) => <div key={key} className={`calibration-result ${item.status}`}><strong>{detectionLabel(key)}</strong><span>{item.status === "failure" ? `失败：${item.text}` : item.text}</span></div>)}
           </div>
         </section> : null}
-        {displayMode === "plugin" ? <div className={`detection-calibration ${detectionGroup || "hidden"}`} data-overlay-control>
+        {displayMode === "plugin" ? <div className={`detection-calibration ${detectionGroup || "hidden"}${calibrationImage ? " imported-image" : ""}`} data-overlay-control>
           {[...BATTLE_START_IMAGE_KEYS, ...BATTLE_LIVE_IMAGE_KEYS, ...BATTLE_LIVE_NUMBER_KEYS].map((key) => {
             const region = detectionRegions[key];
             const visible = (detectionGroup === "battleStart" && BATTLE_START_IMAGE_KEYS.includes(key as typeof BATTLE_START_IMAGE_KEYS[number])) || (detectionGroup === "battleLive" && !BATTLE_START_IMAGE_KEYS.includes(key as typeof BATTLE_START_IMAGE_KEYS[number]));
@@ -2005,8 +2132,8 @@ return (
             </button>
           ))}
         </section> : null}
-        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <TeamBuffPanel className="team-left-buff" title={displayMode === "plugin" ? "buff" : "己方 buff"} expanded={displayMode === "plugin" ? openPopover.left === "buff" : undefined} onExpandedChange={(next) => togglePopover("left", "buff", next)} onMove={(delta) => moveRegion("left-buff", { x: regionPositions["left-buff"].x + delta.x, y: regionPositions["left-buff"].y + delta.y })} value={leftSlots[leftIndex]} onChange={(partial) => patchSlot("left", leftIndex, partial)} /> : null}
-        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <TeamBuffPanel className="team-right-buff" title={displayMode === "plugin" ? "buff" : "敌方 buff"} expanded={displayMode === "plugin" ? openPopover.right === "buff" : undefined} onExpandedChange={(next) => togglePopover("right", "buff", next)} onMove={(delta) => moveRegion("right-buff", { x: regionPositions["right-buff"].x + delta.x, y: regionPositions["right-buff"].y + delta.y })} value={rightSlots[rightIndex]} onChange={(partial) => patchSlot("right", rightIndex, partial)} /> : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <TeamBuffPanel className="team-left-buff" title={displayMode === "plugin" ? "buff" : "己方 buff"} expanded={displayMode === "plugin" ? openPopover.left === "buff" : undefined} onExpandedChange={(next) => togglePopover("left", "buff", next)} onMove={(delta) => moveRegion("left-buff", { x: regionPositions["left-buff"].x + delta.x, y: regionPositions["left-buff"].y + delta.y })} value={leftSlots[leftIndex]} onChange={(partial) => patchSlot("left", leftIndex, partial)} pinnedFields={savedPinnedBuffFields(configs)} /> : null}
+        {displayMode !== "plugin" || pluginLayoutMode === "full" ? <TeamBuffPanel className="team-right-buff" title={displayMode === "plugin" ? "buff" : "敌方 buff"} expanded={displayMode === "plugin" ? openPopover.right === "buff" : undefined} onExpandedChange={(next) => togglePopover("right", "buff", next)} onMove={(delta) => moveRegion("right-buff", { x: regionPositions["right-buff"].x + delta.x, y: regionPositions["right-buff"].y + delta.y })} value={rightSlots[rightIndex]} onChange={(partial) => patchSlot("right", rightIndex, partial)} pinnedFields={savedPinnedBuffFields(configs)} /> : null}
         {displayMode === "plugin" ? pluginLayoutMode === "full" ? <>
           {Array.from({ length: pluginSkillCardCount }, (_, skillIndex) => (
             <TeamSkillCards key={`left-skill-${skillIndex}`} panelState={panelState(Boolean(leftPluginSkillSlots[skillIndex]))} pluginMode className={`team-left-skill-${skillIndex}`} title={`技能 ${skillIndex + 1}`} cardCount={pluginSkillCardCount} onlyIndex={skillIndex} floating layout={overlayLayout(`left-skill-${skillIndex}`)} onLayoutChange={(partial) => updateOverlayLayout(`left-skill-${skillIndex}`, partial, false)} value={leftSlots[leftIndex]} elements={elements} configs={configs} onConfigsChanged={onConfigsChanged} onApplySkill={leftAttacks ? (skill) => void applyBuff(skill) : undefined} quickResult={leftAttacks ? quickSkillResults?.find((item) => item.skillName === leftPluginSkillSlots[skillIndex]) || null : null} onChange={(partial) => patchSlot("left", leftIndex, partial)} />
@@ -2159,9 +2286,15 @@ return (
         >
           <section className="team-code-modal plugin-image-help-modal" role="dialog" aria-modal="true" aria-labelledby="plugin-image-help-title">
             <header>
-              <h2 id="plugin-image-help-title">未检测到本机有图像</h2>
+              <h2 id="plugin-image-help-title">{hasExternalIconImages ? "缺少部分图像" : "未检测到本机有图像"}</h2>
               <button type="button" className="compact-button" autoFocus onClick={() => setImageHelpOpen(false)}>关闭</button>
             </header>
+            <div className="plugin-image-stats">
+              {externalIconStats.map((item) => <div key={item.group} className={`plugin-image-stats-row${item.missing ? " missing" : ""}`}>
+                <span>{item.label}</span>
+                <span>已有 {item.actual} / 期望 {item.expected}{item.missing ? `（缺少 ${item.expected - item.actual}）` : ""}</span>
+              </div>)}
+            </div>
             <p>可以去 <button type="button" className="plugin-image-help-link" onClick={() => void openUrl(IMAGE_HELP_URL)}>操作指南</button> 查看如何获取图像</p>
           </section>
         </div>,

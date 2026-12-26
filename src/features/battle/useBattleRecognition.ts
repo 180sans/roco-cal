@@ -11,6 +11,13 @@ import { blankUnit } from "../../domain/unitState";
 import { asError } from "../../shared/errors";
 import { skillCardSlots } from "../../components/picker/skillPresentation";
 
+export type ImportedCalibrationImage = {
+  dataUrl: string;
+  width: number;
+  height: number;
+  source: HTMLImageElement;
+};
+
 type BattleRecognitionDependencies = {
   shortcuts?: PluginShortcutBindings;
   pets: Pet[];
@@ -23,7 +30,8 @@ type BattleRecognitionDependencies = {
   sameFamily: (first: Pet, second: Pet) => boolean;
   detectionRoiRefs: React.RefObject<Record<string, HTMLButtonElement | null>>;
   ocrTestMode: boolean;
-  targetAttached: boolean;
+  recognitionSourceReady: boolean;
+  calibrationImage: ImportedCalibrationImage | null;
   setDetectionToast: React.Dispatch<React.SetStateAction<string>>;
   recognitionBusyRef: React.RefObject<boolean>;
   calibrationSessionRef: React.RefObject<number>;
@@ -49,7 +57,7 @@ type BattleRecognitionDependencies = {
 // Recreate the original render closures; state, effects and refs remain in the page.
 function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
   const shortcuts = dependencies.shortcuts || savedPluginShortcuts({});
-  const { pets, setLeftSlots, setRightSlots, setLeftIndex, setRightIndex, leftSlots, rightSlots, sameFamily, detectionRoiRefs, ocrTestMode, targetAttached, setDetectionToast, recognitionBusyRef, calibrationSessionRef, setCalibrationResults, cropDetection, setDetectionMessage, calibrationGroupRef, setRecognitionStatus, setDetectedHealth, setDetectedSkillPowers, displayMode, traitAlignmentSnapshotRef, setError, currentBattleSides, weather, patchSlot, leftIndex, teamSkillCardCount, leftAttacks, rightIndex } = dependencies;
+  const { pets, setLeftSlots, setRightSlots, setLeftIndex, setRightIndex, leftSlots, rightSlots, sameFamily, detectionRoiRefs, ocrTestMode, recognitionSourceReady, calibrationImage, setDetectionToast, recognitionBusyRef, calibrationSessionRef, setCalibrationResults, cropDetection, setDetectionMessage, calibrationGroupRef, setRecognitionStatus, setDetectedHealth, setDetectedSkillPowers, displayMode, traitAlignmentSnapshotRef, setError, currentBattleSides, weather, patchSlot, leftIndex, teamSkillCardCount, leftAttacks, rightIndex } = dependencies;
 
   function petForRecognition(label: string) {
     const normalized = label.trim();
@@ -121,6 +129,31 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
       if (!bounds || window.innerWidth <= 0 || window.innerHeight <= 0) return [];
       return [{ key, x: bounds.left / window.innerWidth, y: bounds.top / window.innerHeight, right: bounds.right / window.innerWidth, bottom: bounds.bottom / window.innerHeight }];
     });
+
+    if (calibrationImage) {
+      const source = calibrationImage.source;
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("无法创建图片裁剪画布");
+      const croppedRegions: Record<string, string> = {};
+      for (const region of regions) {
+        const left = Math.max(0, region.x * source.naturalWidth);
+        const top = Math.max(0, region.y * source.naturalHeight);
+        const right = Math.min(source.naturalWidth, region.right * source.naturalWidth);
+        const bottom = Math.min(source.naturalHeight, region.bottom * source.naturalHeight);
+        const width = Math.max(1, Math.round(right - left));
+        const height = Math.max(1, Math.round(bottom - top));
+        canvas.width = width;
+        canvas.height = height;
+        context.clearRect(0, 0, width, height);
+        context.drawImage(source, left, top, right - left, bottom - top, 0, 0, width, height);
+        croppedRegions[region.key] = canvas.toDataURL("image/png");
+      }
+      const payloadChars = Object.values(croppedRegions).reduce((total, value) => total + value.length, 0);
+      logRecognitionTiming(`imported image ROI crop ${(performance.now() - captureStarted).toFixed(1)} ms; ${regions.length} regions; ${payloadChars} data URL chars`);
+      return { regions: croppedRegions };
+    }
+
     const captured = await desktopApi.captureOverlayTarget({
       regions,
       viewportWidth: window.innerWidth,
@@ -149,7 +182,7 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
   }
 
   async function testCalibration(kind: DetectionGroup | "powers") {
-    if (!targetAttached) { setDetectionToast("请先绑定目标窗口"); return; }
+    if (!recognitionSourceReady) { setDetectionToast("请先绑定目标窗口或导入校对图片"); return; }
     if (recognitionBusyRef.current) return;
     recognitionBusyRef.current = true;
     const session = calibrationSessionRef.current;
@@ -171,7 +204,7 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
         tasks.push({ keys: imageKeys, run: async () => {
           const images = imageKeys.map((key) => ({ key, imageDataUrl: cropDetection(capture, key) }));
           const [, result] = await Promise.all([
-            kind === "battleStart" ? saveOcrDebugImages("battle-start", images) : Promise.resolve(),
+            saveOcrDebugImages(kind === "battleStart" ? "battle-start" : "battle-live-pets", images),
             invokeRecognitionTimed(() => desktopApi.classifyImageSamples({ images }), "calibration classifier"),
           ]);
           imageKeys.forEach((key, index) => {
@@ -220,7 +253,7 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
       return;
     }
     const notifyDetection = (message: string) => { setDetectionMessage(message); setDetectionToast(message); };
-    if (!targetAttached) { notifyDetection("请先绑定目标窗口"); return; }
+    if (!recognitionSourceReady) { notifyDetection("请先绑定目标窗口或导入校对图片"); return; }
     if (recognitionBusyRef.current) return;
     recognitionBusyRef.current = true;
     const updateStatus = (label: string, detail: string, progress: string) => {
@@ -285,7 +318,7 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
       return;
     }
     const notifyDetection = (message: string) => { setDetectionMessage(message); setDetectionToast(message); };
-    if (!targetAttached) { notifyDetection("请先绑定目标窗口"); return; }
+    if (!recognitionSourceReady) { notifyDetection("请先绑定目标窗口或导入校对图片"); return; }
     if (recognitionBusyRef.current) return;
     recognitionBusyRef.current = true;
     const recognitionStarted = performance.now();
@@ -311,7 +344,7 @@ function useBattleRecognition(dependencies: BattleRecognitionDependencies) {
     if (displayMode !== "plugin") return;
     const notify = (message: string) => { setDetectionMessage(message); setDetectionToast(message); };
     if (calibrationGroupRef.current) { notify(`请先退出识别框校对，再使用校对特性（${shortcuts["trait-align"] || "未绑定"}）`); return; }
-    if (!targetAttached) { notify("请先绑定目标窗口"); return; }
+    if (!recognitionSourceReady) { notify("请先绑定目标窗口或导入校对图片"); return; }
     if (recognitionBusyRef.current) { notify("正在识别，请等待完成后再进行特性对齐"); return; }
     const snapshot = traitAlignmentSnapshotRef.current;
     const recognitionStarted = performance.now();

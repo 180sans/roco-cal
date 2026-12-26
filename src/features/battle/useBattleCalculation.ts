@@ -30,7 +30,7 @@ type BattleCalculationDependencies = {
   displayMode: "normal" | "plugin";
   enemyAttackPayloadRef: React.RefObject<EnemyAttackPayload | null>;
   enemyAttackRequests: RequestScope;
-  targetAttached: boolean;
+  recognitionSourceReady: boolean;
   calibrationGroupRef: React.RefObject<DetectionGroup | null>;
   targetCanvas: () => Promise<TargetCapture>;
   recognizeNumericImages: (images: { key: string; imageDataUrl: string; mode: NumericOcrMode }[]) => Promise<{ items: { text: string }[] }>;
@@ -61,7 +61,7 @@ type BattleCalculationDependencies = {
 
 // Keep the original render closures; the page owns state, effects and request scopes.
 export function useBattleCalculation(dependencies: BattleCalculationDependencies) {
-  const { resultRequests, setError, currentBattleSides, weather, setBattleContext, setResults, setWillpower, setRequiredPower, quickSkillRequests, teamSkillCardCount, setQuickSkillResults, setQuickCalculationActive, displayMode, enemyAttackPayloadRef, enemyAttackRequests, targetAttached, calibrationGroupRef, targetCanvas, recognizeNumericImages, cropDetection, setDetectedHealth, setEnemyAttackResults, setEnemyAttackInitialResults, enemyPickerRequests, setEnemySkillData, setEnemySkillPicker, leftAttacks, setSelectedWillpowerElement, requiredPowerRequests, targetHp, normalizeBuffOptions, leftSlots, rightSlots, leftIndex, rightIndex, setLeftSlots, setRightSlots, buffOptions, selectedBuffOption, currentBuffPayload, setBuffOptions, activeBuffSkillName } = dependencies;
+  const { resultRequests, setError, currentBattleSides, weather, setBattleContext, setResults, setWillpower, setRequiredPower, quickSkillRequests, teamSkillCardCount, setQuickSkillResults, setQuickCalculationActive, displayMode, enemyAttackPayloadRef, enemyAttackRequests, recognitionSourceReady, calibrationGroupRef, targetCanvas, recognizeNumericImages, cropDetection, setDetectedHealth, setEnemyAttackResults, setEnemyAttackInitialResults, enemyPickerRequests, setEnemySkillData, setEnemySkillPicker, leftAttacks, setSelectedWillpowerElement, requiredPowerRequests, targetHp, normalizeBuffOptions, leftSlots, rightSlots, leftIndex, rightIndex, setLeftSlots, setRightSlots, buffOptions, selectedBuffOption, currentBuffPayload, setBuffOptions, activeBuffSkillName } = dependencies;
 
   async function calculate(skillName?: string) {
     const request = resultRequests.start();
@@ -128,7 +128,7 @@ export function useBattleCalculation(dependencies: BattleCalculationDependencies
     const pending: { health: ReturnType<typeof parseEnemyAttackHealth>; published: EnemyAttackSkillResponse | null } = { health: null, published: null };
     // OCR and damage trials start together. Late/failed OCR never blocks the result.
     void (async () => {
-      if (!targetAttached || calibrationGroupRef.current) return;
+      if (!recognitionSourceReady || calibrationGroupRef.current) return;
       const capture = await targetCanvas();
       const response = await recognizeNumericImages([
         { key: "selfHealth", imageDataUrl: cropDetection(capture, "selfHealth"), mode: "self_health" },

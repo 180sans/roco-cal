@@ -12,6 +12,7 @@ import { WEATHER_OPTIONS } from "./domain/constants";
 import { type UiTokenValues, uiTokenStyleFromValues, uiTokenStyle } from "./features/settings/uiTokens";
 import { asError } from "./shared/errors";
 import { normalizePetIconName, MegaPetIconContext } from "./components/common/EntityLabel";
+import { UpdateNoteText } from "./components/common/UpdateNoteText";
 import { TeamBattlePage } from "./features/battle/TeamBattlePage";
 import { PresetManagerPage } from "./features/presets/PresetManagerPage";
 import { InterfaceSettingsPage } from "./features/settings/InterfaceSettingsPage";
@@ -321,9 +322,9 @@ function App() {
           {!checkingForUpdate && latestRelease && !availableUpdate && !updateError ? <p className="update-current-status">当前已是最新版本。</p> : null}
           {latestRelease ? <p className="update-download-url"><strong>下载地址</strong><span>{updateDownloadUrl || "latest.json 未提供 Windows 更新包地址。"}</span></p> : null}
           {updateNotes.length ? (
-            <div className="update-notes"><ul>{updateNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>
+            <div className="update-notes"><ul>{updateNotes.map((note, index) => <li key={index}><UpdateNoteText text={note} /></li>)}</ul></div>
           ) : availableUpdate?.body?.trim() ? (
-            <div className="update-notes">{availableUpdate.body.trim()}</div>
+            <div className="update-notes"><UpdateNoteText text={availableUpdate.body.trim()} /></div>
           ) : checkingForUpdate ? null : (
             <div className="update-notes">本次更新暂无说明。</div>
           )}
@@ -352,14 +353,14 @@ function App() {
           <p className="update-version">当前运行版本 v{appVersion || "…"}</p>
           <section className="version-history-section version-history-current">
             <h3>当前版本更新内容</h3>
-            {currentVersionHistory ? <ul>{currentVersionHistory.notes.map((note, index) => <li key={index}>{note}</li>)}</ul> : <p>当前版本暂无更新说明。</p>}
+            {currentVersionHistory ? <ul>{currentVersionHistory.notes.map((note, index) => <li key={index}><UpdateNoteText text={note} /></li>)}</ul> : <p>当前版本暂无更新说明。</p>}
           </section>
           <section className="version-history-section">
             <h3>历史版本</h3>
             {historicalVersionHistory.length ? <div className="version-history-list">
               {historicalVersionHistory.map((entry) => <article className="version-history-entry" key={entry.version}>
                 <h4>v{entry.version}</h4>
-                <ul>{entry.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>
+                <ul>{entry.notes.map((note, index) => <li key={index}><UpdateNoteText text={note} /></li>)}</ul>
               </article>)}
             </div> : <p>暂无历史版本记录。</p>}
           </section>
