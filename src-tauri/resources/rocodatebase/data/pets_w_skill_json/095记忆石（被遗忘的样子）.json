@@ -1,0 +1,223 @@
+{
+  "id": "095",
+  "name": "记忆石（被遗忘的样子）",
+  "other_name": [],
+  "elements": [
+    "地",
+    "毒"
+  ],
+  "种族资质": 604,
+  "hp": 120,
+  "atk": 97,
+  "mag": 110,
+  "def": 132,
+  "res": 70,
+  "spd": 75,
+  "特性": "不移",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "095记忆石（被遗忘的样子）"
+    ],
+    "prev": [],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "落石",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "毒针",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "泥巴喷射",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.7"
+    },
+    {
+      "skill_name": "跺地",
+      "unlock_condition": "（默认）Lv.9"
+    },
+    {
+      "skill_name": "力量增效",
+      "unlock_condition": "（默认）Lv.13"
+    },
+    {
+      "skill_name": "疫病吐息",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "陨石",
+      "unlock_condition": "（默认）Lv.22"
+    },
+    {
+      "skill_name": "鸩毒",
+      "unlock_condition": "（默认）Lv.26"
+    },
+    {
+      "skill_name": "毒沼",
+      "unlock_condition": "（默认）Lv.32"
+    },
+    {
+      "skill_name": "投毒",
+      "unlock_condition": "（默认）Lv.34"
+    },
+    {
+      "skill_name": "泥浆铠甲",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "岩脉崩毁",
+      "unlock_condition": "（默认）Lv.49"
+    },
+    {
+      "skill_name": "地震",
+      "unlock_condition": "（默认）Lv.50"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "偷袭",
+      "unlock_condition": "[技能石]偷袭"
+    },
+    {
+      "skill_name": "扫尾",
+      "unlock_condition": "[技能石]扫尾"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "追打",
+      "unlock_condition": "[技能石]追打"
+    },
+    {
+      "skill_name": "地刺",
+      "unlock_condition": "[技能石]地刺"
+    },
+    {
+      "skill_name": "热砂",
+      "unlock_condition": "[技能石]热砂"
+    },
+    {
+      "skill_name": "震击",
+      "unlock_condition": "[技能石]震击"
+    },
+    {
+      "skill_name": "毒誓",
+      "unlock_condition": "[技能石]毒誓"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "[技能石]毒孢子"
+    },
+    {
+      "skill_name": "毒囊",
+      "unlock_condition": "[技能石]毒囊"
+    },
+    {
+      "skill_name": "错乱",
+      "unlock_condition": "[技能石]错乱"
+    },
+    {
+      "skill_name": "仰望夜空",
+      "unlock_condition": "[技能石]仰望夜空"
+    },
+    {
+      "skill_name": "幻象",
+      "unlock_condition": "[技能石]幻象"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "掠影",
+      "unlock_condition": "[技能石]掠影"
+    },
+    {
+      "skill_name": "猛烈撞击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "荆棘爪",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰冲锋",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "泡沫",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冰爪",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "球状闪电",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "溃烂触碰",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "噬心",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "缠丝劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "碰爪",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "灵媒",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "恶能量",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

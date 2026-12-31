@@ -221,6 +221,10 @@
     {
       "skill_name": "嗜痛",
       "unlock_condition": "[技能石]嗜痛"
+    },
+    {
+      "skill_name": "追债",
+      "unlock_condition": "[技能石]追债"
     }
   ]
 }

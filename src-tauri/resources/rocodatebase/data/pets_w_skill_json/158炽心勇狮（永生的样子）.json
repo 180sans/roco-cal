@@ -1,0 +1,211 @@
+{
+  "id": "158",
+  "name": "炽心勇狮（永生的样子）",
+  "other_name": [],
+  "elements": [
+    "火",
+    "毒"
+  ],
+  "种族资质": 626,
+  "hp": 131,
+  "atk": 69,
+  "mag": 138,
+  "def": 83,
+  "res": 125,
+  "spd": 80,
+  "特性": "圣火骑士",
+  "evolution": {
+    "stage": 3,
+    "chain": [
+      "156小勇狮（永生的样子）",
+      "157炽焰狮（永生的样子）",
+      "158炽心勇狮（永生的样子）"
+    ],
+    "prev": [
+      "157炽焰狮（永生的样子）"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "高温回火",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "腐蚀酸液",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "持续高温",
+      "unlock_condition": "（默认）Lv.12"
+    },
+    {
+      "skill_name": "魔法增效",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "淬火",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "炎打",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "不可接触",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "以毒攻毒",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "怒火",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "感染病",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "毒液渗透",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "阻断",
+      "unlock_condition": "[技能石]阻断"
+    },
+    {
+      "skill_name": "有效预防",
+      "unlock_condition": "[技能石]有效预防"
+    },
+    {
+      "skill_name": "炙热波动",
+      "unlock_condition": "[技能石]炙热波动"
+    },
+    {
+      "skill_name": "引燃",
+      "unlock_condition": "[技能石]引燃"
+    },
+    {
+      "skill_name": "燃尽",
+      "unlock_condition": "[技能石]燃尽"
+    },
+    {
+      "skill_name": "复燃",
+      "unlock_condition": "[技能石]复燃"
+    },
+    {
+      "skill_name": "鸩毒",
+      "unlock_condition": "[技能石]鸩毒"
+    },
+    {
+      "skill_name": "阳火增辉",
+      "unlock_condition": "[技能石]阳火增辉"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "[技能石]瘴气喷射"
+    },
+    {
+      "skill_name": "过敏原",
+      "unlock_condition": "[技能石]过敏原"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "[技能石]贪婪"
+    },
+    {
+      "skill_name": "黑手",
+      "unlock_condition": "[技能石]黑手"
+    },
+    {
+      "skill_name": "虚假破产",
+      "unlock_condition": "[技能石]虚假破产"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰箭",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "水泡盾",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "跺地",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "雪替身",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "溃烂触碰",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "碰爪",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "报复",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "等价交换",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

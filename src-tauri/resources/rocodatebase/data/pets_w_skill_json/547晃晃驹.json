@@ -1,0 +1,225 @@
+{
+  "id": "547",
+  "name": "晃晃驹",
+  "other_name": [],
+  "elements": [
+    "普通"
+  ],
+  "种族资质": 510,
+  "hp": 90,
+  "atk": 84,
+  "mag": 84,
+  "def": 84,
+  "res": 84,
+  "spd": 84,
+  "特性": "童心",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "547晃晃驹",
+      "548不倒奇驹"
+    ],
+    "prev": [],
+    "next": [
+      "548不倒奇驹"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "魔法增效",
+      "unlock_condition": "（默认）Lv.6"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.9"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "（默认）Lv.14"
+    },
+    {
+      "skill_name": "力量增效",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "埋伏",
+      "unlock_condition": "（默认）Lv.22"
+    },
+    {
+      "skill_name": "耀眼",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "践踏",
+      "unlock_condition": "（默认）Lv.33"
+    },
+    {
+      "skill_name": "同频",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "摇晃",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "精神扰乱",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "连续爪击",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "偷袭",
+      "unlock_condition": "[技能石]偷袭"
+    },
+    {
+      "skill_name": "追打",
+      "unlock_condition": "[技能石]追打"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "主轴",
+      "unlock_condition": "[技能石]主轴"
+    },
+    {
+      "skill_name": "蒸汽进行曲",
+      "unlock_condition": "[技能石]蒸汽进行曲"
+    },
+    {
+      "skill_name": "铁蒺藜",
+      "unlock_condition": "[技能石]铁蒺藜"
+    },
+    {
+      "skill_name": "热砂",
+      "unlock_condition": "[技能石]热砂"
+    },
+    {
+      "skill_name": "泥浆铠甲",
+      "unlock_condition": "[技能石]泥浆铠甲"
+    },
+    {
+      "skill_name": "鸣沙陷阱",
+      "unlock_condition": "[技能石]鸣沙陷阱"
+    },
+    {
+      "skill_name": "量子涨落",
+      "unlock_condition": "[技能石]量子涨落"
+    },
+    {
+      "skill_name": "错乱",
+      "unlock_condition": "[技能石]错乱"
+    },
+    {
+      "skill_name": "星轨裂变",
+      "unlock_condition": "[技能石]星轨裂变"
+    },
+    {
+      "skill_name": "养分回流",
+      "unlock_condition": "[技能石]养分回流"
+    },
+    {
+      "skill_name": "孢子爆散",
+      "unlock_condition": "[技能石]孢子爆散"
+    },
+    {
+      "skill_name": "刺藤",
+      "unlock_condition": "[技能石]刺藤"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "引燃",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "肥皂泡",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冷风",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "溃烂触碰",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "噬心",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "缠丝劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "幻象",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "恶能量",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

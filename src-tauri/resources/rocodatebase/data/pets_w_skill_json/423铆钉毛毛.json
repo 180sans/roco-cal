@@ -208,6 +208,10 @@
     {
       "skill_name": "野火",
       "unlock_condition": "[技能石]野火"
+    },
+    {
+      "skill_name": "泡泡糖",
+      "unlock_condition": "[技能石]泡泡糖"
     }
   ]
 }

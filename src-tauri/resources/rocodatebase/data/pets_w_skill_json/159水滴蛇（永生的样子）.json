@@ -1,0 +1,227 @@
+{
+  "id": "159",
+  "name": "水滴蛇（永生的样子）",
+  "other_name": [],
+  "elements": [
+    "水",
+    "毒"
+  ],
+  "种族资质": 377,
+  "hp": 53,
+  "atk": 61,
+  "mag": 57,
+  "def": 64,
+  "res": 64,
+  "spd": 78,
+  "特性": "思维之盾",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "159水滴蛇（永生的样子）",
+      "160水蛇锁（永生的样子）",
+      "161游蛇魔使（永生的样子）"
+    ],
+    "prev": [],
+    "next": [
+      "160水蛇锁（永生的样子）"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "水弹",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "毒针",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "潮涌",
+      "unlock_condition": "（默认）Lv.12"
+    },
+    {
+      "skill_name": "腐蚀酸液",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "润泽",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "洗礼",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "毒沼",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "水幕冲击",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "剧毒",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "疫病吐息",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "打湿",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "投毒",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "水波术",
+      "unlock_condition": "（默认）Lv.50"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "泡沫幻影",
+      "unlock_condition": "[技能石]泡沫幻影"
+    },
+    {
+      "skill_name": "晒太阳",
+      "unlock_condition": "[技能石]晒太阳"
+    },
+    {
+      "skill_name": "盐水浴",
+      "unlock_condition": "[技能石]盐水浴"
+    },
+    {
+      "skill_name": "水泡盾",
+      "unlock_condition": "[技能石]水泡盾"
+    },
+    {
+      "skill_name": "离岸流",
+      "unlock_condition": "[技能石]离岸流"
+    },
+    {
+      "skill_name": "续杯",
+      "unlock_condition": "[技能石]续杯"
+    },
+    {
+      "skill_name": "气泡",
+      "unlock_condition": "[技能石]气泡"
+    },
+    {
+      "skill_name": "毒雾",
+      "unlock_condition": "[技能石]毒雾"
+    },
+    {
+      "skill_name": "过敏原",
+      "unlock_condition": "[技能石]过敏原"
+    },
+    {
+      "skill_name": "溶解",
+      "unlock_condition": "[技能石]溶解"
+    },
+    {
+      "skill_name": "幻象",
+      "unlock_condition": "[技能石]幻象"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "降灵",
+      "unlock_condition": "[技能石]降灵"
+    },
+    {
+      "skill_name": "天旋地转",
+      "unlock_condition": "[技能石]天旋地转"
+    },
+    {
+      "skill_name": "报复",
+      "unlock_condition": "[技能石]报复"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "徒长",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "引燃",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "水弹枪",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "折线冲击",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "泥浆铠甲",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "麻痹",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "假寐",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "超维投射",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

@@ -338,5 +338,33 @@
     "skill_power": null,
     "cost": 1,
     "effect": "normal"
+  },
+  {
+    "name": "测不准原理",
+    "element": "幻",
+    "type": "状态",
+    "description": "自己获得随机3层威力、连击数或能耗增益。",
+    "skill_power": null,
+    "cost": 2,
+    "effect": "normal"
+  },
+  {
+    "name": "挠场",
+    "element": "幻",
+    "type": "物攻",
+    "description": "造成物伤，2连击。",
+    "skill_power": 55,
+    "cost": 4,
+    "combo": 2,
+    "effect": "normal"
+  },
+  {
+    "name": "占星术",
+    "element": "幻",
+    "type": "魔攻",
+    "description": "造成魔伤，本技能的能耗和威力会随机变化。",
+    "skill_power": null,
+    "cost": 0,
+    "effect": "normal"
   }
 ]

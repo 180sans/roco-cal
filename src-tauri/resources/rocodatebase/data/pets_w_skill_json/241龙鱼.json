@@ -230,6 +230,10 @@
     {
       "skill_name": "隼鳞",
       "unlock_condition": "[技能石]隼鳞"
+    },
+    {
+      "skill_name": "龙之传承",
+      "unlock_condition": "[技能石]龙之传承"
     }
   ]
 }

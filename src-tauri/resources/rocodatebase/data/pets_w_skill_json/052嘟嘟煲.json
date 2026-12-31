@@ -208,6 +208,10 @@
     {
       "skill_name": "溶解",
       "unlock_condition": "[技能石]溶解"
+    },
+    {
+      "skill_name": "坏死",
+      "unlock_condition": "[技能石]坏死"
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "特性": {
+    "名称": "共鸣拟态",
+    "效果": "双方每使用1种不同的共鸣魔法，自己获得80%减伤，持续1回合。（场下触发时可储存）",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "resonance_magic",
+          "context": {
+            "subject": "all_team",
+            "timing": "current"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": false,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "damage_reduction",
+              "value": 0.8
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "触发类，受到伤害-80%（持续1回合，场下触发可储存）"
+}

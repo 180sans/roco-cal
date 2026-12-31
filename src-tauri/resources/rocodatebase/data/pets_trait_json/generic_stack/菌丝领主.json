@@ -1,0 +1,34 @@
+{
+  "特性": {
+    "名称": "菌丝领主",
+    "效果": "在场时，双方每因光合印记回复1能量，自己获得魔攻+30%",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "photosynthesis_mark_energy_recovery",
+          "context": {
+            "subject": "all",
+            "timing": "current"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": false,
+            "hint": "双方因光合印记累计回复的能量点数"
+          },
+          "effects": [
+            {
+              "kind": "stat_buff",
+              "target": "self",
+              "values_per_stack": {
+                "mag": 0.3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "一层代表魔攻+30%"
+}

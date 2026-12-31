@@ -238,6 +238,10 @@
     {
       "skill_name": "碎银",
       "unlock_condition": "[技能石]碎银"
+    },
+    {
+      "skill_name": "投石",
+      "unlock_condition": "[技能石]投石"
     }
   ]
 }

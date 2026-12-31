@@ -229,6 +229,10 @@
     {
       "skill_name": "回旋踢",
       "unlock_condition": "48级时习得"
+    },
+    {
+      "skill_name": "下劈",
+      "unlock_condition": "[技能石]下劈"
     }
   ]
 }

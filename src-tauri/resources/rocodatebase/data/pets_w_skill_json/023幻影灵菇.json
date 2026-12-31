@@ -234,6 +234,14 @@
     {
       "skill_name": "养分回流",
       "unlock_condition": "[技能石]养分回流"
+    },
+    {
+      "skill_name": "怨灵",
+      "unlock_condition": "[技能石]怨灵"
+    },
+    {
+      "skill_name": "自体传播",
+      "unlock_condition": "[技能石]自体传播"
     }
   ]
 }

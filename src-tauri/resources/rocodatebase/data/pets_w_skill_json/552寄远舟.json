@@ -1,0 +1,205 @@
+{
+  "id": "552",
+  "name": "寄远舟",
+  "other_name": [],
+  "elements": [
+    "幽"
+  ],
+  "种族资质": 597,
+  "hp": 109,
+  "atk": 44,
+  "mag": 117,
+  "def": 98,
+  "res": 124,
+  "spd": 105,
+  "特性": "致：未来",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "551风信舟",
+      "552寄远舟"
+    ],
+    "prev": [
+      "551风信舟"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "鬼火",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.4"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（默认）Lv.7"
+    },
+    {
+      "skill_name": "魔镜",
+      "unlock_condition": "（默认）Lv.12"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "灵光",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "回收",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "墓地鬼火",
+      "unlock_condition": "（默认）Lv.34"
+    },
+    {
+      "skill_name": "虚化",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "午夜噪音",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "未竟之念",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "离魂术",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "魔法增效",
+      "unlock_condition": "[技能石]魔法增效"
+    },
+    {
+      "skill_name": "报复",
+      "unlock_condition": "[技能石]报复"
+    },
+    {
+      "skill_name": "灵媒",
+      "unlock_condition": "[技能石]灵媒"
+    },
+    {
+      "skill_name": "快速移动",
+      "unlock_condition": "[技能石]快速移动"
+    },
+    {
+      "skill_name": "幽灵爆发",
+      "unlock_condition": "[技能石]幽灵爆发"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "[技能石]瘴气喷射"
+    },
+    {
+      "skill_name": "剧毒",
+      "unlock_condition": "[技能石]剧毒"
+    },
+    {
+      "skill_name": "降灵",
+      "unlock_condition": "[技能石]降灵"
+    },
+    {
+      "skill_name": "星痕",
+      "unlock_condition": "[技能石]星痕"
+    },
+    {
+      "skill_name": "仰望夜空",
+      "unlock_condition": "[技能石]仰望夜空"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "角击",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

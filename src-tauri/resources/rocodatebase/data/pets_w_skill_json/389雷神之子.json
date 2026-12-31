@@ -205,6 +205,10 @@
     {
       "skill_name": "双联脉冲",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "感应起电",
+      "unlock_condition": "[技能石]感应起电"
     }
   ]
 }

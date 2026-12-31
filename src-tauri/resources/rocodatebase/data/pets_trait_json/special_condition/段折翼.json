@@ -1,0 +1,35 @@
+{
+  "特性": {
+    "名称": "段折翼",
+    "效果": "若本回合后于敌方行动，下次行动速度+155。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "slower_than_enemy",
+          "context": {
+            "subject": "self",
+            "timing": "default"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": false,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "stat_buff",
+              "target": "self",
+              "values": {
+                "spd": 155
+              },
+              "value_type": "flat"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "触发类，触发后速度+155"
+}

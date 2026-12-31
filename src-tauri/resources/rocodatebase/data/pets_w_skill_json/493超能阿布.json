@@ -24,5 +24,10 @@
     ],
     "next": []
   },
-  "skills": []
+  "skills": [
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "[技能石]全力撞击"
+    }
+  ]
 }

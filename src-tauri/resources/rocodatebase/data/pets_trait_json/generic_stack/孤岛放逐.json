@@ -1,0 +1,32 @@
+{
+  "特性": {
+    "名称": "孤岛放逐",
+    "效果": "行动时，敌方每失去1能量（相较于10点），自己技能威力+10%。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "enemy_lost_energy_count",
+          "context": {
+            "subject": "enemy",
+            "timing": "current"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": false,
+            "hint": "敌方相对10点已失去的能量",
+            "max": 10
+          },
+          "effects": [
+            {
+              "kind": "power_multiplier",
+              "value_per_stack": 0.1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "一层代表敌方相对10点失去1能量，技能威力+10%"
+}

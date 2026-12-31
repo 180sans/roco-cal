@@ -223,7 +223,8 @@
     },
     {
       "skill_name": "先发制人",
-      "unlock_condition": "[技能石]先发制人"
+      "unlock_condition": "[技能石]先发制人",
+      "forbiddance": true
     },
     {
       "skill_name": "触底强击",
@@ -260,6 +261,14 @@
     {
       "skill_name": "碎银",
       "unlock_condition": "[技能石]碎银"
+    },
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "[技能石]全力撞击"
+    },
+    {
+      "skill_name": "合劲",
+      "unlock_condition": "[技能石]合劲"
     }
   ]
 }

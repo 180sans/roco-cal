@@ -26,5 +26,11 @@
       "084花魁蜂后"
     ],
     "next": []
-  }
+  },
+  "skills": [
+    {
+      "skill_name": "群飞",
+      "unlock_condition": "[技能石]群飞"
+    }
+  ]
 }

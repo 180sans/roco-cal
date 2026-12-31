@@ -290,7 +290,7 @@
     "name": "蒸汽进行曲",
     "element": "机械",
     "type": "状态",
-    "description": "选择：自己获得速度+60或物攻+90%。",
+    "description": "选择：自己获得速度+90或物攻+90%。",
     "skill_power": null,
     "cost": 1,
     "buff_options": [
@@ -305,12 +305,12 @@
         ]
       },
       {
-        "label": "自己速度 +60",
+        "label": "自己速度 +90",
         "effects": [
           {
             "target": "self",
             "field": "speed_buff",
-            "value": 60
+            "value": 90
           }
         ]
       }
@@ -364,6 +364,25 @@
     "description": "造成物伤，位于1号位时，先手+1。传动1。",
     "skill_power": 85,
     "cost": 3,
+    "effect": "normal"
+  },
+  {
+    "name": "追踪弹",
+    "element": "机械",
+    "type": "物攻",
+    "description": "对敌方精灵造成物理伤害。",
+    "skill_power": 100,
+    "cost": 3,
+    "effect": "no"
+  },
+  {
+    "name": "力场护盾",
+    "element": "机械",
+    "type": "防御",
+    "description": "减伤60%，应对攻击：下回合获得减伤60%，防御技能额外冷却1回合。",
+    "skill_power": null,
+    "cost": 2,
+    "damage_reduction": "60%",
     "effect": "normal"
   }
 ]

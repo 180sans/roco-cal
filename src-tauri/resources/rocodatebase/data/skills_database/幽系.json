@@ -86,7 +86,7 @@
     "element": "幽",
     "type": "魔攻",
     "skill_power": 25,
-    "description": "造成魔伤，3连击，若敌方本回合替换精灵，本次技能连击数翻倍。",
+    "description": "造成魔伤，3连击，若敌方本回合先手更换精灵，本次技能连击数翻倍。",
     "combo": 3,
     "triggered": {
       "mode": "enemy_switch_in_this_turn",
@@ -177,7 +177,7 @@
     "element": "幽",
     "type": "状态",
     "skill_power": null,
-    "description": "自己获得魔攻+90%，若敌方本回合替换精灵，自己获得速度+70。",
+    "description": "自己获得魔攻+90%，若敌方本回合先手更换精灵，自己获得速度+70。",
     "buff_options": [
       {
         "label": "自己魔攻 +90%",
@@ -269,7 +269,7 @@
     "name": "回收",
     "element": "幽",
     "type": "魔攻",
-    "description": "造成魔伤，若敌方本回合更换精灵，敌方失去4能量。",
+    "description": "造成魔伤，若敌方本回合先手更换精灵，敌方失去4能量。",
     "skill_power": 80,
     "cost": 3,
     "effect": "normal"
@@ -320,7 +320,7 @@
     "name": "地缚灵",
     "element": "幽",
     "type": "状态",
-    "description": "敌方获得双防-70%，若敌方本回合更换精灵，敌方额外获得速度-50。",
+    "description": "敌方获得双防-70%，若敌方本回合先手更换精灵，敌方额外获得速度-50。",
     "skill_power": null,
     "cost": 2,
     "buff_options": [
@@ -360,6 +360,60 @@
         ]
       }
     ],
+    "effect": "normal"
+  },
+  {
+    "name": "墓地鬼火",
+    "element": "幽",
+    "type": "状态",
+    "description": "自己获得魔攻+140%，行动时敌方每有1能量，获得的魔攻-10%。",
+    "skill_power": null,
+    "cost": 2,
+    "buff_options": [
+      {
+        "label": "自己魔攻 +140%",
+        "effects": [
+          {
+            "target": "self",
+            "field": "mag_atk_buff",
+            "value": 140
+          }
+        ]
+      }
+    ],
+    "effect": "normal"
+  },
+  {
+    "name": "未竟之念",
+    "element": "幽",
+    "type": "魔攻",
+    "description": "造成魔伤，行动时若敌方能量低于5，本次技能威力+50。",
+    "skill_power": 80,
+    "cost": 3,
+    "triggered": {
+      "skill_power_plus": "50"
+    },
+    "effect": "normal"
+  },
+  {
+    "name": "魂飞魄散",
+    "element": "幽",
+    "type": "魔攻",
+    "description": "造成魔伤，散射：威力-20。",
+    "skill_power": 95,
+    "cost": 3,
+    "triggered": {
+      "skill_power_plus": "-20"
+    },
+    "effect": "normal"
+  },
+  {
+    "name": "怨灵",
+    "element": "幽",
+    "type": "物攻",
+    "description": "造成物伤，本技能能耗为敌方能量-3。",
+    "skill_power": 120,
+    "cost": 0,
     "effect": "normal"
   }
 ]

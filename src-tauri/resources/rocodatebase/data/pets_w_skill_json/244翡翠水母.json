@@ -206,6 +206,10 @@
     {
       "skill_name": "恋恋不舍",
       "unlock_condition": "[技能石]恋恋不舍"
+    },
+    {
+      "skill_name": "绝情蛊",
+      "unlock_condition": "[技能石]绝情蛊"
     }
   ]
 }

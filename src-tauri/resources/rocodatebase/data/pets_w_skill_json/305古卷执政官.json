@@ -41,7 +41,8 @@
     },
     {
       "skill_name": "先发制人",
-      "unlock_condition": "（默认）Lv.12"
+      "unlock_condition": "（默认）Lv.12",
+      "forbiddance": true
     },
     {
       "skill_name": "许愿星",
@@ -242,6 +243,10 @@
     {
       "skill_name": "友谊满溢",
       "unlock_condition": "[技能石]友谊满溢"
+    },
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "[技能石]全力撞击"
     }
   ]
 }

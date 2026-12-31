@@ -6,13 +6,13 @@
     "翼",
     "冰"
   ],
-  "种族资质": 363,
+  "种族资质": 368,
   "hp": 50,
-  "atk": 57,
-  "mag": 55,
-  "def": 55,
-  "res": 56,
-  "spd": 46,
+  "atk": 59,
+  "mag": 60,
+  "def": 62,
+  "res": 68,
+  "spd": 69,
   "特性": "冷光源",
   "evolution": {
     "stage": 1,
@@ -226,6 +226,10 @@
     {
       "skill_name": "严霜",
       "unlock_condition": "[技能石]严霜"
+    },
+    {
+      "skill_name": "风寒",
+      "unlock_condition": "[技能石]风寒"
     }
   ]
 }

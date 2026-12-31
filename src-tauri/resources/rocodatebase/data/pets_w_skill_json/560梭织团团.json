@@ -1,0 +1,206 @@
+{
+  "id": "560",
+  "name": "梭织团团",
+  "other_name": [],
+  "elements": [
+    "萌"
+  ],
+  "种族资质": 562,
+  "hp": 121,
+  "atk": 110,
+  "mag": 45,
+  "def": 98,
+  "res": 68,
+  "spd": 120,
+  "特性": "团毛球",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "559毛线虫",
+      "560梭织团团",
+      "561针织哼哼"
+    ],
+    "prev": [
+      "559毛线虫"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "鞭打",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "（默认）Lv.11"
+    },
+    {
+      "skill_name": "月光合奏",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "耍赖",
+      "unlock_condition": "（默认）Lv.23"
+    },
+    {
+      "skill_name": "拆礼物",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "赤子之心",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "超级糖果",
+      "unlock_condition": "（默认）Lv.33"
+    },
+    {
+      "skill_name": "砂糖弹球",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "毛线团",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "加油",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "偷袭",
+      "unlock_condition": "[技能石]偷袭"
+    },
+    {
+      "skill_name": "先发制人",
+      "unlock_condition": "[技能石]先发制人"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "嗜痛",
+      "unlock_condition": "[技能石]嗜痛"
+    },
+    {
+      "skill_name": "加固",
+      "unlock_condition": "[技能石]加固"
+    },
+    {
+      "skill_name": "爆米花爆破",
+      "unlock_condition": "[技能石]爆米花爆破"
+    },
+    {
+      "skill_name": "反弹",
+      "unlock_condition": "[技能石]反弹"
+    },
+    {
+      "skill_name": "委屈",
+      "unlock_condition": "[技能石]委屈"
+    },
+    {
+      "skill_name": "溶解",
+      "unlock_condition": "[技能石]溶解"
+    },
+    {
+      "skill_name": "毒沼",
+      "unlock_condition": "[技能石]毒沼"
+    },
+    {
+      "skill_name": "虫击",
+      "unlock_condition": "[技能石]虫击"
+    },
+    {
+      "skill_name": "尾后针",
+      "unlock_condition": "[技能石]尾后针"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "缠丝劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽翼庇护",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "诋毁",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

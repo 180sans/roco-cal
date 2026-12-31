@@ -1,0 +1,205 @@
+{
+  "id": "555",
+  "name": "爱米鼠",
+  "other_name": [],
+  "elements": [
+    "火"
+  ],
+  "种族资质": 500,
+  "hp": 87,
+  "atk": 97,
+  "mag": 36,
+  "def": 102,
+  "res": 86,
+  "spd": 92,
+  "特性": "膨化",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "555爱米鼠",
+      "556爆米栗鼠"
+    ],
+    "prev": [],
+    "next": [
+      "556爆米栗鼠"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "火苗",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "热身运动",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "吹火",
+      "unlock_condition": "（默认）Lv.11"
+    },
+    {
+      "skill_name": "充分燃烧",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "焚尽",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "火龙卷",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "灼伤",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "有效预防",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "热失控",
+      "unlock_condition": "（默认）Lv.44"
+    },
+    {
+      "skill_name": "野火",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "天旋地转",
+      "unlock_condition": "[技能石]天旋地转"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "嗜痛",
+      "unlock_condition": "[技能石]嗜痛"
+    },
+    {
+      "skill_name": "引燃",
+      "unlock_condition": "[技能石]引燃"
+    },
+    {
+      "skill_name": "暖阳",
+      "unlock_condition": "[技能石]暖阳"
+    },
+    {
+      "skill_name": "暖气",
+      "unlock_condition": "[技能石]暖气"
+    },
+    {
+      "skill_name": "刺盾",
+      "unlock_condition": "[技能石]刺盾"
+    },
+    {
+      "skill_name": "钧势",
+      "unlock_condition": "[技能石]钧势"
+    },
+    {
+      "skill_name": "跺地",
+      "unlock_condition": "[技能石]跺地"
+    },
+    {
+      "skill_name": "斩断",
+      "unlock_condition": "[技能石]斩断"
+    },
+    {
+      "skill_name": "防御反击",
+      "unlock_condition": "[技能石]防御反击"
+    },
+    {
+      "skill_name": "提气",
+      "unlock_condition": "[技能石]提气"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

@@ -216,6 +216,14 @@
     {
       "skill_name": "绞轮",
       "unlock_condition": "[技能石]绞轮"
+    },
+    {
+      "skill_name": "力场护盾",
+      "unlock_condition": "[技能石]力场护盾"
+    },
+    {
+      "skill_name": "投石",
+      "unlock_condition": "[技能石]投石"
     }
   ]
 }

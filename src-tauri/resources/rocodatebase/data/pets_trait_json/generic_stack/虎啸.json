@@ -1,0 +1,51 @@
+{
+  "特性": {
+    "名称": "虎啸",
+    "效果": "攻击后会额外造成1次冰系物理伤害，威力为敌方携带技能能耗的6倍。自己携带技能威力-30%。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "skills_total_cost",
+          "context": {
+            "subject": "enemy",
+            "timing": "carried"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": false,
+            "hint": "敌方携带技能总能耗"
+          },
+          "effects": [
+            {
+              "kind": "power_bonus",
+              "value_per_stack": 6
+            }
+          ]
+        },
+        {
+          "mode": "self_skill_power",
+          "context": {
+            "subject": "self",
+            "timing": "default"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": true,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "power_multiplier",
+              "value": -0.3
+            }
+          ],
+          "passive": true
+        }
+      ]
+    }
+  },
+  "note": "一层代表额外伤害威力+6；被动，携带技能威力-30%"
+}

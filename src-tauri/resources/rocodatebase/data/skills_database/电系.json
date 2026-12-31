@@ -351,5 +351,14 @@
     "skill_power": null,
     "cost": 0,
     "effect": "normal"
+  },
+  {
+    "name": "感应起电",
+    "element": "电",
+    "type": "魔攻",
+    "description": "造成魔伤，迸发：敌方获得1层引电",
+    "skill_power": 75,
+    "cost": 2,
+    "effect": "normal"
   }
 ]

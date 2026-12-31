@@ -1,0 +1,35 @@
+{
+  "特性": {
+    "名称": "交叉步法",
+    "效果": "使用2个不同的本系技能后，获得速度永久+50。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "use_two_different_owner_element_skills",
+          "context": {
+            "subject": "self",
+            "timing": "after"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": true,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "stat_buff",
+              "target": "self",
+              "values": {
+                "spd": 50
+              },
+              "value_type": "flat"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "触发类，触发后速度永久+50"
+}

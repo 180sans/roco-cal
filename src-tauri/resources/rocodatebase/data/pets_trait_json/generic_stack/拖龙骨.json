@@ -1,0 +1,32 @@
+{
+  "特性": {
+    "名称": "拖龙骨",
+    "效果": "行动时，自己每有1能量，技能威力+10%（最多+100%）。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "energy_count",
+          "context": {
+            "subject": "self",
+            "timing": "current"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": false,
+            "hint": "当前能量值（最多10点）",
+            "max": 10
+          },
+          "effects": [
+            {
+              "kind": "power_multiplier",
+              "value_per_stack": 0.1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "一层代表技能威力+10%（最多+100%）"
+}

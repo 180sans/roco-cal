@@ -25,5 +25,11 @@
       "031叮叮恶魔"
     ],
     "next": []
-  }
+  },
+  "skills": [
+    {
+      "skill_name": "御风",
+      "unlock_condition": "[技能石]御风"
+    }
+  ]
 }

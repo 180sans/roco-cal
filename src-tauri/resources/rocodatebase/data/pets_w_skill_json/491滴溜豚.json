@@ -221,6 +221,14 @@
     {
       "skill_name": "超维投射",
       "unlock_condition": "（血脉）幻系血脉"
+    },
+    {
+      "skill_name": "占星术",
+      "unlock_condition": "[技能石]占星术"
+    },
+    {
+      "skill_name": "测不准原理",
+      "unlock_condition": "[技能石]测不准原理"
     }
   ]
 }

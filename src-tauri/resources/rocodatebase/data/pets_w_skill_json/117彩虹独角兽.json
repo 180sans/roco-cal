@@ -24,5 +24,11 @@
       "117白金独角兽"
     ],
     "next": []
-  }
+  },
+  "skills": [
+    {
+      "skill_name": "扫描",
+      "unlock_condition": "[技能石]扫描"
+    }
+  ]
 }

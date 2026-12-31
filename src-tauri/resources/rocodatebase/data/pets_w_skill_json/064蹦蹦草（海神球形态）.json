@@ -253,6 +253,10 @@
     {
       "skill_name": "投毒",
       "unlock_condition": "[技能石]投毒"
+    },
+    {
+      "skill_name": "破溃",
+      "unlock_condition": "[技能石]破溃"
     }
   ]
 }

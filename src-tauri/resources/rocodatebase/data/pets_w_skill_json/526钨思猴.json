@@ -1,0 +1,206 @@
+{
+  "id": "526",
+  "name": "钨思猴",
+  "other_name": [],
+  "elements": [
+    "光",
+    "电"
+  ],
+  "种族资质": 439,
+  "hp": 72,
+  "atk": 34,
+  "mag": 91,
+  "def": 68,
+  "res": 94,
+  "spd": 80,
+  "特性": "灵光一闪",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "526钨思猴",
+      "527狐光大师"
+    ],
+    "prev": [],
+    "next": [
+      "527狐光大师"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "电流",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "脉冲光线",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.4"
+    },
+    {
+      "skill_name": "重启",
+      "unlock_condition": "（默认）Lv.7"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.14"
+    },
+    {
+      "skill_name": "漫反射",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "引雷",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "色散",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "感光",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "天光",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "镜像反射",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "感应起电",
+      "unlock_condition": "（默认）Lv.44"
+    },
+    {
+      "skill_name": "过载回路",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "吹散",
+      "unlock_condition": "[技能石]吹散"
+    },
+    {
+      "skill_name": "光球",
+      "unlock_condition": "[技能石]光球"
+    },
+    {
+      "skill_name": "高能脉冲",
+      "unlock_condition": "[技能石]高能脉冲"
+    },
+    {
+      "skill_name": "双联脉冲",
+      "unlock_condition": "[技能石]双联脉冲"
+    },
+    {
+      "skill_name": "感电",
+      "unlock_condition": "[技能石]感电"
+    },
+    {
+      "skill_name": "超导加速",
+      "unlock_condition": "[技能石]超导加速"
+    },
+    {
+      "skill_name": "超导",
+      "unlock_condition": "[技能石]超导"
+    },
+    {
+      "skill_name": "麻痹",
+      "unlock_condition": "[技能石]麻痹"
+    },
+    {
+      "skill_name": "拟寄生",
+      "unlock_condition": "[技能石]拟寄生"
+    },
+    {
+      "skill_name": "虫蛊",
+      "unlock_condition": "[技能石]虫蛊"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "虹光冲击",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

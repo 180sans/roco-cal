@@ -221,6 +221,10 @@
     {
       "skill_name": "不可接触",
       "unlock_condition": "[技能石]不可接触"
+    },
+    {
+      "skill_name": "蜷缩",
+      "unlock_condition": "[技能石]蜷缩"
     }
   ]
 }

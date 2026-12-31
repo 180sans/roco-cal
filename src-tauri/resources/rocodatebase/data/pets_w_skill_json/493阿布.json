@@ -39,7 +39,8 @@
     },
     {
       "skill_name": "先发制人",
-      "unlock_condition": "（默认）Lv.7"
+      "unlock_condition": "（默认）Lv.7",
+      "forbiddance": true
     },
     {
       "skill_name": "龙之爪牙",
@@ -206,6 +207,10 @@
     {
       "skill_name": "圣龙狂斩",
       "unlock_condition": "需要：阿布"
+    },
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "[技能石]全力撞击"
     }
   ]
 }

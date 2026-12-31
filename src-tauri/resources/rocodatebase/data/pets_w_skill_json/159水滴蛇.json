@@ -234,6 +234,10 @@
     {
       "skill_name": "续杯",
       "unlock_condition": "[技能石]续杯"
+    },
+    {
+      "skill_name": "跳水",
+      "unlock_condition": "[技能石]跳水"
     }
   ]
 }

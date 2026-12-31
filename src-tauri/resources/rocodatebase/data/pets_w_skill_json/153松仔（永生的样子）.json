@@ -1,0 +1,207 @@
+{
+  "id": "153",
+  "name": "松仔（永生的样子）",
+  "other_name": [],
+  "elements": [
+    "草",
+    "毒"
+  ],
+  "种族资质": 379,
+  "hp": 70,
+  "atk": 76,
+  "mag": 31,
+  "def": 78,
+  "res": 61,
+  "spd": 63,
+  "特性": "野性感官",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "153松仔（永生的样子）",
+      "154松叶羊（永生的样子）",
+      "155针叶巡林（永生的样子）"
+    ],
+    "prev": [],
+    "next": [
+      "154松叶羊（永生的样子）"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "种皮爆裂",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "毒针",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "刺藤",
+      "unlock_condition": "（默认）Lv.12"
+    },
+    {
+      "skill_name": "热身运动",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "连续毒针",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "藤绞",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "毒沼",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "根吸收",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "针刺射击",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "落井下毒",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "顶端优势",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "疫病吐息",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "能量刃",
+      "unlock_condition": "[技能石]能量刃"
+    },
+    {
+      "skill_name": "快速移动",
+      "unlock_condition": "[技能石]快速移动"
+    },
+    {
+      "skill_name": "抽枝",
+      "unlock_condition": "[技能石]抽枝"
+    },
+    {
+      "skill_name": "孢子爆散",
+      "unlock_condition": "[技能石]孢子爆散"
+    },
+    {
+      "skill_name": "投毒",
+      "unlock_condition": "[技能石]投毒"
+    },
+    {
+      "skill_name": "毒囊",
+      "unlock_condition": "[技能石]毒囊"
+    },
+    {
+      "skill_name": "毒誓",
+      "unlock_condition": "[技能石]毒誓"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "[技能石]毒孢子"
+    },
+    {
+      "skill_name": "落石",
+      "unlock_condition": "[技能石]落石"
+    },
+    {
+      "skill_name": "地刺",
+      "unlock_condition": "[技能石]地刺"
+    },
+    {
+      "skill_name": "惊吓盒子",
+      "unlock_condition": "[技能石]惊吓盒子"
+    },
+    {
+      "skill_name": "小型打劫",
+      "unlock_condition": "[技能石]小型打劫"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰冲锋",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "泡沫",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "折线冲击",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "跺地",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冷风",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "球状闪电",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "溃烂触碰",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "噬心",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "幻象",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "恶能量",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

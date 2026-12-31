@@ -1,0 +1,215 @@
+{
+  "id": "542",
+  "name": "幻晶龙炎",
+  "other_name": [],
+  "elements": [
+    "萌",
+    "龙"
+  ],
+  "种族资质": 613,
+  "hp": 145,
+  "atk": 40,
+  "mag": 130,
+  "def": 123,
+  "res": 125,
+  "spd": 50,
+  "特性": "诞生时的记忆",
+  "evolution": {
+    "stage": 3,
+    "chain": [
+      "540红顶剑龙",
+      "541赤顶翼龙",
+      "542幻晶龙炎"
+    ],
+    "prev": [
+      "541赤顶翼龙"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "绵里藏针",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "示弱",
+      "unlock_condition": "（默认）Lv.11"
+    },
+    {
+      "skill_name": "撒娇",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "怨力打击",
+      "unlock_condition": "（默认）Lv.23"
+    },
+    {
+      "skill_name": "破罐破摔",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "短休",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "龙息环爆",
+      "unlock_condition": "（默认）Lv.33"
+    },
+    {
+      "skill_name": "可爱",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "龙之传承",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（默认）Lv.43"
+    },
+    {
+      "skill_name": "转圈圈",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "筑梦",
+      "unlock_condition": "[技能石]筑梦"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "魔法增效",
+      "unlock_condition": "[技能石]魔法增效"
+    },
+    {
+      "skill_name": "阻断",
+      "unlock_condition": "[技能石]阻断"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "生日蛋糕",
+      "unlock_condition": "[技能石]生日蛋糕"
+    },
+    {
+      "skill_name": "击鼓传花",
+      "unlock_condition": "[技能石]击鼓传花"
+    },
+    {
+      "skill_name": "赤子之心",
+      "unlock_condition": "[技能石]赤子之心"
+    },
+    {
+      "skill_name": "龙吟",
+      "unlock_condition": "[技能石]龙吟"
+    },
+    {
+      "skill_name": "龙守望",
+      "unlock_condition": "[技能石]龙守望"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "[技能石]火爪"
+    },
+    {
+      "skill_name": "流火",
+      "unlock_condition": "[技能石]流火"
+    },
+    {
+      "skill_name": "光球",
+      "unlock_condition": "[技能石]光球"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰冲锋",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "肥皂泡",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冷风",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "角击",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "假寐",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "飞吻",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "黑手",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    },
+    {
+      "skill_name": "梦回童年",
+      "unlock_condition": "需要：幻晶龙炎"
+    }
+  ]
+}

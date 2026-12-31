@@ -208,6 +208,10 @@
     {
       "skill_name": "掉包",
       "unlock_condition": "[技能石]掉包"
+    },
+    {
+      "skill_name": "复利",
+      "unlock_condition": "[技能石]复利"
     }
   ]
 }

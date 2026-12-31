@@ -1,0 +1,205 @@
+{
+  "id": "543",
+  "name": "削削猬",
+  "other_name": [],
+  "elements": [
+    "普通"
+  ],
+  "种族资质": 445,
+  "hp": 94,
+  "atk": 94,
+  "mag": 33,
+  "def": 82,
+  "res": 62,
+  "spd": 80,
+  "特性": "魔法彩铅",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "543削削猬",
+      "544彩尖猬"
+    ],
+    "prev": [],
+    "next": [
+      "544彩尖猬"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "力量增效",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "先发制人",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "锐利眼神",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "耀眼",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "画地为牢",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "穿膛",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "蜷缩",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "热身运动",
+      "unlock_condition": "（默认）Lv.43"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "扫尾",
+      "unlock_condition": "[技能石]扫尾"
+    },
+    {
+      "skill_name": "重击",
+      "unlock_condition": "[技能石]重击"
+    },
+    {
+      "skill_name": "以重制重",
+      "unlock_condition": "[技能石]以重制重"
+    },
+    {
+      "skill_name": "地刺",
+      "unlock_condition": "[技能石]地刺"
+    },
+    {
+      "skill_name": "震击",
+      "unlock_condition": "[技能石]震击"
+    },
+    {
+      "skill_name": "不动如山",
+      "unlock_condition": "[技能石]不动如山"
+    },
+    {
+      "skill_name": "粒子对撞",
+      "unlock_condition": "[技能石]粒子对撞"
+    },
+    {
+      "skill_name": "星轨裂变",
+      "unlock_condition": "[技能石]星轨裂变"
+    },
+    {
+      "skill_name": "叠加态",
+      "unlock_condition": "[技能石]叠加态"
+    },
+    {
+      "skill_name": "恶能量",
+      "unlock_condition": "[技能石]恶能量"
+    },
+    {
+      "skill_name": "诋毁",
+      "unlock_condition": "[技能石]诋毁"
+    },
+    {
+      "skill_name": "伪造账单",
+      "unlock_condition": "[技能石]伪造账单"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽翼庇护",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

@@ -213,6 +213,10 @@
     {
       "skill_name": "星火",
       "unlock_condition": "[技能石]星火"
+    },
+    {
+      "skill_name": "热失控",
+      "unlock_condition": "[技能石]热失控"
     }
   ]
 }

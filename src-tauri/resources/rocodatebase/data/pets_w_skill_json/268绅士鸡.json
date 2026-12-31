@@ -242,6 +242,18 @@
     {
       "skill_name": "持续高温",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "摇晃",
+      "unlock_condition": "[技能石]摇晃"
+    },
+    {
+      "skill_name": "敬礼",
+      "unlock_condition": "[技能石]敬礼"
+    },
+    {
+      "skill_name": "玫瑰斩",
+      "unlock_condition": "[技能石]玫瑰斩"
     }
   ]
 }

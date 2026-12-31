@@ -1,0 +1,214 @@
+{
+  "id": "539",
+  "name": "厉毒鸩兽",
+  "other_name": [],
+  "elements": [
+    "毒"
+  ],
+  "种族资质": 605,
+  "hp": 135,
+  "atk": 57,
+  "mag": 118,
+  "def": 75,
+  "res": 125,
+  "spd": 95,
+  "特性": "饮鸩止渴",
+  "evolution": {
+    "stage": 3,
+    "chain": [
+      "537堇楹苞",
+      "538蔓羽兽",
+      "539厉毒鸩兽"
+    ],
+    "prev": [
+      "538蔓羽兽"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "毒泡泡",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.6"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（默认）Lv.9"
+    },
+    {
+      "skill_name": "腐蚀酸液",
+      "unlock_condition": "（默认）Lv.13"
+    },
+    {
+      "skill_name": "魔法增效",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "疫病吐息",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "绝情蛊",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "过敏原",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "毒液渗透",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "花香瘴",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "追打",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "鸩毒",
+      "unlock_condition": "[技能石]鸩毒"
+    },
+    {
+      "skill_name": "剧毒",
+      "unlock_condition": "[技能石]剧毒"
+    },
+    {
+      "skill_name": "重金属粉尘",
+      "unlock_condition": "[技能石]重金属粉尘"
+    },
+    {
+      "skill_name": "坏死",
+      "unlock_condition": "[技能石]坏死"
+    },
+    {
+      "skill_name": "肥皂泡",
+      "unlock_condition": "[技能石]肥皂泡"
+    },
+    {
+      "skill_name": "水花四溅",
+      "unlock_condition": "[技能石]水花四溅"
+    },
+    {
+      "skill_name": "回旋风暴",
+      "unlock_condition": "[技能石]回旋风暴"
+    },
+    {
+      "skill_name": "飞箭",
+      "unlock_condition": "[技能石]飞箭"
+    },
+    {
+      "skill_name": "惊鸿一瞥",
+      "unlock_condition": "[技能石]惊鸿一瞥"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "灵光",
+      "unlock_condition": "[技能石]灵光"
+    },
+    {
+      "skill_name": "飞羽",
+      "unlock_condition": "[技能石]飞羽"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "水弹枪",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒沼",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "尾后针",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    },
+    {
+      "skill_name": "万毒鸩羽",
+      "unlock_condition": "需要：厉毒鸩兽"
+    }
+  ]
+}

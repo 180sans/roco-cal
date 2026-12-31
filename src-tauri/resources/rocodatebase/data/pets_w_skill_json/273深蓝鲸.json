@@ -16,10 +16,13 @@
   "evolution": {
     "stage": 1,
     "chain": [
-      "273深蓝鲸"
+      "273深蓝鲸",
+      "273领海至尊"
     ],
     "prev": [],
-    "next": []
+    "next": [
+      "273领海至尊"
+    ]
   },
   "skills": [
     {
@@ -212,6 +215,10 @@
     },
     {
       "skill_name": "洗礼",
+      "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "水光冲击",
       "unlock_condition": "技能石"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "特性": {
     "名称": "指挥家",
-    "效果": "应对成功后，永久获得双攻+30%。",
+    "效果": "应对成功后，永久获得双攻+40%。",
     "battle_effect": {
       "affects_battle": true,
       "effect_groups": [
@@ -22,8 +22,8 @@
               "kind": "stat_buff",
               "target": "self",
               "values_per_stack": {
-                "atk": 0.3,
-                "mag": 0.3
+                "atk": 0.4,
+                "mag": 0.4
               }
             }
           ]
@@ -31,5 +31,5 @@
       ]
     }
   },
-  "note": "一层代表双攻+30%"
+  "note": "一层代表双攻+40%"
 }

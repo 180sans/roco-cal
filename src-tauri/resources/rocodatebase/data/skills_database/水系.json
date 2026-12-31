@@ -356,5 +356,14 @@
     "skill_power": 115,
     "cost": 4,
     "effect": "normal"
+  },
+  {
+    "name": "跳水",
+    "element": "水",
+    "type": "魔攻",
+    "description": "造成魔伤，每次使用其他水系技能后，本技能能耗永久-1。",
+    "skill_power": 90,
+    "cost": 4,
+    "effect": "normal"
   }
 ]

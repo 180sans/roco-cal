@@ -1,0 +1,210 @@
+{
+  "id": "549",
+  "name": "弹珠猪",
+  "other_name": [],
+  "elements": [
+    "光",
+    "萌"
+  ],
+  "种族资质": 525,
+  "hp": 103,
+  "atk": 90,
+  "mag": 93,
+  "def": 75,
+  "res": 100,
+  "spd": 64,
+  "特性": "弹溜溜",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "549弹珠猪",
+      "550七珠猪"
+    ],
+    "prev": [],
+    "next": [
+      "550七珠猪"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "鞭打",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "脉冲光线",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.6"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "示弱",
+      "unlock_condition": "（默认）Lv.16"
+    },
+    {
+      "skill_name": "闪光",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（默认）Lv.24"
+    },
+    {
+      "skill_name": "光球",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "玻璃珠",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（默认）Lv.33"
+    },
+    {
+      "skill_name": "蹦跶",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "巴掌",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "晒太阳",
+      "unlock_condition": "[技能石]晒太阳"
+    },
+    {
+      "skill_name": "吹散",
+      "unlock_condition": "[技能石]吹散"
+    },
+    {
+      "skill_name": "赤子之心",
+      "unlock_condition": "[技能石]赤子之心"
+    },
+    {
+      "skill_name": "反弹",
+      "unlock_condition": "[技能石]反弹"
+    },
+    {
+      "skill_name": "委屈",
+      "unlock_condition": "[技能石]委屈"
+    },
+    {
+      "skill_name": "吓退",
+      "unlock_condition": "[技能石]吓退"
+    },
+    {
+      "skill_name": "毛线团",
+      "unlock_condition": "[技能石]毛线团"
+    },
+    {
+      "skill_name": "镜像反射",
+      "unlock_condition": "[技能石]镜像反射"
+    },
+    {
+      "skill_name": "色散",
+      "unlock_condition": "[技能石]色散"
+    },
+    {
+      "skill_name": "透镜实验",
+      "unlock_condition": "[技能石]透镜实验"
+    },
+    {
+      "skill_name": "地刺",
+      "unlock_condition": "[技能石]地刺"
+    },
+    {
+      "skill_name": "热砂",
+      "unlock_condition": "[技能石]热砂"
+    },
+    {
+      "skill_name": "硬化",
+      "unlock_condition": "[技能石]硬化"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "折线冲击",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "角击",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "碰爪",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

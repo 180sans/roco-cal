@@ -1,0 +1,205 @@
+{
+  "id": "563",
+  "name": "蜜糖砂翁",
+  "other_name": [],
+  "elements": [
+    "虫"
+  ],
+  "种族资质": 495,
+  "hp": 98,
+  "atk": 32,
+  "mag": 102,
+  "def": 84,
+  "res": 104,
+  "spd": 75,
+  "特性": "甜味信息素",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "562小糖罐",
+      "563蜜糖砂翁"
+    ],
+    "prev": [
+      "562小糖罐"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "虫网",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "虫刺",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.2"
+    },
+    {
+      "skill_name": "虫鸣",
+      "unlock_condition": "（默认）Lv.9"
+    },
+    {
+      "skill_name": "虫茧",
+      "unlock_condition": "（默认）Lv.13"
+    },
+    {
+      "skill_name": "拟寄生",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "假寐",
+      "unlock_condition": "（默认）Lv.23"
+    },
+    {
+      "skill_name": "嗅迹",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "（默认）Lv.34"
+    },
+    {
+      "skill_name": "虫蛊",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "结网",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "虫结阵",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "友谊满溢",
+      "unlock_condition": "[技能石]友谊满溢"
+    },
+    {
+      "skill_name": "虫群智慧",
+      "unlock_condition": "[技能石]虫群智慧"
+    },
+    {
+      "skill_name": "吹散",
+      "unlock_condition": "[技能石]吹散"
+    },
+    {
+      "skill_name": "吓退",
+      "unlock_condition": "[技能石]吓退"
+    },
+    {
+      "skill_name": "食腐",
+      "unlock_condition": "[技能石]食腐"
+    },
+    {
+      "skill_name": "信息素",
+      "unlock_condition": "[技能石]信息素"
+    },
+    {
+      "skill_name": "可爱",
+      "unlock_condition": "[技能石]可爱"
+    },
+    {
+      "skill_name": "捧杀",
+      "unlock_condition": "[技能石]捧杀"
+    },
+    {
+      "skill_name": "热砂",
+      "unlock_condition": "[技能石]热砂"
+    },
+    {
+      "skill_name": "刺盾",
+      "unlock_condition": "[技能石]刺盾"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "钧势",
+      "unlock_condition": "[技能石]钧势"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽翼庇护",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

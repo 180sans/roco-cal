@@ -214,6 +214,10 @@
     {
       "skill_name": "沙涌",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "土壤液化",
+      "unlock_condition": "[技能石]土壤液化"
     }
   ]
 }

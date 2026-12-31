@@ -204,6 +204,10 @@
     {
       "skill_name": "易燃物质",
       "unlock_condition": "[技能石]易燃物质"
+    },
+    {
+      "skill_name": "燃尽",
+      "unlock_condition": "技能石"
     }
   ]
 }

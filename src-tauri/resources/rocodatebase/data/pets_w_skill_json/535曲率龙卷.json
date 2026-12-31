@@ -1,0 +1,227 @@
+{
+  "id": "535",
+  "name": "曲率龙卷",
+  "other_name": [],
+  "elements": [
+    "幻",
+    "龙"
+  ],
+  "种族资质": 638,
+  "hp": 93,
+  "atk": 122,
+  "mag": 119,
+  "def": 117,
+  "res": 127,
+  "spd": 60,
+  "特性": "段折翼",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "534梦残卷",
+      "535曲率龙卷",
+      "536曲率飞鱼"
+    ],
+    "prev": [
+      "534梦残卷"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "偷师",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "星轨裂变",
+      "unlock_condition": "（默认）Lv.7"
+    },
+    {
+      "skill_name": "粒子对撞",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.14"
+    },
+    {
+      "skill_name": "叠加态",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "龙吼",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "重组",
+      "unlock_condition": "（默认）Lv.32"
+    },
+    {
+      "skill_name": "坍缩",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "龙之突进",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "大爆炸",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "量子涨落",
+      "unlock_condition": "（默认）Lv.43"
+    },
+    {
+      "skill_name": "龙息环爆",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "吹炎",
+      "unlock_condition": "（默认）Lv.50"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "垂死反击",
+      "unlock_condition": "[技能石]垂死反击"
+    },
+    {
+      "skill_name": "湮灭",
+      "unlock_condition": "[技能石]湮灭"
+    },
+    {
+      "skill_name": "后发制人",
+      "unlock_condition": "[技能石]后发制人"
+    },
+    {
+      "skill_name": "错乱",
+      "unlock_condition": "[技能石]错乱"
+    },
+    {
+      "skill_name": "四维降解",
+      "unlock_condition": "[技能石]四维降解"
+    },
+    {
+      "skill_name": "双星",
+      "unlock_condition": "[技能石]双星"
+    },
+    {
+      "skill_name": "绵里藏针",
+      "unlock_condition": "[技能石]绵里藏针"
+    },
+    {
+      "skill_name": "龙炮",
+      "unlock_condition": "[技能石]龙炮"
+    },
+    {
+      "skill_name": "龙之利爪",
+      "unlock_condition": "[技能石]龙之利爪"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "[技能石]风矢"
+    },
+    {
+      "skill_name": "龙卷风",
+      "unlock_condition": "[技能石]龙卷风"
+    },
+    {
+      "skill_name": "二律背反",
+      "unlock_condition": "[技能石]二律背反"
+    },
+    {
+      "skill_name": "毒针",
+      "unlock_condition": "[技能石]毒针"
+    },
+    {
+      "skill_name": "剧毒",
+      "unlock_condition": "[技能石]剧毒"
+    },
+    {
+      "skill_name": "毒囊",
+      "unlock_condition": "[技能石]毒囊"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "肥皂泡",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冷风",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "溃烂触碰",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "噬心",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "缠丝劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "幻象",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "恶能量",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

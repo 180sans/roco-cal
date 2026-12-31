@@ -232,6 +232,10 @@
     {
       "skill_name": "有效预防",
       "unlock_condition": "[技能石]有效预防"
+    },
+    {
+      "skill_name": "糖酵解",
+      "unlock_condition": "[技能石]糖酵解"
     }
   ]
 }

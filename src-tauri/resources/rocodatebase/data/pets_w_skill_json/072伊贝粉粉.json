@@ -55,7 +55,8 @@
     },
     {
       "skill_name": "纤维化",
-      "unlock_condition": "（默认）Lv.21"
+      "unlock_condition": "（默认）Lv.21",
+      "forbiddance": true
     },
     {
       "skill_name": "叶绿光束",

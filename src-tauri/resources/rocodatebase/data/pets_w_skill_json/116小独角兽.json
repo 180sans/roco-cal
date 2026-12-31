@@ -221,6 +221,10 @@
     {
       "skill_name": "蓄水",
       "unlock_condition": "[技能石]蓄水"
+    },
+    {
+      "skill_name": "扫描",
+      "unlock_condition": "[技能石]扫描"
     }
   ]
 }

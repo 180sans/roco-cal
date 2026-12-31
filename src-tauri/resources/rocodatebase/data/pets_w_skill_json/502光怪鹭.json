@@ -1,0 +1,208 @@
+{
+  "id": "502",
+  "name": "光怪鹭",
+  "other_name": [],
+  "elements": [
+    "光"
+  ],
+  "种族资质": 561,
+  "hp": 109,
+  "atk": 39,
+  "mag": 103,
+  "def": 95,
+  "res": 120,
+  "spd": 95,
+  "特性": "共鸣拟态",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "501鹭灯",
+      "502光怪鹭",
+      "502失光迷鹭"
+    ],
+    "prev": [
+      "501鹭灯"
+    ],
+    "next": [
+      "502失光迷鹭"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "脉冲光线",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.3"
+    },
+    {
+      "skill_name": "漫反射",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "闪光",
+      "unlock_condition": "（默认）Lv.13"
+    },
+    {
+      "skill_name": "乱打",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "分光",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "光球",
+      "unlock_condition": "（默认）Lv.31"
+    },
+    {
+      "skill_name": "扫描",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "色散",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "天光",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "高能脉冲",
+      "unlock_condition": "（默认）Lv.45"
+    },
+    {
+      "skill_name": "放晴",
+      "unlock_condition": "（默认）Lv.47"
+    },
+    {
+      "skill_name": "复写",
+      "unlock_condition": "[技能石]复写"
+    },
+    {
+      "skill_name": "快速移动",
+      "unlock_condition": "[技能石]快速移动"
+    },
+    {
+      "skill_name": "魔法增效",
+      "unlock_condition": "[技能石]魔法增效"
+    },
+    {
+      "skill_name": "许愿星",
+      "unlock_condition": "[技能石]许愿星"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "折射",
+      "unlock_condition": "[技能石]折射"
+    },
+    {
+      "skill_name": "果粒",
+      "unlock_condition": "[技能石]果粒"
+    },
+    {
+      "skill_name": "盛开",
+      "unlock_condition": "[技能石]盛开"
+    },
+    {
+      "skill_name": "超导",
+      "unlock_condition": "[技能石]超导"
+    },
+    {
+      "skill_name": "超导加速",
+      "unlock_condition": "[技能石]超导加速"
+    },
+    {
+      "skill_name": "飞箭",
+      "unlock_condition": "[技能石]飞箭"
+    },
+    {
+      "skill_name": "翼击",
+      "unlock_condition": "[技能石]翼击"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "肥皂泡",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "虹光冲击",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "泥巴喷射",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冷风",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "假寐",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "黑手",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

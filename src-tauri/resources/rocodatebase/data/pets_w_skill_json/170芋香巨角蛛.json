@@ -230,6 +230,18 @@
     {
       "skill_name": "投毒",
       "unlock_condition": "[技能石]投毒"
+    },
+    {
+      "skill_name": "飞断",
+      "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "嗅迹",
+      "unlock_condition": "[技能石]嗅迹"
+    },
+    {
+      "skill_name": "捕捉足",
+      "unlock_condition": "[技能石]捕捉足"
     }
   ]
 }

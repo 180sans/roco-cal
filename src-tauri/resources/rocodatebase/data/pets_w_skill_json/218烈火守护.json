@@ -189,7 +189,8 @@
     },
     {
       "skill_name": "先发制人",
-      "unlock_condition": "[技能石]先发制人"
+      "unlock_condition": "[技能石]先发制人",
+      "forbiddance": true
     },
     {
       "skill_name": "连续爪击",
@@ -214,6 +215,10 @@
     {
       "skill_name": "撕咬",
       "unlock_condition": "[技能石]撕咬"
+    },
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "[技能石]全力撞击"
     }
   ]
 }

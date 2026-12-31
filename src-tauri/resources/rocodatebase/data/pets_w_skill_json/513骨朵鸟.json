@@ -1,0 +1,206 @@
+{
+  "id": "513",
+  "name": "骨朵鸟",
+  "other_name": [],
+  "elements": [
+    "翼",
+    "毒"
+  ],
+  "种族资质": 447,
+  "hp": 87,
+  "atk": 17,
+  "mag": 79,
+  "def": 100,
+  "res": 76,
+  "spd": 88,
+  "特性": "花羽粉",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "513骨朵鸟",
+      "514紫花雀"
+    ],
+    "prev": [],
+    "next": [
+      "514紫花雀"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "毒泡泡",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "鸣叫",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.6"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "过敏原",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "以毒攻毒",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "惊鸿一瞥",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "腐化",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "空气弹",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "飞箭",
+      "unlock_condition": "（默认）Lv.31"
+    },
+    {
+      "skill_name": "回旋风暴",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "坏死",
+      "unlock_condition": "（默认）Lv.45"
+    },
+    {
+      "skill_name": "不可接触",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "乱打",
+      "unlock_condition": "[技能石]乱打"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "飞羽",
+      "unlock_condition": "[技能石]飞羽"
+    },
+    {
+      "skill_name": "埋伏",
+      "unlock_condition": "[技能石]埋伏"
+    },
+    {
+      "skill_name": "热身运动",
+      "unlock_condition": "[技能石]热身运动"
+    },
+    {
+      "skill_name": "翼击",
+      "unlock_condition": "[技能石]翼击"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "[技能石]瘴气喷射"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "[技能石]毒孢子"
+    },
+    {
+      "skill_name": "重金属粉尘",
+      "unlock_condition": "[技能石]重金属粉尘"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "魔镜",
+      "unlock_condition": "[技能石]魔镜"
+    },
+    {
+      "skill_name": "嘲弄",
+      "unlock_condition": "[技能石]嘲弄"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "溃烂触碰",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

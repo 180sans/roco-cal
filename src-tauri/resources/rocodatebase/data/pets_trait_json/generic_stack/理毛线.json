@@ -1,0 +1,34 @@
+{
+  "特性": {
+    "名称": "理毛线",
+    "效果": "获得2层萌化后变为梭织团团，解除萌化，并获得物攻永久+50%",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "degeneration_count",
+          "context": {
+            "subject": "self",
+            "timing": "current"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": true,
+            "hint": "获得2层萌化后的触发次数（每触发1次为一层）"
+          },
+          "effects": [
+            {
+              "kind": "stat_buff",
+              "target": "self",
+              "values_per_stack": {
+                "atk": 0.5
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "一层代表物攻+50%"
+}

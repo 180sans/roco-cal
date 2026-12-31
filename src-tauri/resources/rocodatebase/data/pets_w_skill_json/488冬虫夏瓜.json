@@ -201,6 +201,18 @@
     {
       "skill_name": "超维投射",
       "unlock_condition": "（血脉）幻系血脉"
+    },
+    {
+      "skill_name": "捕获叶",
+      "unlock_condition": "[技能石]捕获叶"
+    },
+    {
+      "skill_name": "灯笼果",
+      "unlock_condition": "[技能石]灯笼果"
+    },
+    {
+      "skill_name": "群飞",
+      "unlock_condition": "[技能石]群飞"
     }
   ]
 }

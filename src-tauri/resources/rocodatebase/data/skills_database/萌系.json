@@ -54,7 +54,7 @@
   },
   {
     "name": "赤子之心",
-    "cost": 2,
+    "cost": 3,
     "element": "萌",
     "type": "状态",
     "skill_power": null,
@@ -67,13 +67,13 @@
     "element": "萌",
     "type": "状态",
     "skill_power": null,
-    "description": "自己获得萌化：速度永久+130。",
+    "description": "自己获得萌化：速度永久+80。",
     "effect": "normal",
     "buff_effects": [
       {
         "target": "self",
         "field": "speed_buff",
-        "value": 130
+        "value": 80
       }
     ]
   },
@@ -152,7 +152,7 @@
     "cost": 3,
     "element": "萌",
     "type": "物攻",
-    "skill_power": 30,
+    "skill_power": 20,
     "description": "造成物伤，1连击，双方携带的所有精灵每有1层萌化，本次技能连击数+1。",
     "combo": 1,
     "triggered": {
@@ -247,7 +247,7 @@
     "name": "转圈圈",
     "element": "萌",
     "type": "魔攻",
-    "description": "造成魔伤，若敌方本回合更换精灵，本次攻击使敌方获得萌化。",
+    "description": "造成魔伤，若敌方本回合先手更换精灵，本次攻击使敌方获得萌化。",
     "skill_power": 85,
     "cost": 3,
     "effect": "normal"
@@ -317,6 +317,91 @@
       "condition": "使敌方获得至少3次减益后",
       "skill_power_plus": "30"
     },
+    "effect": "normal"
+  },
+  {
+    "name": "梦回童年",
+    "element": "萌",
+    "type": "状态",
+    "description": "敌方获得5层萌化。",
+    "skill_power": null,
+    "cost": 6,
+    "effect": "normal"
+  },
+  {
+    "name": "巴掌",
+    "element": "萌",
+    "type": "物攻",
+    "description": "造成物伤，自己获得萌化：本次技能能耗-4。",
+    "skill_power": 110,
+    "cost": 6,
+    "effect": "normal"
+  },
+  {
+    "name": "毛线团",
+    "element": "萌",
+    "type": "防御",
+    "description": "减伤80%，应对攻击：自己获得萌化：双攻永久+50%。",
+    "skill_power": null,
+    "cost": 3,
+    "damage_reduction": "80%",
+    "buff_options": [
+      {
+        "label": "自己物攻 +50% / 自己魔攻 +50%",
+        "effects": [
+          {
+            "target": "self",
+            "field": "phys_atk_buff",
+            "value": 50
+          },
+          {
+            "target": "self",
+            "field": "mag_atk_buff",
+            "value": 50
+          }
+        ]
+      }
+    ],
+    "effect": "normal"
+  },
+  {
+    "name": "泡泡糖",
+    "element": "萌",
+    "type": "物攻",
+    "description": "对敌方精灵造成物理伤害。",
+    "skill_power": 100,
+    "cost": 3,
+    "effect": "no"
+  },
+  {
+    "name": "跃跃欲试",
+    "element": "萌",
+    "type": "状态",
+    "description": "自己获得萌化：技能威力永久+10，应对防御：改为威力永久+40。",
+    "skill_power": null,
+    "cost": 1,
+    "buff_options": [
+      {
+        "label": "自己威力 +10",
+        "effects": [
+          {
+            "target": "self",
+            "field": "power_bonus",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "label": "应对防御：自己威力 +40",
+        "effects": [
+          {
+            "target": "self",
+            "field": "power_bonus",
+            "value": 40
+          }
+        ]
+      }
+    ],
     "effect": "normal"
   }
 ]

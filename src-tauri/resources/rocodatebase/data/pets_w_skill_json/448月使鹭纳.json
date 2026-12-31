@@ -226,6 +226,10 @@
     {
       "skill_name": "严霜",
       "unlock_condition": "[技能石]严霜"
+    },
+    {
+      "skill_name": "风寒",
+      "unlock_condition": "[技能石]风寒"
     }
   ]
 }

@@ -218,6 +218,14 @@
     {
       "skill_name": "回旋踢",
       "unlock_condition": "50级解锁"
+    },
+    {
+      "skill_name": "下劈",
+      "unlock_condition": "[技能石]下劈"
+    },
+    {
+      "skill_name": "摇晃",
+      "unlock_condition": "[技能石]摇晃"
     }
   ]
 }

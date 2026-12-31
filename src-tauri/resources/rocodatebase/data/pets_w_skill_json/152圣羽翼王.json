@@ -239,6 +239,14 @@
     {
       "skill_name": "俯冲猛击",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "双盘鹰",
+      "unlock_condition": "[技能石]双盘鹰"
+    },
+    {
+      "skill_name": "空气弹",
+      "unlock_condition": "[技能石]空气弹"
     }
   ]
 }

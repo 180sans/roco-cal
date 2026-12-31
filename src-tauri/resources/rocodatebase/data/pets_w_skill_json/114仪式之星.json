@@ -245,6 +245,10 @@
     {
       "skill_name": "引力偏转",
       "unlock_condition": "[技能石]引力偏转"
+    },
+    {
+      "skill_name": "挠场",
+      "unlock_condition": "[技能石]挠场"
     }
   ]
 }

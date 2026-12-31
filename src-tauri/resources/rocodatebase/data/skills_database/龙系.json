@@ -261,5 +261,36 @@
     "skill_power": 160,
     "cost": 3,
     "effect": "normal"
+  },
+  {
+    "name": "龙之传承",
+    "element": "龙",
+    "type": "魔攻",
+    "description": "蓄力，造成魔伤，若敌方本回合先手更换精灵，本次技能威力+200。",
+    "skill_power": 140,
+    "cost": 3,
+    "triggered": {
+      "mode": "enemy_switch_in_this_turn",
+      "skill_power_plus": "200"
+    },
+    "effect": "normal"
+  },
+  {
+    "name": "短休",
+    "element": "龙",
+    "type": "状态",
+    "description": "蓄力，自己回复70%生命。",
+    "skill_power": null,
+    "cost": 3,
+    "effect": "normal"
+  },
+  {
+    "name": "龙之突进",
+    "element": "龙",
+    "type": "物攻",
+    "description": "造成物伤，吸血50%，先手-1。",
+    "skill_power": 95,
+    "cost": 3,
+    "effect": "normal"
   }
 ]

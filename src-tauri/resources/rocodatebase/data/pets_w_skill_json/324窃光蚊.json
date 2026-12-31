@@ -239,6 +239,14 @@
     {
       "skill_name": "过敏原",
       "unlock_condition": "[技能石]过敏原"
+    },
+    {
+      "skill_name": "摇晃",
+      "unlock_condition": "[技能石]摇晃"
+    },
+    {
+      "skill_name": "高能脉冲",
+      "unlock_condition": "[技能石]高能脉冲"
     }
   ]
 }

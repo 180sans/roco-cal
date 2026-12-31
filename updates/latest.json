@@ -1,17 +1,16 @@
 {
-  "version": "0.5.3",
-  "notes": "新增**导入图片校对**用于校对识别框，需要两张图片，具体可以参考操作指南\n**buff框默认显示四种常见buff**:物攻，魔攻，物防，魔防；可以在\"界面配置\"->\"插件模式\"->\"Buff框常驻显示\"选择是否常驻显示buff\n<red>新的爬取图片程序</red>，会爬取新增的buff图标(物攻，魔攻，物防，魔防)",
+  "version": "0.5.4",
+  "notes": "数据同步至S6, 更新基础识别（基本上只有非异色非炫彩形态可以识别，同时识别不是很稳定）\n临时更新的一版；大部分特性未实现；部分技能效果未实现；",
   "notes_list": [
-    "新增**导入图片校对**用于校对识别框，需要两张图片，具体可以参考操作指南",
-    "**buff框默认显示四种常见buff**:物攻，魔攻，物防，魔防；可以在\"界面配置\"->\"插件模式\"->\"Buff框常驻显示\"选择是否常驻显示buff",
-    "<red>新的爬取图片程序</red>，会爬取新增的buff图标(物攻，魔攻，物防，魔防)"
+    "数据同步至S6, 更新基础识别（基本上只有非异色非炫彩形态可以识别，同时识别不是很稳定）",
+    "临时更新的一版；大部分特性未实现；部分技能效果未实现；"
   ],
-  "pub_date": "2026-12-26-10:00 UTC+8",
+  "pub_date": "2026-12-31-21:00 UTC+8",
   "warning": "更新的文件名写成Roco.Datacal_0.5.2_x64-setup.exe，不能照搬构建文件名",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRc05yMmNhR0lGNWxwQ2NXbE5FWklzSi9MNE0ydnBoRkFySTRtdkY2SVBYeTVseU5FWlBhSlBOT1IwcCt1cDJKOVVIOGZhOWtjYU1ORGNNQmZhWGloeUJIWHM4eFhlOXdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjUxODkxCWZpbGU6Um9jbyBEYXRhY2FsXzAuNS4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjUuMwpISjMvS2ZoVndLaU5oKytuWVI4eDl4ejhWVmdVcWR3QUNyZTdLa0hlY1pWRDl0NjExeTZ1YklkNkJueDV5ZEl0UVlid25qcjQvSFFva3BheWJxTFRDZz09Cg==",
-      "url": "https://github.com/180sans/roco-cal/releases/download/v0.5.3/Roco.Datacal_0.5.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRc05yMmNhR0lGNW1aSEZLaHN6eE1rZUMvWkIrY213eXRhaHRxdFhLWUlxMW5ORDhMbDkvM1o0eTNuQU5FQUlwLzRaZVRmTU0wSnJWRGdPNFNZajRVSlpvdzBwK3F5Q2d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzIxOTMyCWZpbGU6Um9jbyBEYXRhY2FsXzAuNS40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjUuNApCanNlQ0RwRXBDcWJqVTVnTk5KMTdrN21vRndQamJRWU9NZG12ZTZSTmZZSFhtcFFMOWh0RkJHUytQZ0sySWt0cTlsaU5FQU0rQ2kvNkpMNTBEenRBZz09Cg==",
+      "url": "https://github.com/180sans/roco-cal/releases/download/v0.5.4/Roco.Datacal_0.5.4_x64-setup.exe"
     }
   }
 }

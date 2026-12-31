@@ -25,5 +25,11 @@
       "043奇丽花"
     ],
     "next": []
-  }
+  },
+  "skills": [
+    {
+      "skill_name": "糖酵解",
+      "unlock_condition": "[技能石]糖酵解"
+    }
+  ]
 }

@@ -213,6 +213,10 @@
     {
       "skill_name": "振翅",
       "unlock_condition": "[技能石]振翅"
+    },
+    {
+      "skill_name": "信息素",
+      "unlock_condition": "技能石"
     }
   ]
 }

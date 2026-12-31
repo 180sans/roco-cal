@@ -231,6 +231,10 @@
     {
       "skill_name": "奇点",
       "unlock_condition": "[技能石]奇点"
+    },
+    {
+      "skill_name": "结网",
+      "unlock_condition": "[技能石]结网"
     }
   ]
 }

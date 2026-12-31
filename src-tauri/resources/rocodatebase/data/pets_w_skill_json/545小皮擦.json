@@ -1,0 +1,205 @@
+{
+  "id": "545",
+  "name": "小皮擦",
+  "other_name": [],
+  "elements": [
+    "幻"
+  ],
+  "种族资质": 490,
+  "hp": 92,
+  "atk": 82,
+  "mag": 77,
+  "def": 91,
+  "res": 64,
+  "spd": 84,
+  "特性": "修正擦除",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "545小皮擦",
+      "546抹抹擦"
+    ],
+    "prev": [],
+    "next": [
+      "546抹抹擦"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "偷师",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.7"
+    },
+    {
+      "skill_name": "粒子对撞",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "晒太阳",
+      "unlock_condition": "（默认）Lv.16"
+    },
+    {
+      "skill_name": "叠加态",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "（默认）Lv.26"
+    },
+    {
+      "skill_name": "星轨裂变",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "挠场",
+      "unlock_condition": "（默认）Lv.34"
+    },
+    {
+      "skill_name": "空间压迫",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "量子涨落",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "测不准原理",
+      "unlock_condition": "（默认）Lv.44"
+    },
+    {
+      "skill_name": "引力偏转",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "超维投射",
+      "unlock_condition": "[技能石]超维投射"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "穿膛",
+      "unlock_condition": "[技能石]穿膛"
+    },
+    {
+      "skill_name": "双星",
+      "unlock_condition": "[技能石]双星"
+    },
+    {
+      "skill_name": "天体吸积",
+      "unlock_condition": "[技能石]天体吸积"
+    },
+    {
+      "skill_name": "超新星馈赠",
+      "unlock_condition": "[技能石]超新星馈赠"
+    },
+    {
+      "skill_name": "反击拳",
+      "unlock_condition": "[技能石]反击拳"
+    },
+    {
+      "skill_name": "破绽",
+      "unlock_condition": "[技能石]破绽"
+    },
+    {
+      "skill_name": "预备势",
+      "unlock_condition": "[技能石]预备势"
+    },
+    {
+      "skill_name": "潮涌",
+      "unlock_condition": "[技能石]潮涌"
+    },
+    {
+      "skill_name": "水环",
+      "unlock_condition": "[技能石]水环"
+    },
+    {
+      "skill_name": "清洗",
+      "unlock_condition": "[技能石]清洗"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰冲锋",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "球状闪电",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

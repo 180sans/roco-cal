@@ -240,6 +240,14 @@
     {
       "skill_name": "离岸流",
       "unlock_condition": "[技能石]离岸流"
+    },
+    {
+      "skill_name": "画地为牢",
+      "unlock_condition": "[技能石]画地为牢"
+    },
+    {
+      "skill_name": "跳水",
+      "unlock_condition": "[技能石]跳水"
     }
   ]
 }

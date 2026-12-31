@@ -239,5 +239,51 @@
     "skill_power": 40,
     "cost": 2,
     "effect": "normal"
+  },
+  {
+    "name": "玻璃珠",
+    "element": "光",
+    "type": "防御",
+    "description": "减伤70%，应对攻击：被应对技能变为透射，使用透射后变回原技能。",
+    "skill_power": null,
+    "cost": 3,
+    "damage_reduction": "70%",
+    "effect": "normal"
+  },
+  {
+    "name": "高能脉冲",
+    "element": "光",
+    "type": "魔攻",
+    "description": "造成魔伤，2连击，共鸣：本次技能连击数+2。",
+    "skill_power": 40,
+    "cost": 3,
+    "combo": 2,
+    "triggered": {
+      "combo_plus": "2",
+      "multiple": true
+    },
+    "effect": "normal"
+  },
+  {
+    "name": "扫描",
+    "element": "光",
+    "type": "魔攻",
+    "description": "造成魔伤，共鸣：本次技能威力+50。",
+    "skill_power": 75,
+    "cost": 2,
+    "triggered": {
+      "skill_power_plus": "50",
+      "multiple": true
+    },
+    "effect": "normal"
+  },
+  {
+    "name": "感光",
+    "element": "光",
+    "type": "状态",
+    "description": "自己获得7层光栅印记。",
+    "skill_power": null,
+    "cost": 3,
+    "effect": "normal"
   }
 ]

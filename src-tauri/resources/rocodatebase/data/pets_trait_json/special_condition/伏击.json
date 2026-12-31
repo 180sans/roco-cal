@@ -1,0 +1,31 @@
+{
+  "特性": {
+    "名称": "伏击",
+    "效果": "进入战斗后能量上限变为5，能耗为1的技能使用次数+1。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "skill_cost_1",
+          "context": {
+            "subject": "self",
+            "timing": "action"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": false,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "usage_time_plus",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "触发类，技能使用次数+1"
+}

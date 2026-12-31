@@ -1,0 +1,208 @@
+{
+  "id": "511",
+  "name": "小红侍",
+  "other_name": [],
+  "elements": [
+    "幽"
+  ],
+  "种族资质": 456,
+  "hp": 83,
+  "atk": 33,
+  "mag": 91,
+  "def": 78,
+  "res": 95,
+  "spd": 76,
+  "特性": "亡灵头纱",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "508菌宝",
+      "511小红侍",
+      "512绯纱魅影"
+    ],
+    "prev": [
+      "508菌宝"
+    ],
+    "next": [
+      "512绯纱魅影"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "鬼火",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "灵光",
+      "unlock_condition": "（默认）Lv.11"
+    },
+    {
+      "skill_name": "降灵",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "虚化",
+      "unlock_condition": "（默认）Lv.23"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "午夜噪音",
+      "unlock_condition": "（默认）Lv.27"
+    },
+    {
+      "skill_name": "回收",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "灵媒",
+      "unlock_condition": "（默认）Lv.33"
+    },
+    {
+      "skill_name": "魂飞魄散",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "恶作剧",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "乱打",
+      "unlock_condition": "[技能石]乱打"
+    },
+    {
+      "skill_name": "热身运动",
+      "unlock_condition": "[技能石]热身运动"
+    },
+    {
+      "skill_name": "幽灵爆发",
+      "unlock_condition": "[技能石]幽灵爆发"
+    },
+    {
+      "skill_name": "报复",
+      "unlock_condition": "[技能石]报复"
+    },
+    {
+      "skill_name": "魔镜",
+      "unlock_condition": "[技能石]魔镜"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "腐蚀酸液",
+      "unlock_condition": "[技能石]腐蚀酸液"
+    },
+    {
+      "skill_name": "不可接触",
+      "unlock_condition": "[技能石]不可接触"
+    },
+    {
+      "skill_name": "剧毒",
+      "unlock_condition": "[技能石]剧毒"
+    },
+    {
+      "skill_name": "棘突",
+      "unlock_condition": "[技能石]棘突"
+    },
+    {
+      "skill_name": "叶绿光束",
+      "unlock_condition": "[技能石]叶绿光束"
+    },
+    {
+      "skill_name": "星星撞击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "假寐",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "飞吻",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

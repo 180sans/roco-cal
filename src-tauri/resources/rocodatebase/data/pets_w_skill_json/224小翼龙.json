@@ -213,6 +213,14 @@
     {
       "skill_name": "龙之爪牙",
       "unlock_condition": "[技能石]龙之爪牙"
+    },
+    {
+      "skill_name": "短休",
+      "unlock_condition": "[技能石]短休"
+    },
+    {
+      "skill_name": "龙之突进",
+      "unlock_condition": "[技能石]龙之突进"
     }
   ]
 }

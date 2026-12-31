@@ -6,10 +6,10 @@
     "武",
     "地"
   ],
-  "种族资质": 543,
-  "hp": 90,
-  "atk": 126,
-  "mag": 45,
+  "种族资质": 561,
+  "hp": 100,
+  "atk": 130,
+  "mag": 49,
   "def": 88,
   "res": 69,
   "spd": 125,
@@ -106,7 +106,7 @@
       "unlock_condition": "（血脉）普通系血脉"
     },
     {
-      "skill_name": "花香",
+      "skill_name": "荆棘爪",
       "unlock_condition": "（血脉）草系血脉"
     },
     {
@@ -252,6 +252,10 @@
     {
       "skill_name": "马步",
       "unlock_condition": "[技能石]马步"
+    },
+    {
+      "skill_name": "敬礼",
+      "unlock_condition": "[技能石]敬礼"
     }
   ]
 }

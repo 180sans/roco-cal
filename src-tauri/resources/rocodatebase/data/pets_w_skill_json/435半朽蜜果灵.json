@@ -217,6 +217,18 @@
     {
       "skill_name": "背袭",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "幽灵爆发",
+      "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "墓地鬼火",
+      "unlock_condition": "[技能石]墓地鬼火"
+    },
+    {
+      "skill_name": "未竟之念",
+      "unlock_condition": "[技能石]未竟之念"
     }
   ]
 }

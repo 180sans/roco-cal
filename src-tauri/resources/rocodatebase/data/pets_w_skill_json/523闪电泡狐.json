@@ -1,0 +1,225 @@
+{
+  "id": "523",
+  "name": "闪电泡狐",
+  "other_name": [],
+  "elements": [
+    "萌"
+  ],
+  "种族资质": 583,
+  "hp": 95,
+  "atk": 89,
+  "mag": 87,
+  "def": 81,
+  "res": 111,
+  "spd": 120,
+  "特性": "狐夹芙尾",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "522泡芙狸",
+      "523闪电泡狐"
+    ],
+    "prev": [
+      "522泡芙狸"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "鞭打",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "月光合奏",
+      "unlock_condition": "（默认）Lv.16"
+    },
+    {
+      "skill_name": "耍赖",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "撒娇",
+      "unlock_condition": "（默认）Lv.26"
+    },
+    {
+      "skill_name": "拆礼物",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "赤子之心",
+      "unlock_condition": "（默认）Lv.34"
+    },
+    {
+      "skill_name": "泡泡糖",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "加油",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "破罐破摔",
+      "unlock_condition": "（默认）Lv.41"
+    },
+    {
+      "skill_name": "跃跃欲试",
+      "unlock_condition": "（默认）Lv.45"
+    },
+    {
+      "skill_name": "可爱",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "砂糖弹球",
+      "unlock_condition": "（默认）Lv.50"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "[技能石]乘胜追击"
+    },
+    {
+      "skill_name": "先发制人",
+      "unlock_condition": "[技能石]先发制人"
+    },
+    {
+      "skill_name": "埋伏",
+      "unlock_condition": "[技能石]埋伏"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "急中生智",
+      "unlock_condition": "[技能石]急中生智"
+    },
+    {
+      "skill_name": "许愿星",
+      "unlock_condition": "[技能石]许愿星"
+    },
+    {
+      "skill_name": "转圈圈",
+      "unlock_condition": "[技能石]转圈圈"
+    },
+    {
+      "skill_name": "超级糖果",
+      "unlock_condition": "[技能石]超级糖果"
+    },
+    {
+      "skill_name": "缠丝劲",
+      "unlock_condition": "[技能石]缠丝劲"
+    },
+    {
+      "skill_name": "光球",
+      "unlock_condition": "[技能石]光球"
+    },
+    {
+      "skill_name": "破绽",
+      "unlock_condition": "[技能石]破绽"
+    },
+    {
+      "skill_name": "预备势",
+      "unlock_condition": "[技能石]预备势"
+    },
+    {
+      "skill_name": "超导加速",
+      "unlock_condition": "[技能石]超导加速"
+    },
+    {
+      "skill_name": "电弧",
+      "unlock_condition": "[技能石]电弧"
+    },
+    {
+      "skill_name": "闪光弹",
+      "unlock_condition": "[技能石]闪光弹"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

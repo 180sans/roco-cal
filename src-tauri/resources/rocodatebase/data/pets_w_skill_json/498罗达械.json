@@ -1,0 +1,206 @@
+{
+  "id": "498",
+  "name": "罗达械",
+  "other_name": [],
+  "elements": [
+    "机械"
+  ],
+  "种族资质": 353,
+  "hp": 64,
+  "atk": 77,
+  "mag": 29,
+  "def": 82,
+  "res": 65,
+  "spd": 36,
+  "特性": "定向保护",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "498罗达械",
+      "499罗达战车",
+      "500罗卡德"
+    ],
+    "prev": [],
+    "next": [
+      "499罗达战车"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "拆卸",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "排气",
+      "unlock_condition": "（默认）Lv.4"
+    },
+    {
+      "skill_name": "传感器",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（默认）Lv.16"
+    },
+    {
+      "skill_name": "主轴",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "齿轮扭矩",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "追踪弹",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "有效预防",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "齿轮切开",
+      "unlock_condition": "（默认）Lv.33"
+    },
+    {
+      "skill_name": "力场护盾",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "绞轮",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "能量守恒",
+      "unlock_condition": "[技能石]能量守恒"
+    },
+    {
+      "skill_name": "相位移动",
+      "unlock_condition": "[技能石]相位移动"
+    },
+    {
+      "skill_name": "拖拉机",
+      "unlock_condition": "[技能石]拖拉机"
+    },
+    {
+      "skill_name": "钢钻",
+      "unlock_condition": "[技能石]钢钻"
+    },
+    {
+      "skill_name": "轴承支撑",
+      "unlock_condition": "[技能石]轴承支撑"
+    },
+    {
+      "skill_name": "嗜痛",
+      "unlock_condition": "[技能石]嗜痛"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "跺地",
+      "unlock_condition": "[技能石]跺地"
+    },
+    {
+      "skill_name": "震击",
+      "unlock_condition": "[技能石]震击"
+    },
+    {
+      "skill_name": "不动如山",
+      "unlock_condition": "[技能石]不动如山"
+    },
+    {
+      "skill_name": "斩断",
+      "unlock_condition": "[技能石]斩断"
+    },
+    {
+      "skill_name": "反击拳",
+      "unlock_condition": "[技能石]反击拳"
+    },
+    {
+      "skill_name": "防御反击",
+      "unlock_condition": "[技能石]防御反击"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

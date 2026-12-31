@@ -204,6 +204,10 @@
     {
       "skill_name": "超维投射",
       "unlock_condition": "（血脉）幻系血脉"
+    },
+    {
+      "skill_name": "捕获叶",
+      "unlock_condition": "[技能石]捕获叶"
     }
   ]
 }

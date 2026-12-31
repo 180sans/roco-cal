@@ -221,6 +221,10 @@
     {
       "skill_name": "应激反应",
       "unlock_condition": "[技能石]应激反应"
+    },
+    {
+      "skill_name": "破溃",
+      "unlock_condition": "[技能石]破溃"
     }
   ]
 }

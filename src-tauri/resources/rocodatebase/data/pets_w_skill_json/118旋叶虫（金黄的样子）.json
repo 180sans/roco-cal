@@ -215,6 +215,14 @@
     {
       "skill_name": "信息素",
       "unlock_condition": "[技能石]信息素"
+    },
+    {
+      "skill_name": "结网",
+      "unlock_condition": "[技能石]结网"
+    },
+    {
+      "skill_name": "能量轮",
+      "unlock_condition": "[技能石]能量轮"
     }
   ]
 }

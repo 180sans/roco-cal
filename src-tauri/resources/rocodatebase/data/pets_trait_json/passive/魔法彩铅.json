@@ -1,0 +1,37 @@
+{
+  "特性": {
+    "名称": "魔法彩铅",
+    "效果": "自己攻击时，使用的普通系技能会造成随机系别的伤害，且威力+20%。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "normal_skill_power",
+          "context": {
+            "subject": "self",
+            "timing": "default"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": true,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "power_multiplier",
+              "filters": {
+                "skill_elements": [
+                  "普通"
+                ]
+              },
+              "value": 0.2
+            }
+          ],
+          "passive": true
+        }
+      ]
+    }
+  },
+  "note": "被动，普通系别威力+20%"
+}

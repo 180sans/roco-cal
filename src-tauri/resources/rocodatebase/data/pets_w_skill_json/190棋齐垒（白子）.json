@@ -6,12 +6,12 @@
     "武",
     "地"
   ],
-  "种族资质": 489,
-  "hp": 89,
-  "atk": 94,
-  "mag": 38,
-  "def": 116,
-  "res": 77,
+  "种族资质": 516,
+  "hp": 99,
+  "atk": 98,
+  "mag": 41,
+  "def": 122,
+  "res": 81,
   "spd": 75,
   "特性": "保卫",
   "evolution": {
@@ -244,6 +244,14 @@
     {
       "skill_name": "沙石阵",
       "unlock_condition": "[技能石]沙石阵"
+    },
+    {
+      "skill_name": "敬礼",
+      "unlock_condition": "[技能石]敬礼"
+    },
+    {
+      "skill_name": "玫瑰斩",
+      "unlock_condition": "[技能石]玫瑰斩"
     }
   ]
 }

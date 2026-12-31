@@ -1,0 +1,210 @@
+{
+  "id": "518",
+  "name": "猩红榴火",
+  "other_name": [],
+  "elements": [
+    "火",
+    "恶"
+  ],
+  "种族资质": 599,
+  "hp": 109,
+  "atk": 66,
+  "mag": 127,
+  "def": 72,
+  "res": 125,
+  "spd": 100,
+  "特性": "血与火之诗",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "517火榴粒",
+      "518猩红榴火"
+    ],
+    "prev": [
+      "517火榴粒"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "热气",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "流火",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.6"
+    },
+    {
+      "skill_name": "掠夺",
+      "unlock_condition": "（默认）Lv.9"
+    },
+    {
+      "skill_name": "怒火",
+      "unlock_condition": "（默认）Lv.16"
+    },
+    {
+      "skill_name": "高温回火",
+      "unlock_condition": "（默认）Lv.20"
+    },
+    {
+      "skill_name": "充分燃烧",
+      "unlock_condition": "（默认）Lv.26"
+    },
+    {
+      "skill_name": "追债",
+      "unlock_condition": "（默认）Lv.28"
+    },
+    {
+      "skill_name": "炎打",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "野火",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "复燃",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "暗箱操作",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "友谊满溢",
+      "unlock_condition": "[技能石]友谊满溢"
+    },
+    {
+      "skill_name": "突袭",
+      "unlock_condition": "[技能石]突袭"
+    },
+    {
+      "skill_name": "阻断",
+      "unlock_condition": "[技能石]阻断"
+    },
+    {
+      "skill_name": "引燃",
+      "unlock_condition": "[技能石]引燃"
+    },
+    {
+      "skill_name": "除厄",
+      "unlock_condition": "[技能石]除厄"
+    },
+    {
+      "skill_name": "困兽",
+      "unlock_condition": "[技能石]困兽"
+    },
+    {
+      "skill_name": "暴打",
+      "unlock_condition": "[技能石]暴打"
+    },
+    {
+      "skill_name": "杂耍",
+      "unlock_condition": "[技能石]杂耍"
+    },
+    {
+      "skill_name": "炙热波动",
+      "unlock_condition": "[技能石]炙热波动"
+    },
+    {
+      "skill_name": "热失控",
+      "unlock_condition": "[技能石]热失控"
+    },
+    {
+      "skill_name": "恐吓",
+      "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "腐蚀酸液",
+      "unlock_condition": "[技能石]腐蚀酸液"
+    },
+    {
+      "skill_name": "鸩毒",
+      "unlock_condition": "[技能石]鸩毒"
+    },
+    {
+      "skill_name": "拍击",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "肥皂泡",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "泥巴喷射",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "冷风",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "假寐",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "贯手",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "魅惑",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "黑手",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "械斗",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

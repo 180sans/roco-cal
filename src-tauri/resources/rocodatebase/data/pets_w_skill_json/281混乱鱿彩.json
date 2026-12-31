@@ -237,6 +237,10 @@
     {
       "skill_name": "灵扰",
       "unlock_condition": "[技能石]灵扰"
+    },
+    {
+      "skill_name": "下注",
+      "unlock_condition": "技能石"
     }
   ]
 }

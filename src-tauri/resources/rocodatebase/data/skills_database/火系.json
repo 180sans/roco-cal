@@ -14,15 +14,15 @@
     "element": "火",
     "type": "状态",
     "skill_power": null,
-    "description": "驱散自己所有印记，每驱散1层，获得物攻+50%。巧变：火系攻击技能。",
+    "description": "驱散自己所有印记，每驱散1层，获得物攻+30%。巧变：火系攻击技能。",
     "buff_options": [
       {
-        "label": "自己物攻 +50%",
+        "label": "自己物攻 +30%",
         "effects": [
           {
             "target": "self",
             "field": "phys_atk_buff",
-            "value": 50
+            "value": 30
           }
         ]
       }
@@ -551,6 +551,42 @@
     "description": "敌方获得8层灼烧，若上回合双方有精灵使用光系技能，敌方额外获得12层灼烧。",
     "skill_power": null,
     "cost": 3,
+    "effect": "normal"
+  },
+  {
+    "name": "火龙卷",
+    "element": "火",
+    "type": "物攻",
+    "description": "造成物伤，2连击，若敌方有灼烧，本次技能连击数+3。",
+    "skill_power": 35,
+    "cost": 3,
+    "combo": 2,
+    "triggered": {
+      "combo_plus": "3"
+    },
+    "effect": "normal"
+  },
+  {
+    "name": "热失控",
+    "element": "火",
+    "type": "状态",
+    "description": "敌方获得20层灼烧。",
+    "skill_power": null,
+    "cost": 5,
+    "effect": "normal"
+  },
+  {
+    "name": "复燃",
+    "element": "火",
+    "type": "魔攻",
+    "description": "造成魔伤，应对状态：本技能威力永久+50。",
+    "skill_power": 50,
+    "cost": 2,
+    "triggered": {
+      "mode": "response_status",
+      "skill_power_plus": "50",
+      "multiple": true
+    },
     "effect": "normal"
   }
 ]

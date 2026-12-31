@@ -1,0 +1,225 @@
+{
+  "id": "554",
+  "name": "纸鸢儿",
+  "other_name": [],
+  "elements": [
+    "翼"
+  ],
+  "种族资质": 647,
+  "hp": 121,
+  "atk": 109,
+  "mag": 107,
+  "def": 113,
+  "res": 87,
+  "spd": 110,
+  "特性": "纸鸢乘风",
+  "evolution": {
+    "stage": 2,
+    "chain": [
+      "553沙燕儿",
+      "554纸鸢儿"
+    ],
+    "prev": [
+      "553沙燕儿"
+    ],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "啄击",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "鸣叫",
+      "unlock_condition": "（默认）Lv.2"
+    },
+    {
+      "skill_name": "飞羽",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "音波弹",
+      "unlock_condition": "（默认）Lv.13"
+    },
+    {
+      "skill_name": "疾风刺",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "乘风",
+      "unlock_condition": "（默认）Lv.29"
+    },
+    {
+      "skill_name": "乱打",
+      "unlock_condition": "（默认）Lv.32"
+    },
+    {
+      "skill_name": "暴风眼",
+      "unlock_condition": "（默认）Lv.37"
+    },
+    {
+      "skill_name": "双盘鹰",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "扇风",
+      "unlock_condition": "（默认）Lv.44"
+    },
+    {
+      "skill_name": "御风",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "回旋风暴",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "闪击",
+      "unlock_condition": "（默认）Lv.50"
+    },
+    {
+      "skill_name": "羽翼庇护",
+      "unlock_condition": "[技能石]羽翼庇护"
+    },
+    {
+      "skill_name": "风隐",
+      "unlock_condition": "[技能石]风隐"
+    },
+    {
+      "skill_name": "风起",
+      "unlock_condition": "[技能石]风起"
+    },
+    {
+      "skill_name": "远行",
+      "unlock_condition": "[技能石]远行"
+    },
+    {
+      "skill_name": "试飞",
+      "unlock_condition": "[技能石]试飞"
+    },
+    {
+      "skill_name": "撒娇",
+      "unlock_condition": "[技能石]撒娇"
+    },
+    {
+      "skill_name": "拆礼物",
+      "unlock_condition": "[技能石]拆礼物"
+    },
+    {
+      "skill_name": "耍赖",
+      "unlock_condition": "[技能石]耍赖"
+    },
+    {
+      "skill_name": "砂糖弹球",
+      "unlock_condition": "[技能石]砂糖弹球"
+    },
+    {
+      "skill_name": "速冻",
+      "unlock_condition": "[技能石]速冻"
+    },
+    {
+      "skill_name": "寒风吹",
+      "unlock_condition": "[技能石]寒风吹"
+    },
+    {
+      "skill_name": "丢冰块",
+      "unlock_condition": "[技能石]丢冰块"
+    },
+    {
+      "skill_name": "无风",
+      "unlock_condition": "[技能石]无风"
+    },
+    {
+      "skill_name": "力量增效",
+      "unlock_condition": "[技能石]力量增效"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "借用",
+      "unlock_condition": "[技能石]借用"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "泡沫",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "扬沙",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "鹰爪",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "飞吻",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "恶能量",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "金属噪音",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

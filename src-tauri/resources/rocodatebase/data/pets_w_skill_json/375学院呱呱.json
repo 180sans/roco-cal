@@ -221,6 +221,138 @@
     {
       "skill_name": "龙之爪牙",
       "unlock_condition": "[技能石]龙之爪牙"
+    },
+    {
+      "skill_name": "下劈",
+      "unlock_condition": "[技能石]下劈"
+    },
+    {
+      "skill_name": "全力撞击",
+      "unlock_condition": "[技能石]全力撞击"
+    },
+    {
+      "skill_name": "冰之雾",
+      "unlock_condition": "[技能石]冰之雾"
+    },
+    {
+      "skill_name": "占星术",
+      "unlock_condition": "[技能石]占星术"
+    },
+    {
+      "skill_name": "双盘鹰",
+      "unlock_condition": "[技能石]双盘鹰"
+    },
+    {
+      "skill_name": "嗅迹",
+      "unlock_condition": "[技能石]嗅迹"
+    },
+    {
+      "skill_name": "土壤液化",
+      "unlock_condition": "[技能石]土壤液化"
+    },
+    {
+      "skill_name": "复利",
+      "unlock_condition": "[技能石]复利"
+    },
+    {
+      "skill_name": "复燃",
+      "unlock_condition": "[技能石]复燃"
+    },
+    {
+      "skill_name": "巴掌",
+      "unlock_condition": "[技能石]巴掌"
+    },
+    {
+      "skill_name": "怨灵",
+      "unlock_condition": "[技能石]怨灵"
+    },
+    {
+      "skill_name": "感应起电",
+      "unlock_condition": "[技能石]感应起电"
+    },
+    {
+      "skill_name": "扫描",
+      "unlock_condition": "[技能石]扫描"
+    },
+    {
+      "skill_name": "投石",
+      "unlock_condition": "[技能石]投石"
+    },
+    {
+      "skill_name": "挠场",
+      "unlock_condition": "[技能石]挠场"
+    },
+    {
+      "skill_name": "捕捉足",
+      "unlock_condition": "[技能石]捕捉足"
+    },
+    {
+      "skill_name": "捕获叶",
+      "unlock_condition": "[技能石]捕获叶"
+    },
+    {
+      "skill_name": "未竟之念",
+      "unlock_condition": "[技能石]未竟之念"
+    },
+    {
+      "skill_name": "泡泡糖",
+      "unlock_condition": "[技能石]泡泡糖"
+    },
+    {
+      "skill_name": "火龙卷",
+      "unlock_condition": "[技能石]火龙卷"
+    },
+    {
+      "skill_name": "玫瑰斩",
+      "unlock_condition": "[技能石]玫瑰斩"
+    },
+    {
+      "skill_name": "破溃",
+      "unlock_condition": "[技能石]破溃"
+    },
+    {
+      "skill_name": "空气弹",
+      "unlock_condition": "[技能石]空气弹"
+    },
+    {
+      "skill_name": "糖酵解",
+      "unlock_condition": "[技能石]糖酵解"
+    },
+    {
+      "skill_name": "绝情蛊",
+      "unlock_condition": "[技能石]绝情蛊"
+    },
+    {
+      "skill_name": "能量轮",
+      "unlock_condition": "[技能石]能量轮"
+    },
+    {
+      "skill_name": "跳水",
+      "unlock_condition": "[技能石]跳水"
+    },
+    {
+      "skill_name": "追债",
+      "unlock_condition": "[技能石]追债"
+    },
+    {
+      "skill_name": "追踪弹",
+      "unlock_condition": "[技能石]追踪弹"
+    },
+    {
+      "skill_name": "高能脉冲",
+      "unlock_condition": "[技能石]高能脉冲"
+    },
+    {
+      "skill_name": "魂飞魄散",
+      "unlock_condition": "[技能石]魂飞魄散"
+    },
+    {
+      "skill_name": "龙之传承",
+      "unlock_condition": "[技能石]龙之传承"
+    },
+    {
+      "skill_name": "龙之突进",
+      "unlock_condition": "[技能石]龙之突进"
     }
   ]
 }

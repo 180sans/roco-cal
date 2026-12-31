@@ -228,6 +228,10 @@
     {
       "skill_name": "芳香诱引",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "合劲",
+      "unlock_condition": "[技能石]合劲"
     }
   ]
 }

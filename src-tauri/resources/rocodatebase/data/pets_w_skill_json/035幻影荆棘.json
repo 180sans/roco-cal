@@ -24,5 +24,15 @@
       "035幽影树"
     ],
     "next": []
-  }
+  },
+  "skills": [
+    {
+      "skill_name": "怨灵",
+      "unlock_condition": "[技能石]怨灵"
+    },
+    {
+      "skill_name": "未竟之念",
+      "unlock_condition": "[技能石]未竟之念"
+    }
+  ]
 }

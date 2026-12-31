@@ -236,6 +236,10 @@
     {
       "skill_name": "缓一缓",
       "unlock_condition": "[技能石]缓一缓"
+    },
+    {
+      "skill_name": "惊鸿一瞥",
+      "unlock_condition": "技能石"
     }
   ]
 }

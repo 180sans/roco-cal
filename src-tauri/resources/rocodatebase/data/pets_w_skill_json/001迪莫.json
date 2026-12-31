@@ -242,6 +242,10 @@
     {
       "skill_name": "恐吓",
       "unlock_condition": "[技能石]恐吓"
+    },
+    {
+      "skill_name": "毒沼",
+      "unlock_condition": "技能石"
     }
   ]
 }

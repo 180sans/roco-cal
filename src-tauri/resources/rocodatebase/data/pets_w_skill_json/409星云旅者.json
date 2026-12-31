@@ -214,6 +214,10 @@
     {
       "skill_name": "蓝移",
       "unlock_condition": "[技能石]蓝移"
+    },
+    {
+      "skill_name": "飞箭",
+      "unlock_condition": "技能石"
     }
   ]
 }

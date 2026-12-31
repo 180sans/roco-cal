@@ -214,6 +214,22 @@
     {
       "skill_name": "暖气",
       "unlock_condition": "[技能石]暖气"
+    },
+    {
+      "skill_name": "摇晃",
+      "unlock_condition": "[技能石]摇晃"
+    },
+    {
+      "skill_name": "敬礼",
+      "unlock_condition": "[技能石]敬礼"
+    },
+    {
+      "skill_name": "火龙卷",
+      "unlock_condition": "[技能石]火龙卷"
+    },
+    {
+      "skill_name": "玫瑰斩",
+      "unlock_condition": "[技能石]玫瑰斩"
     }
   ]
 }

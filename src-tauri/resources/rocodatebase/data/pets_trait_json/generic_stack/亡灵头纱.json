@@ -1,0 +1,34 @@
+{
+  "特性": {
+    "名称": "亡灵头纱",
+    "效果": "在场时，双方每因降灵印记失去1能量，自己获得魔攻+60%",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "spirit_mark_energy_loss",
+          "context": {
+            "subject": "all",
+            "timing": "current"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": false,
+            "hint": "双方因降灵印记累计失去的能量点数"
+          },
+          "effects": [
+            {
+              "kind": "stat_buff",
+              "target": "self",
+              "values_per_stack": {
+                "mag": 0.6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "一层代表魔攻+60%"
+}

@@ -201,6 +201,14 @@
     {
       "skill_name": "贪婪",
       "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "感光",
+      "unlock_condition": "[技能石]感光"
+    },
+    {
+      "skill_name": "玻璃珠",
+      "unlock_condition": "[技能石]玻璃珠"
     }
   ]
 }

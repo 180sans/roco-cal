@@ -1,0 +1,223 @@
+{
+  "id": "497",
+  "name": "涟漪白发路路",
+  "other_name": [],
+  "elements": [
+    "草",
+    "水"
+  ],
+  "种族资质": 669,
+  "hp": 100,
+  "atk": 108,
+  "mag": 116,
+  "def": 109,
+  "res": 131,
+  "spd": 105,
+  "特性": "救生员",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "497涟漪白发路路"
+    ],
+    "prev": [],
+    "next": []
+  },
+  "skills": [
+    {
+      "skill_name": "种子弹",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "甩水",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "飞叶",
+      "unlock_condition": "（默认）Lv.10"
+    },
+    {
+      "skill_name": "清洗",
+      "unlock_condition": "（默认）Lv.16"
+    },
+    {
+      "skill_name": "水弹",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "泡沫幻影",
+      "unlock_condition": "（默认）Lv.24"
+    },
+    {
+      "skill_name": "跳水",
+      "unlock_condition": "（默认）Lv.31"
+    },
+    {
+      "skill_name": "种皮爆裂",
+      "unlock_condition": "（默认）Lv.36"
+    },
+    {
+      "skill_name": "养分回流",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "灯笼果",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "棘突",
+      "unlock_condition": "（默认）Lv.43"
+    },
+    {
+      "skill_name": "盛开",
+      "unlock_condition": "（默认）Lv.47"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "[技能石]乘胜追击"
+    },
+    {
+      "skill_name": "先发制人",
+      "unlock_condition": "[技能石]先发制人"
+    },
+    {
+      "skill_name": "能量炮",
+      "unlock_condition": "[技能石]能量炮"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "汲取",
+      "unlock_condition": "[技能石]汲取"
+    },
+    {
+      "skill_name": "孢子爆散",
+      "unlock_condition": "[技能石]孢子爆散"
+    },
+    {
+      "skill_name": "刺藤",
+      "unlock_condition": "[技能石]刺藤"
+    },
+    {
+      "skill_name": "花香",
+      "unlock_condition": "[技能石]花香"
+    },
+    {
+      "skill_name": "潮涌",
+      "unlock_condition": "[技能石]潮涌"
+    },
+    {
+      "skill_name": "水花四溅",
+      "unlock_condition": "[技能石]水花四溅"
+    },
+    {
+      "skill_name": "叠浪",
+      "unlock_condition": "[技能石]叠浪"
+    },
+    {
+      "skill_name": "气泡",
+      "unlock_condition": "[技能石]气泡"
+    },
+    {
+      "skill_name": "导电撞击",
+      "unlock_condition": "[技能石]导电撞击"
+    },
+    {
+      "skill_name": "感电",
+      "unlock_condition": "[技能石]感电"
+    },
+    {
+      "skill_name": "超导加速",
+      "unlock_condition": "[技能石]超导加速"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "磁干扰",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "星云漩涡",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

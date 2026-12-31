@@ -229,6 +229,10 @@
     {
       "skill_name": "筑梦",
       "unlock_condition": "[技能石]筑梦"
+    },
+    {
+      "skill_name": "画地为牢",
+      "unlock_condition": "[技能石]画地为牢"
     }
   ]
 }

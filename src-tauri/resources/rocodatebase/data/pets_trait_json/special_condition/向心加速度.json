@@ -1,0 +1,31 @@
+{
+  "特性": {
+    "名称": "向心加速度",
+    "效果": "1号和2号位技能获得传动1和威力+30，3号和4号位获得能耗-1。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "skill_position_1_or_2",
+          "context": {
+            "subject": "self",
+            "timing": "action"
+          },
+          "stack": {
+            "enabled": false,
+            "input": false,
+            "permanent": true,
+            "hint": ""
+          },
+          "effects": [
+            {
+              "kind": "power_bonus",
+              "value": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "触发类，1号和2号位技能威力+30"
+}

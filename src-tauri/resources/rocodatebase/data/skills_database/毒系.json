@@ -29,7 +29,7 @@
     "element": "毒",
     "type": "状态",
     "skill_power": null,
-    "description": "携带的攻击技能获得附加中毒3，应对防御，改为获得附加中毒6。",
+    "description": "携带的攻击技能获得附加中毒1，应对防御：改为获得附加中毒2。（对连击生效）",
     "effect": "normal"
   },
   {
@@ -278,6 +278,51 @@
       "condition": "使敌方获得至少2次中毒后，攻击中毒目标",
       "skill_power_plus": "25"
     },
+    "effect": "normal"
+  },
+  {
+    "name": "坏死",
+    "element": "毒",
+    "type": "状态",
+    "description": "敌方获得3层中毒，若敌方本回合先手更换精灵，入场的精灵会继承离场精灵的中毒层数。",
+    "skill_power": null,
+    "cost": 3,
+    "effect": "normal"
+  },
+  {
+    "name": "绝情蛊",
+    "element": "毒",
+    "type": "魔攻",
+    "description": "造成魔伤，敌方获得1层中毒，应对状态：改为获得1层中毒印记。",
+    "skill_power": 65,
+    "cost": 3,
+    "effect": "normal"
+  },
+  {
+    "name": "万毒鸩羽",
+    "element": "毒",
+    "type": "魔攻",
+    "description": "不造成伤害，本技能每有10威力，敌方获得1层中毒，每有100威力，敌方获得1层中毒印记，该效果受敌方减伤影响。",
+    "skill_power": 80,
+    "cost": 4,
+    "effect": "normal"
+  },
+  {
+    "name": "花香瘴",
+    "element": "毒",
+    "type": "状态",
+    "description": "敌方获得2层中毒，应对防御：改为获得2层中毒印记。",
+    "skill_power": null,
+    "cost": 2,
+    "effect": "normal"
+  },
+  {
+    "name": "破溃",
+    "element": "毒",
+    "type": "物攻",
+    "description": "造成物伤，并触发1次敌方的中毒效果。",
+    "skill_power": 85,
+    "cost": 3,
     "effect": "normal"
   }
 ]

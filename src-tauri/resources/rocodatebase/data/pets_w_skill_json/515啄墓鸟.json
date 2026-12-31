@@ -1,0 +1,226 @@
+{
+  "id": "515",
+  "name": "啄墓鸟",
+  "other_name": [],
+  "elements": [
+    "毒",
+    "翼"
+  ],
+  "种族资质": 491,
+  "hp": 97,
+  "atk": 68,
+  "mag": 65,
+  "def": 98,
+  "res": 95,
+  "spd": 68,
+  "特性": "药毒同源",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "515啄墓鸟",
+      "516除病鸟"
+    ],
+    "prev": [],
+    "next": [
+      "516除病鸟"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "啄击",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "毒针",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "毒泡泡",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "以毒攻毒",
+      "unlock_condition": "（默认）Lv.14"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（默认）Lv.22"
+    },
+    {
+      "skill_name": "落星",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "腐化",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "风寒",
+      "unlock_condition": "（默认）Lv.38"
+    },
+    {
+      "skill_name": "连续毒针",
+      "unlock_condition": "（默认）Lv.40"
+    },
+    {
+      "skill_name": "翼击",
+      "unlock_condition": "（默认）Lv.42"
+    },
+    {
+      "skill_name": "破溃",
+      "unlock_condition": "（默认）Lv.44"
+    },
+    {
+      "skill_name": "瘴气喷射",
+      "unlock_condition": "（默认）Lv.46"
+    },
+    {
+      "skill_name": "疫病吐息",
+      "unlock_condition": "（默认）Lv.48"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "[技能石]乘胜追击"
+    },
+    {
+      "skill_name": "热身运动",
+      "unlock_condition": "[技能石]热身运动"
+    },
+    {
+      "skill_name": "溶解",
+      "unlock_condition": "[技能石]溶解"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "投毒",
+      "unlock_condition": "[技能石]投毒"
+    },
+    {
+      "skill_name": "过敏原",
+      "unlock_condition": "[技能石]过敏原"
+    },
+    {
+      "skill_name": "感染病",
+      "unlock_condition": "[技能石]感染病"
+    },
+    {
+      "skill_name": "回旋风暴",
+      "unlock_condition": "[技能石]回旋风暴"
+    },
+    {
+      "skill_name": "飞羽",
+      "unlock_condition": "[技能石]飞羽"
+    },
+    {
+      "skill_name": "疾风刺",
+      "unlock_condition": "[技能石]疾风刺"
+    },
+    {
+      "skill_name": "不可接触",
+      "unlock_condition": "[技能石]不可接触"
+    },
+    {
+      "skill_name": "飞箭",
+      "unlock_condition": "[技能石]飞箭"
+    },
+    {
+      "skill_name": "流火",
+      "unlock_condition": "[技能石]流火"
+    },
+    {
+      "skill_name": "双响炮",
+      "unlock_condition": "[技能石]双响炮"
+    },
+    {
+      "skill_name": "剧毒",
+      "unlock_condition": "[技能石]剧毒"
+    },
+    {
+      "skill_name": "休息回复",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火爪",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "球状闪电",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "羽化加速",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "针状物",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

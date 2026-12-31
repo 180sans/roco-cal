@@ -221,6 +221,14 @@
     {
       "skill_name": "冥想",
       "unlock_condition": "（血脉）幻系血脉"
+    },
+    {
+      "skill_name": "无风",
+      "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "画地为牢",
+      "unlock_condition": "[技能石]画地为牢"
     }
   ]
 }

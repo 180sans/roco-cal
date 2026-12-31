@@ -212,6 +212,10 @@
     {
       "skill_name": "扬尘",
       "unlock_condition": "[技能石]扬尘"
+    },
+    {
+      "skill_name": "蜷缩",
+      "unlock_condition": "[技能石]蜷缩"
     }
   ]
 }

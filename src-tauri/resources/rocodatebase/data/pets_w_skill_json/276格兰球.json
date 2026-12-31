@@ -5,10 +5,10 @@
   "elements": [
     "草"
   ],
-  "种族资质": 536,
-  "hp": 108,
-  "atk": 52,
-  "mag": 124,
+  "种族资质": 556,
+  "hp": 112,
+  "atk": 57,
+  "mag": 135,
   "def": 80,
   "res": 112,
   "spd": 60,
@@ -95,7 +95,7 @@
       "unlock_condition": "（血脉）光系血脉"
     },
     {
-      "skill_name": "扬沙",
+      "skill_name": "泥巴喷射",
       "unlock_condition": "（血脉）地系血脉"
     },
     {

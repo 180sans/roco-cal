@@ -220,6 +220,14 @@
     {
       "skill_name": "极限撕裂",
       "unlock_condition": "技能石"
+    },
+    {
+      "skill_name": "蝙蝠",
+      "unlock_condition": "（默认）Lv.18"
+    },
+    {
+      "skill_name": "御风",
+      "unlock_condition": "[技能石]御风"
     }
   ]
 }

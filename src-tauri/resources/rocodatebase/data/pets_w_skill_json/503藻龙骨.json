@@ -1,0 +1,180 @@
+{
+  "id": "503",
+  "name": "藻龙骨",
+  "other_name": [],
+  "elements": [
+    "幽",
+    "草"
+  ],
+  "种族资质": 458,
+  "hp": 79,
+  "atk": 68,
+  "mag": 73,
+  "def": 81,
+  "res": 97,
+  "spd": 60,
+  "特性": "拖龙骨",
+  "evolution": {
+    "stage": 1,
+    "chain": [
+      "503藻龙骨",
+      "504藻目舟",
+      "505朽木船"
+    ],
+    "prev": [],
+    "next": [
+      "504藻目舟",
+      "505朽木船"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "种子弹",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "抓挠",
+      "unlock_condition": "（默认）Lv.1"
+    },
+    {
+      "skill_name": "防御",
+      "unlock_condition": "（默认）Lv.5"
+    },
+    {
+      "skill_name": "飞叶",
+      "unlock_condition": "（默认）Lv.8"
+    },
+    {
+      "skill_name": "诡刺",
+      "unlock_condition": "（默认）Lv.11"
+    },
+    {
+      "skill_name": "报复",
+      "unlock_condition": "（默认）Lv.14"
+    },
+    {
+      "skill_name": "种皮爆裂",
+      "unlock_condition": "（默认）Lv.17"
+    },
+    {
+      "skill_name": "入梦",
+      "unlock_condition": "（默认）Lv.21"
+    },
+    {
+      "skill_name": "乘胜追击",
+      "unlock_condition": "（默认）Lv.25"
+    },
+    {
+      "skill_name": "光合作用",
+      "unlock_condition": "（默认）Lv.30"
+    },
+    {
+      "skill_name": "纤维化",
+      "unlock_condition": "（默认）Lv.35"
+    },
+    {
+      "skill_name": "根吸收",
+      "unlock_condition": "（默认）Lv.39"
+    },
+    {
+      "skill_name": "取念",
+      "unlock_condition": "[技能石]取念"
+    },
+    {
+      "skill_name": "先发制人",
+      "unlock_condition": "[技能石]先发制人"
+    },
+    {
+      "skill_name": "见招拆招",
+      "unlock_condition": "[技能石]见招拆招"
+    },
+    {
+      "skill_name": "掠影",
+      "unlock_condition": "[技能石]掠影"
+    },
+    {
+      "skill_name": "刺藤",
+      "unlock_condition": "[技能石]刺藤"
+    },
+    {
+      "skill_name": "潮涌",
+      "unlock_condition": "[技能石]潮涌"
+    },
+    {
+      "skill_name": "清洗",
+      "unlock_condition": "[技能石]清洗"
+    },
+    {
+      "skill_name": "防反",
+      "unlock_condition": "（血脉）普通系血脉"
+    },
+    {
+      "skill_name": "蜡质膜",
+      "unlock_condition": "（血脉）草系血脉"
+    },
+    {
+      "skill_name": "火焰护盾",
+      "unlock_condition": "（血脉）火系血脉"
+    },
+    {
+      "skill_name": "蓄水",
+      "unlock_condition": "（血脉）水系血脉"
+    },
+    {
+      "skill_name": "透射",
+      "unlock_condition": "（血脉）光系血脉"
+    },
+    {
+      "skill_name": "淤泥表皮",
+      "unlock_condition": "（血脉）地系血脉"
+    },
+    {
+      "skill_name": "霜降",
+      "unlock_condition": "（血脉）冰系血脉"
+    },
+    {
+      "skill_name": "升龙咆哮",
+      "unlock_condition": "（血脉）龙系血脉"
+    },
+    {
+      "skill_name": "集中",
+      "unlock_condition": "（血脉）电系血脉"
+    },
+    {
+      "skill_name": "毒孢子",
+      "unlock_condition": "（血脉）毒系血脉"
+    },
+    {
+      "skill_name": "掩护",
+      "unlock_condition": "（血脉）虫系血脉"
+    },
+    {
+      "skill_name": "化劲",
+      "unlock_condition": "（血脉）武系血脉"
+    },
+    {
+      "skill_name": "风矢",
+      "unlock_condition": "（血脉）翼系血脉"
+    },
+    {
+      "skill_name": "甜心续航",
+      "unlock_condition": "（血脉）萌系血脉"
+    },
+    {
+      "skill_name": "勾魂",
+      "unlock_condition": "（血脉）幽系血脉"
+    },
+    {
+      "skill_name": "贪婪",
+      "unlock_condition": "（血脉）恶系血脉"
+    },
+    {
+      "skill_name": "啮合传递",
+      "unlock_condition": "（血脉）机械系血脉"
+    },
+    {
+      "skill_name": "冥想",
+      "unlock_condition": "（血脉）幻系血脉"
+    }
+  ]
+}

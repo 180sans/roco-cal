@@ -1,0 +1,31 @@
+{
+  "特性": {
+    "名称": "飞身刺",
+    "效果": "攻击时驱散自己所有增益，每驱散1层，本次攻击威力+20%。",
+    "battle_effect": {
+      "affects_battle": true,
+      "effect_groups": [
+        {
+          "mode": "self_buff_dispelled_count",
+          "context": {
+            "subject": "self",
+            "timing": "usage"
+          },
+          "stack": {
+            "enabled": true,
+            "input": true,
+            "permanent": false,
+            "hint": "本次攻击驱散的自有增益层数"
+          },
+          "effects": [
+            {
+              "kind": "power_multiplier",
+              "value_per_stack": 0.2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "一层代表本次攻击威力+20%"
+}
